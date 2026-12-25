@@ -1,0 +1,19 @@
+{
+  "round": 1,
+  "timestamp": "2026-12-10T10:00:00+00:00",
+  "agent": "demo_agent",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "discover",
+  "strategy_tag": "generic_directory",
+  "topic_key": "demo_r1",
+  "verdict": "NEW",
+  "novelty": 4,
+  "hits": 2,
+  "queries": [
+    "portland dental clinics website"
+  ],
+  "sources": [],
+  "friction": "",
+  "summary": "Found 2 independent clinics."
+}

@@ -1,0 +1,19 @@
+{
+  "round": 2,
+  "timestamp": "2026-12-11T10:00:00+00:00",
+  "agent": "demo_agent",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "verify",
+  "strategy_tag": "generic_directory",
+  "topic_key": "demo_r2",
+  "verdict": "NEW",
+  "novelty": 3,
+  "hits": 1,
+  "queries": [
+    "oakridge dental hours reviews"
+  ],
+  "sources": [],
+  "friction": "",
+  "summary": "Verified public contact."
+}

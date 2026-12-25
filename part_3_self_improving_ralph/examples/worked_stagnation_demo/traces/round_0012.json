@@ -1,0 +1,19 @@
+{
+  "round": 12,
+  "timestamp": "2026-12-16T10:00:00+00:00",
+  "agent": "demo_agent",
+  "spec_version": 2,
+  "mode": "work",
+  "lens": "verify",
+  "strategy_tag": "trigger_events",
+  "topic_key": "demo_r12",
+  "verdict": "NEW",
+  "novelty": 4,
+  "hits": 2,
+  "queries": [
+    "oregon building permit remodel clinic"
+  ],
+  "sources": [],
+  "friction": "",
+  "summary": "Verified live build-out permits."
+}

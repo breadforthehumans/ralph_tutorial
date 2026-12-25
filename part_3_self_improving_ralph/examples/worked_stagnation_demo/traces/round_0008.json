@@ -1,0 +1,19 @@
+{
+  "round": 8,
+  "timestamp": "2026-12-14T10:00:00+00:00",
+  "agent": "demo_agent",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "discover",
+  "strategy_tag": "generic_directory",
+  "topic_key": "demo_r8",
+  "verdict": "NO_SIGNAL",
+  "novelty": 0,
+  "hits": 0,
+  "queries": [
+    "portland dental clinics website list"
+  ],
+  "sources": [],
+  "friction": "",
+  "summary": "Completely exhausted."
+}

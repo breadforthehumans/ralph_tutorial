@@ -1,0 +1,19 @@
+{
+  "round": 14,
+  "timestamp": "2026-12-17T10:00:00+00:00",
+  "agent": "demo_agent",
+  "spec_version": 2,
+  "mode": "work",
+  "lens": "synthesize",
+  "strategy_tag": "trigger_events",
+  "topic_key": "demo_r14",
+  "verdict": "NEW",
+  "novelty": 3,
+  "hits": 1,
+  "queries": [
+    "chamber commerce new member ribbon cutting"
+  ],
+  "sources": [],
+  "friction": "",
+  "summary": "Ribbon-cutting partner lead."
+}

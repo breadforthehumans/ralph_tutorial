@@ -1,0 +1,19 @@
+{
+  "round": 7,
+  "timestamp": "2026-12-13T10:00:00+00:00",
+  "agent": "demo_agent",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "discover",
+  "strategy_tag": "generic_directory",
+  "topic_key": "demo_r7",
+  "verdict": "DUPLICATE",
+  "novelty": 0,
+  "hits": 0,
+  "queries": [
+    "portland dental clinics directory list"
+  ],
+  "sources": [],
+  "friction": "",
+  "summary": "Zero new leads."
+}

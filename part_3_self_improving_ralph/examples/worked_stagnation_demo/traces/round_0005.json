@@ -1,0 +1,19 @@
+{
+  "round": 5,
+  "timestamp": "2026-12-12T10:00:00+00:00",
+  "agent": "demo_agent",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "discover",
+  "strategy_tag": "generic_directory",
+  "topic_key": "demo_r5",
+  "verdict": "DUPLICATE",
+  "novelty": 1,
+  "hits": 0,
+  "queries": [
+    "portland dental clinics list"
+  ],
+  "sources": [],
+  "friction": "",
+  "summary": "Same top-10 directory again."
+}
