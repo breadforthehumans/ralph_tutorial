@@ -1,0 +1,17 @@
+{
+  "round": 4,
+  "timestamp": "2026-12-25T22:47:39+00:00",
+  "agent": "calm_lantern_74",
+  "spec_version": 2,
+  "mode": "self_review",
+  "lens": "-",
+  "approach": "default",
+  "topic_key": "self_review",
+  "verdict": "SELF_REVIEW",
+  "useful": 4,
+  "hits": 1,
+  "searches": [],
+  "sources": [],
+  "friction": "",
+  "summary": "Applied SPEC v002: promoted simplify_and_drop to first try (R3 scored 5/5) and demoted calendar_lookahead to quarterly/hard deadlines after R1-R2 averaged 4/5 with fatigue/context friction."
+}

@@ -1,0 +1,21 @@
+# Part 3 Self-Improving Ralph — Settings
+
+- **role:** social_media_researcher
+- **project_name:** Maple Street Bakery Adaptive Researcher
+- **owner:** Jordan
+- **spec_version:** 2
+- **version_start_round:** 4
+- **next_lens:** discover
+- **started_at:** 2026-12-25T22:38:28+00:00
+- **deadline_at:** 2027-01-01T22:38:28+00:00
+- **duration_hours:** 168.0
+- **total_rounds:** 6
+- **max_rounds:** 6
+- **daily_round_cap:** 10
+- **min_queue:** 2
+- **review_every:** 3
+- **checkup_window:** 4
+- **useful_floor:** 2.0
+- **dry_streak_limit:** 3
+- **dry_rate_limit:** 0.50
+- **default_cooldown_days:** 14

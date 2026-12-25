@@ -1,0 +1,17 @@
+{
+  "round": 4,
+  "timestamp": "2026-12-25T22:47:40+00:00",
+  "agent": "bright_beacon_38",
+  "spec_version": 2,
+  "mode": "self_review",
+  "lens": "-",
+  "approach": "default",
+  "topic_key": "self_review",
+  "verdict": "SELF_REVIEW",
+  "useful": 4,
+  "hits": 1,
+  "searches": [],
+  "sources": [],
+  "friction": "",
+  "summary": "Evolved SPEC v001 -> v002: retired directory_search after R1-R3 repeats/0 triggers, promoted real_world_news to #1"
+}

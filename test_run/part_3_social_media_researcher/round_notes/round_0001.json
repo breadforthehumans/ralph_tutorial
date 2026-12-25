@@ -1,0 +1,23 @@
+{
+  "round": 1,
+  "timestamp": "2026-12-25T22:46:02+00:00",
+  "agent": "steady_otter_56",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "discover",
+  "approach": "peer_posts",
+  "topic_key": "top_hooks_check",
+  "verdict": "NEW",
+  "useful": 2,
+  "hits": 5,
+  "searches": [
+    "\"bakery\" \"weekend\" \"pre-order\" instagram caption example \"menu\"",
+    "site:instagram.com \"artisan bakery\" \"pre-order\" \"pastry\" \"this weekend\"",
+    "\"Salt Lake City\" bakery instagram \"pre-order\" OR \"weekend\" croissant sourdough",
+    "site:substack.com \"bakery\" \"pre-order\" \"this weekend\" croissant OR pastry",
+    "site:facebook.com \"bakery\" \"pre-order\" \"Saturday\" pickup croissant OR sourdough"
+  ],
+  "sources": [],
+  "friction": "site:instagram.com and site:facebook.com returned 0 results; peer_posts web searches skew toward marketing/template listicles without live engagement metrics.",
+  "summary": "Collected 5 verbatim bakery opening lines from public 2026 guides; live IG/FB posts unindexed so no engagement proof (findings/round_01_top_hooks.md)."
+}

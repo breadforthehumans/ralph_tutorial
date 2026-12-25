@@ -7,6 +7,7 @@
 - **First try (`directory_search`):** Look through local business directories and "best <type> in <city>" lists.
 - **Backup (`real_world_news`):** Look for expansions, new spaces, job postings, and new service launches.
 - **Third (`customer_reviews`):** Read public reviews for recurring problems our offer fixes.
+- **Accuracy check:** Always search with city **and** state (e.g. Portland, OR vs. Portland, ME) and verify pickup-only vs. walk-in storefront on the official website.
 
 ## When to Switch Plans (During `SELF_REVIEW`)
 - If AGY reads recent rounds and notices we keep seeing the same businesses or repeating the same searches (even with synonyms like "dentist" vs. "dental office"): **retire `directory_search`** and move `real_world_news` to #1!

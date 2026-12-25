@@ -1,0 +1,23 @@
+{
+  "round": 1,
+  "timestamp": "2026-12-25T22:46:11+00:00",
+  "agent": "sharp_beacon_48",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "discover",
+  "approach": "directory_search",
+  "topic_key": "local_dental_list",
+  "verdict": "NEW",
+  "useful": 2,
+  "hits": 3,
+  "searches": [
+    "best independent dentist Portland, OR directory",
+    "family dental office Portland, OR Yelp OR Healthgrades",
+    "\"Roseway Family Dental\" Portland, OR website booking",
+    "\"Quinn Hummel\" dentist Portland, OR website",
+    "\"Portland Family Dentistry\" Travis Agee Portland, OR"
+  ],
+  "sources": [],
+  "friction": "Heavy directory noise from chains, public clinics, and Agoda spam; zero fresh 30-day buying triggers",
+  "summary": "Shortlisted 3 independent Portland, OR clinics from directories (GBP hygiene gaps found, 0 fresh triggers)"
+}

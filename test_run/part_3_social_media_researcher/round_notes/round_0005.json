@@ -1,0 +1,21 @@
+{
+  "round": 5,
+  "timestamp": "2026-12-25T22:48:29+00:00",
+  "agent": "nimble_beacon_58",
+  "spec_version": 2,
+  "mode": "work",
+  "lens": "synthesize",
+  "approach": "real_questions",
+  "topic_key": "weekly_test_cards",
+  "verdict": "NEW",
+  "useful": 5,
+  "hits": 3,
+  "searches": [
+    "site:reddit.com bakery \"pre-order\" OR \"preorder\" question OR \"pickup\" OR \"sell out\" OR \"reheat\"",
+    "site:reddit.com \"weekend\" bakery \"how to\" OR \"allergy\" OR \"freeze\" OR \"keep fresh\" croissant OR sourdough",
+    "\"artisan bakery\" FAQ \"pre-order\" \"pickup window\" \"sell out\" \"day old\" OR \"freeze\""
+  ],
+  "sources": [],
+  "friction": "None - real_questions surfaced 3 concrete buyer/owner friction points with zero wasted site:instagram/facebook calls.",
+  "summary": "Drafted 3 <30-min test cards grounded in real Q&A (pre-order trust, loaf/croissant care, no-DM menu) with placeholders for owner review (findings/round_05_test_cards.md)."
+}

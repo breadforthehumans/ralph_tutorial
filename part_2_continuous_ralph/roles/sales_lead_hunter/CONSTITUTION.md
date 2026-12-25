@@ -12,6 +12,7 @@
 - **Trigger Events:** New location/expansion, recent hiring post, fresh service line launch, seasonal enrollment opening, website redesign gap, repeated customer complaint in public reviews.
 - **Warm Context:** Mutual local partnerships, chamber/event appearances, active community announcements.
 - **Timing Windows:** Reach out *when the problem is live*, not randomly.
+- **Location & Storefront Check:** Always search with city **and** state (avoid e.g. Portland, ME vs. Portland, OR mix-ups), compare map hours against the official website, and verify pickup-only vs. walk-in storefront before drafting.
 
 ## 3. Usefulness & Fit Bar (0–5)
 - **5/5:** Strong customer fit + verified live trigger from the last 30 days + clear public contact path.
@@ -36,7 +37,7 @@
 - Disqualified or `NO_SIGNAL` prospects rest **30 days** (or permanently if opt-out / closed).
 - Already-pitched prospects must be logged in `MEMORY.md` immediately so they are never double-pitched!
 
-## 7. Digest Format *(Delivered Every 5 Work Rounds)*
+## 7. Digest Format *(Every `digest_every` work rounds — set in `LOOP_CONFIG.md`)*
 1. **Top 3 Ready-to-Review Leads** (Name, Fit Score, Verified Trigger + Source, Draft <90-word Note)
 2. **Watchlist (Almost Ready — Check Back Later)**
 3. **Disqualified / Skipped** (shows discipline — protects sender reputation!)

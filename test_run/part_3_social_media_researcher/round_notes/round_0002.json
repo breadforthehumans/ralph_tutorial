@@ -1,0 +1,22 @@
+{
+  "round": 2,
+  "timestamp": "2026-12-25T22:46:37+00:00",
+  "agent": "curious_owl_40",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "verify",
+  "approach": "peer_posts",
+  "topic_key": "save_ratio_patterns",
+  "verdict": "NEW",
+  "useful": 4,
+  "hits": 3,
+  "searches": [
+    "\"Instagram carousel\" \"slide count\" OR \"how many slides\" engagement comments saves study 2025 OR 2026",
+    "site:buffer.com OR site:socialinsider.io OR site:metricool.com instagram carousel slides engagement comments saves",
+    "site:reddit.com instagram carousel \"how many slides\" comments OR saves \"small business\" OR bakery",
+    "\"carousel\" slides \"comments\" vs \"likes\" instagram study small business"
+  ],
+  "sources": [],
+  "friction": "No bakery-specific reply-quality data via peer_posts; studies track general creator/brand accounts, not local bakeries, and none isolate buyer questions from likes.",
+  "summary": "Verified 3 2026 IG carousel studies (Eden, SociaVault, Socialinsider): 11-20 slides break out more, carousels beat photos on comments/100 likes (1.8 vs 1.2) and saves (findings/round_02_carousel_lengths.md)."
+}

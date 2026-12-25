@@ -36,7 +36,7 @@
 - Completed seasonal tasks rest **90–365 days** (or 14 days for "not right now" deferrals).
 - Things the owner explicitly declines go in `MEMORY.md` under `## Rejected / Dead Ends` so I stop nagging!
 
-## 7. Digest Format *(Calm Sunday Reset — Every 5 Work Rounds)*
+## 7. Digest Format *(Calm Sunday Reset — every `digest_every` work rounds in `LOOP_CONFIG.md`)*
 1. **Top 3 calm actions this week** (with estimated minutes each)
 2. **Heads-up 30–60 days out** (no surprises!)
 3. **1 Thing You Can Safely Drop / Stop Worrying About**

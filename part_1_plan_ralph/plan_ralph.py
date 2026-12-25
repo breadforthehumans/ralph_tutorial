@@ -158,18 +158,16 @@ def parse_iso(value: str) -> datetime | None:
     return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
 
 
+def new_worker_id(explicit: str | None = None) -> str:
+    if explicit and explicit.strip():
+        return re.sub(r"[^a-zA-Z0-9_-]", "_", explicit.strip())
+    return f"{random.choice(ADJECTIVES)}_{random.choice(NOUNS)}_{random.randint(10, 99)}"
+
+
 def get_agent_id(workdir: Path, explicit: str | None = None) -> str:
     if explicit and explicit.strip():
         return re.sub(r"[^a-zA-Z0-9_-]", "_", explicit.strip())
-    slug = hashlib.sha1(str(workdir).encode("utf-8")).hexdigest()[:8]
-    id_file = Path(tempfile.gettempdir()) / f"plan_ralph_agent_{slug}.txt"
-    if id_file.exists():
-        saved = id_file.read_text(encoding="utf-8").strip()
-        if saved:
-            return saved
-    name = f"{random.choice(ADJECTIVES)}_{random.choice(NOUNS)}_ralph_{random.randint(10, 99)}"
-    id_file.write_text(name + "\n", encoding="utf-8")
-    return name
+    return new_worker_id()
 
 
 # ---------------------------------------------------------------------------
@@ -195,6 +193,7 @@ def write_config(path: Path, cfg: dict[str, str]) -> None:
     ordered = [
         "project_name",
         "description",
+        "location",
         "template",
         "started_at",
         "deadline_at",
@@ -266,7 +265,8 @@ def update_state_handoff(
             if in_recent and line.startswith("## "):
                 break
             if in_recent and line.strip().startswith("- "):
-                existing_entries.append(line.strip())
+                if "Initialized project — ready for the first step!" not in line:
+                    existing_entries.append(line.strip())
     existing_entries.append(f"- {entry_line}")
     kept = existing_entries[-max(1, window):]
 
@@ -554,6 +554,7 @@ def cmd_init(args: argparse.Namespace) -> None:
     write_config(paths["config"], {
         "project_name": args.name.strip(),
         "description": args.description.strip(),
+        "location": (args.location or "").strip(),
         "template": args.template,
         "started_at": format_iso(now),
         "deadline_at": format_iso(now + timedelta(hours=args.hours)),
@@ -673,10 +674,10 @@ def cmd_progress(args: argparse.Namespace) -> None:
         d = sum(1 for i in items if i["mark"] == "x")
         b = sum(1 for i in items if i["mark"] == "!")
         o = sum(1 for i in items if i["mark"] in (" ", "~"))
-        print(f"| `{ph}` | {_progress_bar(d, len(items), 12)} | {d}/{len(items)} | {b} | {o} |")
+        print(f"| `{ph}` | {_progress_bar(d, len(items), 10)} | {d}/{len(items)} | {b} | {o} |")
 
 
-def _print_worker_prompt(agent_id: str, cfg: dict[str, str], step: dict[str, object]) -> None:
+def _print_worker_prompt(agent_id: str, cfg: dict[str, str], step: dict[str, object], allow_engine_dir: bool = False) -> None:
     deps = list(step["deps"])  # type: ignore[arg-type]
     dep_hint = (
         ", ".join(f"`artifacts/{d}.md`" for d in deps)
@@ -694,7 +695,7 @@ def _print_worker_prompt(agent_id: str, cfg: dict[str, str], step: dict[str, obj
     print(f"""You are a fresh Part 1 Plan Ralph worker ({agent_id}) executing STRICTLY ONE step.
 
 Project: {cfg.get('project_name', 'My Project')}
-Goal: {cfg.get('description', '')}
+Goal: {cfg.get('description', '')}{('\nLocation: ' + cfg['location']) if cfg.get('location') else ''}
 Step: `{step['id']}` (phase `{step['phase']}`)
 
 READ FIRST (compact context — do NOT read all 100 files!):
@@ -708,7 +709,7 @@ YOUR ONE STEP:
 REQUIRED OUTPUT:
 - Save a clean, concrete Markdown deliverable to `{step['expected_artifact']}`.
 - Start the file with 3 short lines:
-  - **Step:** {step['id']}
+  - **Step:** `{step['id']}`
   - **Bottom Line:** (1–2 sentence takeaway)
   - **Next Step Impact:** (what downstream steps need from this)
 - If this step is genuinely impossible or needs human input (login, real quote, physical check),
@@ -720,10 +721,15 @@ When done, reply with:
 - Status: `done` OR `blocked`
 - 1-sentence summary of what you produced.""")
     print("--- END PROMPT ---\n")
+    extra_flag = " --allow-engine-dir" if allow_engine_dir else ""
     print("When the worker finishes, run:")
     print(
-        f"  python3 plan_ralph.py finish --agent {agent_id} --step {step['id']} "
-        f"--artifact {step['expected_artifact']} --summary 'Write 1-line summary here'"
+        f"  python3 plan_ralph.py finish --step {step['id']} --verify-artifact --minutes 3 "
+        f"--summary 'Write 1-line summary here'{extra_flag}"
+    )
+    print(
+        f"  (If blocked, use: python3 plan_ralph.py finish --step {step['id']} "
+        f"--status blocked --summary 'Why human input is needed'{extra_flag})"
     )
 
 
@@ -740,7 +746,7 @@ def cmd_next(args: argparse.Namespace) -> None:
     cfg = read_config(paths["config"])
     stop = _check_limits(cfg)
     if stop:
-        print(f"STOP: {stop}")
+        print(f"STOP: {stop}\nRun `python3 plan_ralph.py progress` to review what is done so far.")
         return
 
     steps = parse_plan(paths["plan"])
@@ -779,14 +785,14 @@ def cmd_next(args: argparse.Namespace) -> None:
         return
 
     step = ready[0]
-    agent_id = get_agent_id(workdir, args.agent)
+    agent_id = get_agent_id(workdir, args.agent or str(step["agent"] or "") or None)
     if args.dry_run:
         print(f"[DRY RUN] Would lock `{step['id']}` [{step['phase']}]: {step['text']}")
         print(f"          Expected deliverable: {step['expected_artifact']}")
         return
 
     _update_step_line(paths["plan"], int(step["line_index"]), "~", add_agent=agent_id)
-    _print_worker_prompt(agent_id, cfg, step)
+    _print_worker_prompt(agent_id, cfg, step, allow_engine_dir=args.allow_engine_dir)
 
 
 def cmd_finish(args: argparse.Namespace) -> None:
@@ -940,6 +946,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_init = sub.add_parser("init", help="Create a new project folder with a multi-step plan.")
     p_init.add_argument("--name", required=True, help="Friendly project name.")
     p_init.add_argument("--description", default="Complete the plan step by step with verified deliverables.")
+    p_init.add_argument("--location", default="", help="Optional city/neighborhood (e.g., Salt Lake City, UT).")
     p_init.add_argument("--template", choices=list(TEMPLATES.keys()), default="small_business_launch")
     p_init.add_argument("--hours", type=float, default=24.0)
     p_init.add_argument("--max-rounds", type=int, default=120)

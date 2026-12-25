@@ -1,0 +1,25 @@
+{
+  "round": 6,
+  "timestamp": "2026-12-25T22:49:20+00:00",
+  "agent": "kind_beacon_35",
+  "spec_version": 2,
+  "mode": "work",
+  "lens": "maintain",
+  "approach": "customer_reviews",
+  "topic_key": "clean_old_leads",
+  "verdict": "UPDATED",
+  "useful": 4,
+  "hits": 3,
+  "searches": [
+    "\"Obon Shokudo\" Portland, OR website email reviews",
+    "\"Keia & Martyn\" coffee OR cuppa Portland, OR website email reviews",
+    "\"Cafe Chamoe\" 4936 NE 16th Ave Portland, OR reviews hours pickup OR dine-in",
+    "\"Shaken Not Stirred\" 2020 N McClellan St Portland, OR reviews hours website",
+    "\"Cafe Chamoe\" Portland, OR",
+    "\"Keia\" \"Martyn\" coffee Portland, OR website",
+    "\"Obon Shokudo\" Portland, OR official site"
+  ],
+  "sources": [],
+  "friction": "Shaken Not Stirred not yet indexed (PDX Cocktail Week noise); Obon & Keia/Martyn lack public mailto emails in search snippets; lens rotated to maintain/customer_reviews before new_expansions",
+  "summary": "Verified 3 storefronts + stale sites/GBP bugs (Cafe Chamoe, Obon Shokudo, Keia & Martyn Cuppa), tidied MEMORY.md, staged 2 drafts"
+}

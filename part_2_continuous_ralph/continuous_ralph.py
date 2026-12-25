@@ -66,8 +66,8 @@ LENS_GUIDANCE = {
         "matching CONSTITUTION.md. Skip anything already in MEMORY.md or under active cooldown."
     ),
     "verify": (
-        "Double-check promising items from earlier rounds against primary sources (official pages, "
-        "real dates, real pricing, live listings). Tag claims [VERIFIED SOURCE] or [NEEDS HUMAN CHECK]."
+        "Check facts, official rules, and dates against trustworthy primary sources (official sites, "
+        "real dates, real examples, or live pages). Tag claims [VERIFIED SOURCE] or [NEEDS HUMAN CHECK]."
     ),
     "challenge": (
         "Play calm devil's advocate: try to disqualify weak leads, debunk hype, spot hidden friction "
@@ -182,18 +182,10 @@ def slugify_topic(text: str) -> str:
     return s[:48] or "topic"
 
 
-def get_agent_id(workdir: Path, explicit: str | None = None) -> str:
+def get_agent_id(_workdir: Path, explicit: str | None = None) -> str:
     if explicit and explicit.strip():
         return re.sub(r"[^a-zA-Z0-9_-]", "_", explicit.strip())
-    slug = hashlib.sha1(str(workdir).encode("utf-8")).hexdigest()[:8]
-    id_file = Path(tempfile.gettempdir()) / f"cont_ralph_agent_{slug}.txt"
-    if id_file.exists():
-        saved = id_file.read_text(encoding="utf-8").strip()
-        if saved:
-            return saved
-    name = f"{random.choice(ADJECTIVES)}_{random.choice(NOUNS)}_{random.randint(10, 99)}"
-    id_file.write_text(name + "\n", encoding="utf-8")
-    return name
+    return f"{random.choice(ADJECTIVES)}_{random.choice(NOUNS)}_{random.randint(10, 99)}"
 
 
 # ---------------------------------------------------------------------------
@@ -283,7 +275,7 @@ def append_run_log(path: Path, record: dict[str, object]) -> None:
             encoding="utf-8",
         )
     row = (
-        f"| {record['round']} | {record['timestamp']} | {_clean_cell(str(record['mode']))}/{_clean_cell(str(record['lens']))} | "
+        f"| {record['round']} | {record['timestamp']} | {_clean_cell(str(record['mode'])) if str(record.get('lens', '-')) in ('', '-') else _clean_cell(str(record['mode'])) + '/' + _clean_cell(str(record['lens']))} | "
         f"{_clean_cell(str(record['verdict']))} | {record['novelty']} | {record['hits']} | "
         f"{_clean_cell(str(record.get('topic_key', '-')))} | {_clean_cell(str(record['summary']))} |\n"
     )
@@ -380,10 +372,19 @@ def _check_caps(cfg: dict[str, str], rows: list[dict[str, object]]) -> str | Non
     return None
 
 
-def _constitution_excerpt(path: Path, max_lines: int = 28) -> str:
+def _constitution_excerpt(path: Path, max_lines: int = 80) -> str:
     lines = path.read_text(encoding="utf-8").splitlines()
     excerpt = "\n".join(lines[:max_lines])
     return excerpt + ("\n... (read full CONSTITUTION.md for all rules)" if len(lines) > max_lines else "")
+
+
+def _lock_is_stale(locked_at: str, stale_minutes: float) -> bool:
+    if not locked_at:
+        return False
+    dt = parse_iso(locked_at)
+    if not dt:
+        return False
+    return (utc_now() - dt).total_seconds() >= stale_minutes * 60.0
 
 
 # ---------------------------------------------------------------------------
@@ -502,13 +503,17 @@ def cmd_status(args: argparse.Namespace) -> None:
     digest_every = int(cfg.get("digest_every", "5") or "5")
     total_r = int(cfg.get("total_rounds", "0") or "0")
 
-    mode = "NORMAL"
-    if total_r > 0 and digest_every > 0 and total_r % digest_every == 0 and not any(
-        r.get("mode") == "digest" and int(r.get("round", 0)) == total_r for r in rows
-    ):
-        mode = "DIGEST DUE"
-    elif open_c < min_q:
-        mode = f"REPLENISH NEEDED (open {open_c} < min_queue {min_q})"
+    stop_reason = _check_caps(cfg, rows)
+    if stop_reason:
+        mode = f"STOPPED ({stop_reason})"
+    else:
+        decided = _decide_next_mode(cfg, items, rows)
+        if decided == "digest":
+            mode = "DIGEST DUE (1-page summary)"
+        elif decided == "replenish":
+            mode = f"REPLENISH NEEDED (open {open_c} < min_queue {min_q})"
+        else:
+            mode = "WORK (normal round)"
 
     novs = [float(r["novelty"]) for r in rows if r.get("mode") == "work" and isinstance(r.get("novelty"), (int, float))]
     avg_nov = f"{sum(novs) / len(novs):.2f}/5" if novs else "n/a"
@@ -524,8 +529,10 @@ def cmd_status(args: argparse.Namespace) -> None:
     print(f"  Active cools : {len(cools)} topic(s) resting")
     print(f"  Avg novelty  : {avg_nov} (across {len(novs)} work rounds)")
     if lock_items:
+        stale_min = float(cfg.get("stale_lock_minutes", "45") or "45")
         for li in lock_items:
-            print(f"  🔒 Locked    : [{li['lens']}] {li['text']} (by {li['agent'] or 'unknown'})")
+            stag = " [STALE!]" if _lock_is_stale(str(li["locked_at"]), stale_min) else ""
+            print(f"  🔒 Locked    : [{li['lens']}] {li['text']} (by {li['agent'] or 'unknown'}{stag})")
     print("=" * 68)
 
 
@@ -569,28 +576,40 @@ def cmd_next(args: argparse.Namespace) -> None:
         return
 
     items = parse_backlog(paths["backlog"])
+    stale_min = float(cfg.get("stale_lock_minutes", "45") or "45")
     locked = [i for i in items if i["mark"] == "~"]
     if locked:
-        print(f"⚠️  Item already locked by `{locked[0]['agent'] or 'unknown'}`: {locked[0]['text']}")
-        print("Finish it with `continuous_ralph.py finish` or release with `continuous_ralph.py unlock`.")
-        return
+        if _lock_is_stale(str(locked[0]["locked_at"]), stale_min) and not args.dry_run:
+            _update_item_line(paths["backlog"], int(locked[0]["line_index"]), " ", clear_agent=True)
+            print(f"♻️  Auto-released stale lock on `{locked[0]['topic_key']}` (older than {stale_min:g} min).")
+            items = parse_backlog(paths["backlog"])
+        else:
+            print(f"⚠️  Item already locked by `{locked[0]['agent'] or 'unknown'}`: {locked[0]['text']}")
+            print("Finish it with `continuous_ralph.py finish` or release with `continuous_ralph.py unlock`.")
+            return
 
     if paths["active_mode"].exists():
         am = json.loads(paths["active_mode"].read_text(encoding="utf-8"))
-        print(f"⚠️  A `{am.get('mode')}` round is currently active (started by {am.get('agent')}).")
-        print("Finish it with `continuous_ralph.py finish` or clear with `continuous_ralph.py unlock`.")
-        return
+        if _lock_is_stale(str(am.get("started_at", "")), stale_min) and not args.dry_run:
+            paths["active_mode"].unlink()
+            print(f"♻️  Auto-released stale `{am.get('mode')}` round lock (older than {stale_min:g} min).")
+        else:
+            print(f"⚠️  A `{am.get('mode')}` round is currently active (started by {am.get('agent')}).")
+            print("Finish it with `continuous_ralph.py finish` or clear with `continuous_ralph.py unlock`.")
+            return
 
     agent_id = get_agent_id(workdir, args.agent)
     mode = args.force_mode or _decide_next_mode(cfg, items, rows)
     cools = active_cooldowns(rows)
     cool_str = ", ".join(sorted(cools.keys())[:10]) if cools else "(none)"
+    extra_flag = " --allow-engine-dir" if args.allow_engine_dir else ""
+    opt_out_hint = "Check `MEMORY.md` (`## Do Not Contact / Opt-Outs` & `## Owner Preferences`) before starting!"
 
     if mode == "replenish":
         if args.dry_run:
             print(f"[DRY RUN] Would start REPLENISH (Scout) round (open backlog < min_queue {cfg.get('min_queue', '3')}).")
             return
-        paths["active_mode"].write_text(json.dumps({"mode": "replenish", "lens": "discover", "agent": agent_id, "topic_key": "backlog_replenish", "started_at": format_iso(utc_now())}), encoding="utf-8")
+        paths["active_mode"].write_text(json.dumps({"mode": "replenish", "lens": "-", "agent": agent_id, "topic_key": "backlog_replenish", "started_at": format_iso(utc_now())}), encoding="utf-8")
         print("\n" + "=" * 68)
         print(f"  MODE: REPLENISH (PROACTIVE SCOUT ROUND) — {agent_id}")
         print("=" * 68)
@@ -616,10 +635,10 @@ RECENT ROUNDS (skip anything already covered under a different name):
 YOUR TASK:
 Propose 3–5 genuinely NEW, truly useful items across different lenses
 ({", ".join(LENSES)}). Add each using:
-  python3 continuous_ralph.py add-item --lens <lens> --priority <p0|p1|p2> --topic-key <short_slug> --title "<clear proactive item>"
+  python3 continuous_ralph.py add-item --lens <lens> --priority <p0|p1|p2> --topic-key <short_label> --title "<clear new item>"{extra_flag}
 
 When done, run:
-  python3 continuous_ralph.py finish --agent {agent_id} --verdict REPLENISHED --novelty 3 --hits <count_added> --summary '<what fresh angles you added>'
+  python3 continuous_ralph.py finish --agent {agent_id} --verdict REPLENISHED --novelty 3 --hits <count_added> --summary '<what fresh angles you added>'{extra_flag}
 --- END PROMPT ---""")
         return
 
@@ -627,7 +646,7 @@ When done, run:
         if args.dry_run:
             print("[DRY RUN] Would start DIGEST round (distill recent findings into calm 1-page DIGEST.md).")
             return
-        paths["active_mode"].write_text(json.dumps({"mode": "digest", "lens": "synthesize", "agent": agent_id, "topic_key": "executive_digest", "started_at": format_iso(utc_now())}), encoding="utf-8")
+        paths["active_mode"].write_text(json.dumps({"mode": "digest", "lens": "-", "agent": agent_id, "topic_key": "executive_digest", "started_at": format_iso(utc_now())}), encoding="utf-8")
         print("\n" + "=" * 68)
         print(f"  MODE: DIGEST (HUMAN BRIEFING ROUND) — {agent_id}")
         print("=" * 68)
@@ -635,19 +654,18 @@ When done, run:
 You are a fresh Digest Editor ({agent_id}) for **{cfg.get('project_name')}** (Owner: {cfg.get('owner')}).
 
 READ:
-1. `CONSTITUTION.md` (Weekly/Digest Format section)
+1. `CONSTITUTION.md` (follow its exact Digest Format headings & item caps!)
 2. `RUN_LOG.md` & recent files in `findings/`
 3. `MEMORY.md`
+4. `EXAMPLE_DIGEST.md` (for tone and calm 1-page layout)
 
 YOUR TASK:
-Rewrite `DIGEST.md` into a calm, scannable **1-page executive brief** for a busy human:
-- Top 3–5 Actionable Signals (why each matters + exact recommended next step)
-- Trends / Patterns spotted across the last few rounds
-- Dead ends / noise put on cooldown (so the human sees what you filtered OUT!)
-- Decisions / approvals needed from the human (never act without OK)
+Rewrite `DIGEST.md` into a calm, scannable **1-page summary** matching the exact headings
+and item limits in `CONSTITUTION.md` (respect any anti-nagging caps — e.g., max 3 focus items!).
+If leads/drafts are not verified yet, mark them clearly `[NEEDS HUMAN CHECK]` instead of inventing drafts.
 
 When done, run:
-  python3 continuous_ralph.py finish --agent {agent_id} --verdict DIGESTED --novelty 4 --hits 1 --summary '<1-line highlight of this digest>'
+  python3 continuous_ralph.py finish --agent {agent_id} --verdict DIGESTED --novelty 4 --hits 1 --summary '<1-line highlight of this summary>'{extra_flag}
 --- END PROMPT ---""")
         return
 
@@ -665,6 +683,7 @@ When done, run:
 
     _update_item_line(paths["backlog"], int(item["line_index"]), "~", add_agent=agent_id)
     print("\n" + "=" * 68)
+    print("  (Tip: Paste the prompt below into a fresh AGY worker, then run the Finish command!)")
     print(f"  MODE: WORK ROUND [{item['lens'].upper()}] — {agent_id}")
     print("=" * 68)
     print(f"  Topic Key : {item['topic_key']}")
@@ -677,8 +696,8 @@ Lens: `{item['lens']}` — {LENS_GUIDANCE[str(item['lens'])]}
 CONSTITUTION SNAPSHOT (read full `CONSTITUTION.md` + `WORKER_RULES.md`):
 {_constitution_excerpt(paths['constitution'])}
 
-ACTIVE COOLDOWNS (do NOT waste time re-checking): {cool_str}
-READ `MEMORY.md` before starting so you build on what's already known.
+TOPICS RESTING RIGHT NOW (do NOT waste time re-checking): {cool_str}
+{opt_out_hint}
 
 YOUR ONE TASK:
 > {item['text']}
@@ -697,7 +716,7 @@ When done, report verdict, novelty (0-5), actionable hits count, queries used, a
 --- END PROMPT ---
 
 Finish command:
-  python3 continuous_ralph.py finish --agent {agent_id} --verdict NEW --novelty 3 --hits 1 --summary '1-line summary'""")
+  python3 continuous_ralph.py finish --agent {agent_id} --verdict <NEW|UPDATED|NO_SIGNAL|DEAD_END|DUPLICATE> --novelty <0-5> --hits <n> --queries 'q1;q2' --summary '1-line summary'{extra_flag}""")
 
 
 def cmd_add_item(args: argparse.Namespace) -> None:
@@ -717,10 +736,9 @@ def cmd_add_item(args: argparse.Namespace) -> None:
 
         # 2. Exact topic_key check (AGY itself checks meaning & synonyms during Scout rounds!)
         for existing in parse_backlog(paths["backlog"]):
-            if existing["mark"] == "x":
-                continue
             if existing["topic_key"] == tkey:
-                print(f"🛑 Skipped duplicate topic_key `{tkey}` (already in BACKLOG.md).")
+                state_word = "already completed" if existing["mark"] == "x" else "already in BACKLOG.md"
+                print(f"🛑 Skipped duplicate topic_key `{tkey}` ({state_word} — pick a new angle or pass --force).")
                 sys.exit(3)
 
     line = f"- [ ] [{args.lens}] [{args.priority}] [topic:{tkey}] {args.title.strip()}\n"
@@ -761,6 +779,11 @@ def cmd_finish(args: argparse.Namespace) -> None:
         lens = str(item["lens"])
         topic_key = topic_key or str(item["topic_key"])
         task_text = str(item["text"])
+        if not args.agent and item["agent"]:
+            agent_id = str(item["agent"])
+        if args.verdict in ("REPLENISHED", "DIGESTED"):
+            print(f"❌ Verdict `{args.verdict}` is only for replenish/digest rounds, not normal work rounds.")
+            sys.exit(1)
         _update_item_line(paths["backlog"], int(item["line_index"]), "x", clear_agent=True)
 
     new_total = int(cfg.get("total_rounds", "0") or "0") + 1
@@ -799,7 +822,9 @@ def cmd_finish(args: argparse.Namespace) -> None:
     print(f"   Next lens : `{cfg['next_lens']}`")
 
     if args.commit and subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=workdir, capture_output=True).returncode == 0:
-        subprocess.run(["git", "add", "-A"], cwd=workdir, check=True)
+        safe_paths = [p for p in ("BACKLOG.md", "CONSTITUTION.md", "DIGEST.md", "LEDGER.jsonl", "LOOP_CONFIG.md", "MEMORY.md", "RUN_LOG.md", "findings") if (workdir / p).exists()]
+        if safe_paths:
+            subprocess.run(["git", "add", "--", *safe_paths], cwd=workdir, check=True)
         if subprocess.run(["git", "status", "--porcelain"], cwd=workdir, capture_output=True, text=True).stdout.strip():
             subprocess.run(["git", "commit", "-m", f"ralph #{new_total} [{mode}/{lens}/{args.verdict}]: {record['summary'][:50]}"], cwd=workdir, check=True)
             if subprocess.run(["git", "remote", "get-url", "origin"], cwd=workdir, capture_output=True).returncode == 0:
@@ -820,13 +845,16 @@ def cmd_memory_add(args: argparse.Namespace) -> None:
         "rejected": "## Rejected / Dead Ends",
         "watch": "## Watchlist",
         "preferences": "## Owner Preferences",
+        "opt_out": "## Do Not Contact / Opt-Outs",
     }
     header = section_headers[args.section]
     text = paths["memory"].read_text(encoding="utf-8") if paths["memory"].exists() else "# Living Memory\n"
     bullet = f"- ({utc_now().date().isoformat()}) {args.note.strip()}"
     if header in text:
         idx = text.index(header) + len(header)
-        text = text[:idx] + "\n" + bullet + text[idx:]
+        after = text[idx:]
+        after = re.sub(r"\n- \*\([^\n]*\)\*", "", after, count=1)
+        text = text[:idx] + "\n" + bullet + after
     else:
         text = text.rstrip() + f"\n\n{header}\n{bullet}\n"
     paths["memory"].write_text(text, encoding="utf-8")
@@ -843,6 +871,21 @@ def cmd_digest(args: argparse.Namespace) -> None:
         print("\n--- High-Novelty Highlights (novelty >= 4) ---")
         for r in top[-5:]:
             print(f"  - Round #{r['round']} [{r['lens']}] ({r['novelty']}/5): {r['summary']}")
+
+
+def cmd_close_item(args: argparse.Namespace) -> None:
+    workdir = get_workdir(args.dir)
+    guard_against_engine_dir(workdir, args.allow_engine_dir)
+    paths = _paths(workdir)
+    _ensure_initialized(paths)
+    tkey = slugify_topic(args.topic_key)
+    for item in parse_backlog(paths["backlog"]):
+        if item["topic_key"] == tkey and item["mark"] in (" ", "~"):
+            _update_item_line(paths["backlog"], int(item["line_index"]), "x", clear_agent=True)
+            reason = (args.reason or "Retired during maintenance.").strip()
+            print(f"🧹 Closed `{tkey}`: {reason}")
+            return
+    print(f"ℹ️  No open/locked item found matching topic_key `{tkey}`.")
 
 
 def cmd_unlock(args: argparse.Namespace) -> None:
@@ -937,9 +980,14 @@ def build_parser() -> argparse.ArgumentParser:
     _common(p_fin)
 
     p_mem = sub.add_parser("memory-add", help="Append a durable fact/decision to MEMORY.md.")
-    p_mem.add_argument("--section", required=True, choices=["confirmed", "rejected", "watch", "preferences"])
+    p_mem.add_argument("--section", required=True, choices=["confirmed", "rejected", "watch", "preferences", "opt_out"])
     p_mem.add_argument("--note", required=True)
     _common(p_mem)
+
+    p_cl = sub.add_parser("close-item", help="Close/retire a stale open item cleanly.")
+    p_cl.add_argument("--topic-key", required=True)
+    p_cl.add_argument("--reason", default="Retired during maintenance.")
+    _common(p_cl)
 
     p_un = sub.add_parser("unlock", help="Clear stuck lock or active replenish/digest mode.")
     p_un.add_argument("--agent")
@@ -965,6 +1013,7 @@ def main() -> None:
         "add-item": cmd_add_item,
         "finish": cmd_finish,
         "memory-add": cmd_memory_add,
+        "close-item": cmd_close_item,
         "unlock": cmd_unlock,
         "extend": cmd_extend,
     }[args.command](args)

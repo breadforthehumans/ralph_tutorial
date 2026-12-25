@@ -1,0 +1,24 @@
+{
+  "round": 2,
+  "timestamp": "2026-12-25T22:46:43+00:00",
+  "agent": "calm_lantern_13",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "verify",
+  "approach": "directory_search",
+  "topic_key": "verify_dental_sites",
+  "verdict": "UPDATED",
+  "useful": 3,
+  "hits": 3,
+  "searches": [
+    "\"Roseway Family Dental\" 7346 NE Sandy Blvd Portland, OR reviews hours",
+    "\"Portland Family Dentistry\" Portland, OR reviews Google",
+    "browse:onqdentistry.com",
+    "browse:portlandfamilydentistry.com",
+    "browse:portlandor.dental",
+    "browse:morelanddental.com"
+  ],
+  "sources": [],
+  "friction": "Scraper clones (wheree/dentistsranked/imdent), Portland MI trap, and still zero 30-day buying triggers from directories",
+  "summary": "Verified GBP/hours gaps on 4 independent Portland, OR clinics; flagged LocalFresh vendor on Downtown Dental"
+}

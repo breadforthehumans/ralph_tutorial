@@ -163,16 +163,10 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")[:48] or "topic"
 
 
-def get_agent_id(workdir: Path, explicit: str | None = None) -> str:
+def get_agent_id(_workdir: Path, explicit: str | None = None) -> str:
     if explicit and explicit.strip():
         return re.sub(r"[^a-zA-Z0-9_-]", "_", explicit.strip())
-    slug = hashlib.sha1(str(workdir).encode("utf-8")).hexdigest()[:8]
-    id_file = Path(tempfile.gettempdir()) / f"self_ralph_agent_{slug}.txt"
-    if id_file.exists() and id_file.read_text(encoding="utf-8").strip():
-        return id_file.read_text(encoding="utf-8").strip()
-    name = f"{random.choice(ADJECTIVES)}_{random.choice(NOUNS)}_{random.randint(10, 99)}"
-    id_file.write_text(name + "\n", encoding="utf-8")
-    return name
+    return f"{random.choice(ADJECTIVES)}_{random.choice(NOUNS)}_{random.randint(10, 99)}"
 
 
 def _clean_cell(text: str) -> str:
@@ -406,9 +400,9 @@ def version_summary_rows(rows: list[dict[str, object]]) -> list[dict[str, object
         elif prev_score is None:
             result = "STARTING POINT"
         elif score >= prev_score + 0.4:
-            result = "BETTER"
+            result = "BETTER" if n >= 3 else "BETTER (early)"
         elif score <= prev_score - 0.4:
-            result = "WORSE"
+            result = "WORSE" if n >= 3 else "WORSE (early)"
         else:
             result = "ABOUT THE SAME"
 
@@ -580,10 +574,12 @@ def cmd_status(args: argparse.Namespace) -> None:
     report = compute_checkup(cfg, rows)
     open_c = sum(1 for i in items if i["mark"] == " ")
     done_c = sum(1 for i in items if i["mark"] == "x")
+    max_r = int(cfg.get("max_rounds", "0") or "0")
+    total_r = int(cfg.get("total_rounds", "0") or "0")
+    state = "STOPPED (max_rounds reached)" if (max_r > 0 and total_r >= max_r) else ("SELF-REVIEW DUE" if report["self_review_needed"] else "ok")
     print(
         f"Role: {cfg.get('project_name')} ({cfg.get('role')}) | SPEC v{int(cfg.get('spec_version', 1)):03d} | "
-        f"rounds: {cfg.get('total_rounds')}/{cfg.get('max_rounds')} | open={open_c}, done={done_c} | "
-        f"self_review: {'DUE' if report['self_review_needed'] else 'not yet'}"
+        f"rounds: {total_r}/{max_r} | open={open_c}, done={done_c} | status: {state}"
     )
 
 
@@ -653,13 +649,14 @@ def cmd_next(args: argparse.Namespace) -> None:
     open_items = [i for i in items if i["mark"] == " "]
     min_q = int(cfg.get("min_queue", "3") or "3")
     agent_id = get_agent_id(workdir, args.agent)
+    extra_flag = " --allow-engine-dir" if args.allow_engine_dir else ""
 
     if args.force_review or checkup["self_review_needed"]:
         if args.dry_run:
             print("[DRY RUN] Would start SELF_REVIEW! Reasons: " + "; ".join(checkup["reasons"] or ["asked manually"]))
             return
         paths["active_mode"].write_text(
-            json.dumps({"mode": "self_review", "lens": "synthesize", "agent": agent_id, "topic_key": "self_review", "started_at": format_iso(utc_now())}),
+            json.dumps({"mode": "self_review", "lens": "-", "agent": agent_id, "topic_key": "self_review", "reviewed_spec_version": int(cfg.get("spec_version", "1")), "started_at": format_iso(utc_now())}),
             encoding="utf-8",
         )
         ver = int(cfg.get("spec_version", "1"))
@@ -693,20 +690,21 @@ THINK THROUGH THESE 4 QUESTIONS:
 CHOOSE ONE HONEST ACTION:
 - **Option A — Try a better plan (`SPEC v{ver + 1:03d}`):** Write the updated spec to
   `reviews/proposed_spec_v{ver + 1:03d}.md` (keep every `[LOCKED:...]` line!), then run:
-    python3 self_improving_ralph.py apply-spec \\
+    python3 self_improving_ralph.py apply-spec{extra_flag} \\
       --new-spec-file reviews/proposed_spec_v{ver + 1:03d}.md \\
-      --why '<why this one change should fix what got stuck>' \\
+      --why '<why this one change should improve recent rounds>' \\
       --evidence '<exact round numbers & repeated ideas/synonyms you noticed>' \\
       --change '<1-line summary of the change>' \\
       --watch '<what better result to look for over the next few rounds>'
 - **Option B — Go back to an earlier version:** If `compare-versions` shows `v{ver:03d}` got
   WORSE than an earlier version, run:
-    python3 self_improving_ralph.py undo-spec --to <earlier_number> --reason '<why>'
+    python3 self_improving_ralph.py undo-spec --to <earlier_number> --reason '<why>'{extra_flag}
 - **Option C — Keep the plan & add fresher ideas:** If `SPEC.md` is still good and we just ran
-  low on fresh items, add 3–5 genuinely new items using `add-item` (avoiding synonyms of old ones!).
+  low on fresh items, add 3–5 genuinely new items (avoiding synonyms of old ones!):
+    python3 self_improving_ralph.py add-item --lens discover --priority p1 --approach <approach> --topic-key <short_label> --title "<new item>"{extra_flag}
 
 Save a short memo to `reviews/review_v{ver:03d}_{total_r + 1}.md`, then run:
-  python3 self_improving_ralph.py finish --agent {agent_id} --verdict SELF_REVIEW --useful 4 --hits 1 --summary '<what you decided>'
+  python3 self_improving_ralph.py finish --agent {agent_id} --verdict SELF_REVIEW --useful <0-5> --hits <n> --summary '<what you decided>'{extra_flag}
 --- END PROMPT ---""")
         return
 
@@ -715,7 +713,7 @@ Save a short memo to `reviews/review_v{ver:03d}_{total_r + 1}.md`, then run:
             print(f"[DRY RUN] Would start REPLENISH round (open {len(open_items)} < min_queue {min_q}).")
             return
         paths["active_mode"].write_text(
-            json.dumps({"mode": "replenish", "lens": "discover", "agent": agent_id, "topic_key": "replenish", "started_at": format_iso(utc_now())}),
+            json.dumps({"mode": "replenish", "lens": "-", "agent": agent_id, "topic_key": "replenish", "started_at": format_iso(utc_now())}),
             encoding="utf-8",
         )
         print(
@@ -735,9 +733,11 @@ Save a short memo to `reviews/review_v{ver:03d}_{total_r + 1}.md`, then run:
         return
 
     _update_item_line(paths["backlog"], int(item["line_index"]), "~", add_agent=agent_id)
-    print(f"MODE: WORK [{item['lens'].upper()}] (SPEC v{int(cfg.get('spec_version', 1)):03d}, approach=`{item['approach']}`)")
+    print(f"MODE: WORK [{item['lens'].upper()}] (SPEC v{int(cfg.get('spec_version', 1)):03d}, approach=`{item['approach']}`, topic=`{item['topic_key']}`)")
     print(f"Task: {item['text']}")
-    print("Read `SPEC.md`, `SAFETY_RULES.md`, and `MEMORY.md`. When done, tell `finish` your `--searches`, `--useful 0..5`, `--hits`, `--approach`, and `--friction`!")
+    print(f"Read `SPEC.md`, `SAFETY_RULES.md`, and `MEMORY.md`.")
+    print(f"Save notes to `findings/{item['topic_key']}_{item['lens']}.md`, add durable facts to `MEMORY.md`, and refresh `DIGEST.md` when a big takeaway lands.")
+    print(f"When done, run (--hits = count of good finds; --friction is optional):\n  python3 self_improving_ralph.py finish --agent {agent_id} --verdict <NEW|UPDATED|NO_SIGNAL|DEAD_END|DUPLICATE> --useful <0-5> --hits <good_finds> --approach {item['approach']} --searches 'q1;q2' --sources 'url1;url2' --friction '<any trouble>' --summary '1-line summary'{extra_flag}")
 
 
 def cmd_finish(args: argparse.Namespace) -> None:
@@ -756,6 +756,12 @@ def cmd_finish(args: argparse.Namespace) -> None:
         mode = str(am.get("mode", "self_review"))
         lens = str(am.get("lens", lens))
         topic_key = str(am.get("topic_key", mode))
+        if "reviewed_spec_version" in am:
+            spec_ver = int(am["reviewed_spec_version"])
+        if not args.approach:
+            approach = mode
+        if not args.agent and am.get("agent"):
+            agent_id = str(am["agent"])
         paths["active_mode"].unlink()
     else:
         locked = [i for i in parse_backlog(paths["backlog"]) if i["mark"] == "~"]
@@ -765,8 +771,13 @@ def cmd_finish(args: argparse.Namespace) -> None:
         item = locked[0]
         lens = str(item["lens"])
         topic_key = str(item["topic_key"])
+        if not args.agent and item["agent"]:
+            agent_id = str(item["agent"])
         if not args.approach:
             approach = str(item["approach"])
+        if args.verdict in ("REPLENISHED", "SELF_REVIEW"):
+            print(f"❌ Verdict `{args.verdict}` is only for replenish/self_review rounds.")
+            sys.exit(1)
         _update_item_line(paths["backlog"], int(item["line_index"]), "x", clear_agent=True)
 
     new_total = int(cfg.get("total_rounds", "0") or "0") + 1
@@ -800,11 +811,12 @@ def cmd_finish(args: argparse.Namespace) -> None:
     (paths["round_notes"] / f"round_{new_total:04d}.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     with paths["run_log"].open("a", encoding="utf-8") as f:
         f.write(
-            f"| {new_total} | `v{spec_ver:03d}` | {mode}/{lens} | `{_clean_cell(approach)}` | "
+            f"| {new_total} | `v{spec_ver:03d}` | {mode if lens in ("", "-") else mode + "/" + lens} | `{_clean_cell(approach)}` | "
             f"{args.verdict} | {record['useful']} | {record['hits']} | {_clean_cell(str(record['summary']))} |\n"
         )
 
-    print(f"✅ Round #{new_total} saved (SPEC v{spec_ver:03d}, {mode}/{lens}, usefulness {record['useful']}/5, good finds {record['hits']}).")
+    label = mode if lens in ("", "-") else f"{mode}/{lens}"
+    print(f"✅ Round #{new_total} saved (SPEC v{spec_ver:03d}, {label}, usefulness {record['useful']}/5, good finds {record['hits']}).")
     post = compute_checkup(cfg, read_ledger(paths["ledger"]))
     if mode == "work" and post["self_review_needed"]:
         print("🔔 Heads-up: Time for a Self-Review! Next `next` call will pause and ask AGY to review recent rounds:")
@@ -858,6 +870,7 @@ def cmd_apply_spec(args: argparse.Namespace) -> None:
 
     cfg["spec_version"] = str(new_ver)
     cfg["version_start_round"] = str(total_r + 1)
+    cfg["next_lens"] = LENSES[0]
     write_config(paths["config"], cfg)
 
     with paths["changelog"].open("a", encoding="utf-8") as f:
@@ -920,6 +933,12 @@ def cmd_add_item(args: argparse.Namespace) -> None:
     paths = _paths(workdir)
     _ensure_initialized(paths)
     tkey = slugify(args.topic_key or args.title)
+    if not args.force:
+        for ex in parse_backlog(paths["backlog"]):
+            if ex["topic_key"] == tkey:
+                st_w = "already completed" if ex["mark"] == "x" else "already in BACKLOG.md"
+                print(f"🛑 Skipped duplicate topic_key `{tkey}` ({st_w} — pick a new angle or pass --force).")
+                sys.exit(3)
     line = f"- [ ] [{args.lens}] [{args.priority}] [approach:{args.approach}] [topic:{tkey}] {args.title.strip()}\n"
     with paths["backlog"].open("a", encoding="utf-8") as f:
         f.write(line)
@@ -1007,6 +1026,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_add.add_argument("--approach", default="default")
     p_add.add_argument("--topic-key")
     p_add.add_argument("--title", required=True)
+    p_add.add_argument("--force", action="store_true")
     _common(p_add)
 
     _common(sub.add_parser("unlock", help="Clear stuck lock."))

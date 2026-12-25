@@ -1,0 +1,25 @@
+{
+  "round": 1,
+  "timestamp": "2026-12-25T22:46:03+00:00",
+  "agent": "steady_otter_50",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "discover",
+  "approach": "calendar_lookahead",
+  "topic_key": "upcoming_60d_dates",
+  "verdict": "NEW",
+  "useful": 4,
+  "hits": 5,
+  "searches": [
+    "Denver Public Schools 2026 2027 calendar Jan Feb 2027",
+    "Denver SchoolChoice Round 1 2027 2028 dates",
+    "Denver snow removal rules 24 hours",
+    "federal holidays Jan Feb 2027",
+    "DPS Feb 2027 planning day",
+    "CO I-70 traction law dates requirements",
+    "SCFD Denver Zoo DMNS free days Jan Feb 2027"
+  ],
+  "sources": [],
+  "friction": "DPS calendar PDF not parsed directly (relied on 3 agreeing summaries); school district and personal renewal dates not in MEMORY.md so flagged as verify-only.",
+  "summary": "Saved 60-day Denver Jan-Feb 2027 lookahead: Dec 29 Zoo ticket drop, Jan 4/18 & Feb 15/26 DPS closures, Jan 19 SchoolChoice deadline, snow rule, I-70 traction rule."
+}

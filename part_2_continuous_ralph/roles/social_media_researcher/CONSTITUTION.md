@@ -40,7 +40,7 @@ Scout 3–5 fresh angles across:
 - Saturated or zero-signal topics rest for **14 days** before re-checking.
 - Rejected clichés or off-brand trends go permanently into `MEMORY.md` under `## Rejected / Dead Ends`.
 
-## 7. Digest Format *(Delivered Every 5 Work Rounds)*
+## 7. Digest Format *(Every `digest_every` work rounds — set in `LOOP_CONFIG.md`)*
 1. **Top 3 Testable Post Cards** (Hook, Format, Effort, Why Now)
 2. **Audience Signal Watch** (what people keep asking/complaining about)
 3. **Filtered Out / Cooldown** (hype we intentionally skipped)

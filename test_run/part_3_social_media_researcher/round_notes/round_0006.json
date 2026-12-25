@@ -1,0 +1,21 @@
+{
+  "round": 6,
+  "timestamp": "2026-12-25T22:49:02+00:00",
+  "agent": "bright_otter_37",
+  "spec_version": 2,
+  "mode": "work",
+  "lens": "maintain",
+  "approach": "peer_posts",
+  "topic_key": "ban_tired_phrases",
+  "verdict": "UPDATED",
+  "useful": 4,
+  "hits": 5,
+  "searches": [
+    "site:reddit.com restaurant OR bakery OR cafe \"instagram\" \"cliche\" OR \"tired\" OR \"cringe\" OR \"overused\" caption OR post",
+    "\"bakery\" OR \"restaurant\" social media \"cliches\" OR \"overused phrases\" OR \"stop saying\" 2025 OR 2026",
+    "site:reddit.com \"POV:\" OR \"hidden gem\" OR \"run don't walk\" food OR bakery OR restaurant annoyed OR tired"
+  ],
+  "sources": [],
+  "friction": "Reddit clich\u00e9 queries return some noisy unrelated threads; Le Cordon Bleu food-writing list is from 2021; no quantitative bakery survey on phrase fatigue.",
+  "summary": "Flagged 5 tired clich\u00e9s and trust-breakers in MEMORY.md (run-dont-walk hype, AI-looking visuals, PR talk, vague food tropes, lowkey/hidden gem) (findings/round_06_tired_cliches.md)."
+}

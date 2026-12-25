@@ -1,0 +1,22 @@
+{
+  "round": 2,
+  "timestamp": "2026-12-25T22:46:38+00:00",
+  "agent": "sharp_acorn_26",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "verify",
+  "approach": "calendar_lookahead",
+  "topic_key": "bill_check_list",
+  "verdict": "NEW",
+  "useful": 4,
+  "hits": 4,
+  "searches": [
+    "Colorado automatic renewal law CRS 6-1-732 reminder cancel",
+    "FTC click to cancel rule status 2025 2026 vacated",
+    "how to audit recurring subscriptions Apple Google Play annual renewal check",
+    "SB25-145 Colorado effective date July 2026 OR August 2026 OR 2025"
+  ],
+  "sources": [],
+  "friction": "Some 2026 blogs conflate CO SB25-145 B2B effective date (Feb 16 2026) with consumer date (Aug 6 2025). Template is calm & privacy-safe, though monthly sweeps risk reminder fatigue vs quarterly for stable bills.",
+  "summary": "Built zero-sensitive-data subscription check list verified against CO SB25-145 (25-40d notice, 1-step cancel) and Dec 2026 FTC Click-to-Cancel status."
+}

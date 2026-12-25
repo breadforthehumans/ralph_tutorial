@@ -6,12 +6,12 @@ Legend: `[ ]` open · `[~]` locked · `[x]` done · `[!]` blocked (needs human)
 
 ## Phase 1: Customer Discovery (`01_discovery`)
 - [ ] [id:S001] [phase:01_discovery] [deps:none] Define the core customer persona (neighborhood, age range, morning routine, spending comfort) — deliverable: `artifacts/S001.md`
-- [ ] [id:S002] [phase:01_discovery] [deps:S001] List the top 10 frustrations locals have with existing coffee/pastry options — deliverable: `artifacts/S002.md`
+- [ ] [id:S002] [phase:01_discovery] [deps:S001] List 10 hypothesis frustrations locals may have with existing coffee/pastry options (to verify in S004 & S006) — deliverable: `artifacts/S002.md`
 - [ ] [id:S003] [phase:01_discovery] [deps:S001] Map 5 local competitors (name, location, hours, prices, signature items) — deliverable: `artifacts/S003.md`
 - [ ] [id:S004] [phase:01_discovery] [deps:S003] Extract recurring praise and complaints from public reviews of those 5 competitors — deliverable: `artifacts/S004.md`
 - [ ] [id:S005] [phase:01_discovery] [deps:S002,S004] Write 3 sharp positioning angles that make our club obviously different — deliverable: `artifacts/S005.md`
 - [ ] [id:S006] [phase:01_discovery] [deps:S005] Draft a 7-question customer interview script (non-leading, mom-test style) — deliverable: `artifacts/S006.md`
-- [ ] [id:S007] [phase:01_discovery] [deps:S006] Create a 1-page neighborhood flyer / DM invite asking for 10-minute taste interviews — deliverable: `artifacts/S007.md`
+- [ ] [id:S007] [phase:01_discovery] [deps:S006] Create a 1-page neighborhood flyer / DM invite asking for 10-minute coffee chats (no food samples yet until Phase 3 safety check) — deliverable: `artifacts/S007.md`
 - [ ] [id:S008] [phase:01_discovery] [deps:S006] Design a simple interview tally sheet tracking willingness to pay and pickup day preference — deliverable: `artifacts/S008.md`
 - [ ] [id:S009] [phase:01_discovery] [deps:S005,S008] Define concrete go/no-go validation thresholds before spending over $500 — deliverable: `artifacts/S009.md`
 - [ ] [id:S010] [phase:01_discovery] [deps:S009] Write Phase 1 Discovery Memo summarizing target customer and validation plan — deliverable: `artifacts/S010.md`
@@ -46,7 +46,7 @@ Legend: `[ ]` open · `[~]` locked · `[x]` done · `[!]` blocked (needs human)
 - [ ] [id:S033] [phase:04_economics] [deps:S013] Spec packaging (boxes, kraft bags, greaseproof liners, cups, lids, stickers) with unit cost ranges — deliverable: `artifacts/S033.md`
 - [ ] [id:S034] [phase:04_economics] [deps:S032,S033] Calculate cost per box (ingredients + packaging + 5% waste buffer) — deliverable: `artifacts/S034.md`
 - [ ] [id:S035] [phase:04_economics] [deps:S034] Estimate labor hours per 30-box weekend batch (prep, bake, pack, pickup, cleanup) — deliverable: `artifacts/S035.md`
-- [ ] [id:S036] [phase:04_economics] [deps:S034,S035] Model gross margin and net hourly pay across 3 prices ($18, $24, $30/box) — deliverable: `artifacts/S036.md`
+- [ ] [id:S036] [phase:04_economics] [deps:S034,S035] Model gross margin and net hourly pay across 3 prices ($18, $24, $30/box — or your S020 target tiers) — deliverable: `artifacts/S036.md`
 - [ ] [id:S037] [phase:04_economics] [deps:S036] Estimate card-processing fees, sales tax handling, and refund reserve — deliverable: `artifacts/S037.md`
 - [ ] [id:S038] [phase:04_economics] [deps:S029,S037] Compute break-even subscriber count for fixed monthly costs (kitchen, insurance, software) — deliverable: `artifacts/S038.md`
 - [ ] [id:S039] [phase:04_economics] [deps:S038] Run sensitivity check: what happens if butter/coffee jumps 20% or 15% of boxes go unsold? — deliverable: `artifacts/S039.md`

@@ -1,0 +1,22 @@
+{
+  "round": 3,
+  "timestamp": "2026-12-25T22:47:15+00:00",
+  "agent": "clever_otter_35",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "challenge",
+  "approach": "real_questions",
+  "topic_key": "check_trend_audio",
+  "verdict": "NEW",
+  "useful": 4,
+  "hits": 4,
+  "searches": [
+    "site:reddit.com \"trending audio\" \"local business\" OR \"bakery\" OR \"small business\" sales OR customers OR views",
+    "\"trending audio\" \"local business\" OR \"bakery\" instagram \"empty views\" OR \"sales\" OR \"orders\" 2025 OR 2026",
+    "site:reddit.com \"r/Baking\" OR \"r/smallbusiness\" OR \"r/bakery\" \"trending audio\" instagram reels",
+    "\"original audio\" vs \"trending audio\" instagram reels local business engagement comments study 2025 OR 2026"
+  ],
+  "sources": [],
+  "friction": "Some Reddit threads include subtle self-promo (AI-tool cafe post, SMM-panel username); no controlled local-bakery sales A/B test found.",
+  "summary": "Real owner Q&A shows trending audio risks non-local Reels views and business licensing limits; local cues and muted captions beat trends (findings/round_03_trending_audio.md)."
+}

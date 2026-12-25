@@ -204,8 +204,8 @@ class TestPart3SelfImprovingRalph(unittest.TestCase):
 
         comp = self.run_cli("compare-versions", local=True).stdout
         self.assertIn("**STARTING POINT**", comp)
-        self.assertIn("**BETTER**", comp)
-        self.assertIn("**WORSE**", comp)
+        self.assertIn("**BETTER", comp)
+        self.assertIn("**WORSE", comp)
 
         rb = self.run_cli("undo-spec", "--to", "2", "--reason", "v003 usefulness dropped to 0.0", local=True)
         self.assertIn("Restored `v002` as `SPEC v004`", rb.stdout)

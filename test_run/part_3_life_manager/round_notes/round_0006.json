@@ -1,0 +1,21 @@
+{
+  "round": 6,
+  "timestamp": "2026-12-25T22:48:40+00:00",
+  "agent": "bright_acorn_18",
+  "spec_version": 2,
+  "mode": "work",
+  "lens": "maintain",
+  "approach": "calendar_lookahead",
+  "topic_key": "quarterly_backups",
+  "verdict": "NEW",
+  "useful": 4,
+  "hits": 3,
+  "searches": [
+    "CISA 3-2-1 backup rule official guidance",
+    "Apple official check last iCloud backup iPhone Settings",
+    "Google Photos check backup status Google Takeout export photos"
+  ],
+  "sources": [],
+  "friction": "Phone OS (iPhone vs Android) not recorded in MEMORY.md so included both paths; v002 quarterly-only calendar_lookahead rule fit this task well.",
+  "summary": "Drafted copy-paste quarterly photo/phone backup reminder grounded in CISA 3-2-1, Apple iCloud Backup, and Google Photos status steps, batched with quarterly billing check."
+}
