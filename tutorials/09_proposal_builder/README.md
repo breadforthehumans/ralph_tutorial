@@ -11,17 +11,20 @@
 Copy-paste this prompt into an AGY chat:
 
 ```text
-/grill-me /plan Turn the rough call notes in `tutorials/09_proposal_builder/sample_data.md` into a clean 1-page proposal template with: (1) problem & goal, (2) 2–3 clear package options, (3) what's included vs. excluded, (4) timeline, and (5) top 5 FAQs a nervous buyer might ask.
+/grill-me /plan Turn the rough call notes in `sample_data.md` into a clean 1-page proposal template with: (1) problem & goal, (2) 2–3 clear package options, (3) what's included vs. excluded, (4) timeline, and (5) top 5 FAQs a nervous buyer might ask.
 ```
 
 ## Option B: Run as a 4-Stage Ralph Loop (`ralph.py`)
 
-From the root `ralph_tutorial/` folder:
+Create a **separate folder** outside `ralph_tutorial` so you never accidentally edit the template repo:
 
 ```bash
-python3 ralph.py add-project --id 09_proposal_builder --name "Instant Quote, Proposal & FAQ Builder" --description "Turn messy discovery-call notes into a clear, jargon-free proposal outline with package options, sco" --status active
-cp tutorials/09_proposal_builder/todos.md todos/09_proposal_builder.md
-cp tutorials/09_proposal_builder/GUIDE.md notes/09_proposal_builder/GUIDE.md
+mkdir ~/09_proposal_builder && cd ~/09_proposal_builder
+python3 /path/to/ralph_tutorial/ralph.py init --name "Instant Quote, Proposal & FAQ Builder" --description "Turn messy discovery-call notes into a clear, jargon-free proposal outline with package options, sco" --standalone
+cp /path/to/ralph_tutorial/tutorials/09_proposal_builder/todos.md todos.md
+cp /path/to/ralph_tutorial/tutorials/09_proposal_builder/GUIDE.md notes/GUIDE.md
+cp /path/to/ralph_tutorial/tutorials/09_proposal_builder/sample_data.md sample_data.md
+python3 ralph.py status
 python3 ralph.py next
 ```
 

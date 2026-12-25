@@ -11,17 +11,20 @@
 Copy-paste this prompt into an AGY chat:
 
 ```text
-/goal Using `tutorials/10_review_winback/sample_data.md`, create: (1) warm, specific reply drafts for all 4 reviews (no copy-paste templates!), (2) 2 gentle win-back check-in notes for past customers, and (3) a 2-bullet summary of operational fixes to consider — saved in `notes/10_review_winback/GUIDE.md`.
+/goal Using `sample_data.md`, create: (1) warm, specific reply drafts for all 4 reviews (no copy-paste templates!), (2) 2 gentle win-back check-in notes for past customers, and (3) a 2-bullet summary of operational fixes to consider — saved in `notes/GUIDE.md`.
 ```
 
 ## Option B: Run as a 4-Stage Ralph Loop (`ralph.py`)
 
-From the root `ralph_tutorial/` folder:
+Create a **separate folder** outside `ralph_tutorial` so you never accidentally edit the template repo:
 
 ```bash
-python3 ralph.py add-project --id 10_review_winback --name "Customer Review Responses & Win-Back Notes" --description "Genuine review replies build trust fast — and gentle check-ins to past happy customers quietly bring" --status active
-cp tutorials/10_review_winback/todos.md todos/10_review_winback.md
-cp tutorials/10_review_winback/GUIDE.md notes/10_review_winback/GUIDE.md
+mkdir ~/10_review_winback && cd ~/10_review_winback
+python3 /path/to/ralph_tutorial/ralph.py init --name "Customer Review Responses & Win-Back Notes" --description "Genuine review replies build trust fast — and gentle check-ins to past happy customers quietly bring" --standalone
+cp /path/to/ralph_tutorial/tutorials/10_review_winback/todos.md todos.md
+cp /path/to/ralph_tutorial/tutorials/10_review_winback/GUIDE.md notes/GUIDE.md
+cp /path/to/ralph_tutorial/tutorials/10_review_winback/sample_data.md sample_data.md
+python3 ralph.py status
 python3 ralph.py next
 ```
 

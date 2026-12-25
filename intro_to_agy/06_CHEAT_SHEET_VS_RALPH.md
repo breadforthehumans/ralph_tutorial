@@ -8,8 +8,8 @@ Both are great! Here's the honest breakdown:
 | :--- | :--- | :--- |
 | **Setup time** | **0 seconds** — just type a `/` command | ~2 minutes (Python script + Markdown files) |
 | **Best for learning** | Seeing what AGY can do right out of the box | **Seeing *how* a loop works** (clock, locks, checklists, rotation) |
-| **Where the plan lives** | Inside AGY's session / artifacts | Plain `PROJECTS.md`, `todos/*.md`, `RUN_LOG.md`, `GUIDE.md` |
-| **Can you edit the checklist by hand anytime?** | Via chat / plan comments | Literally open `todos/*.md` and edit any checkbox! |
+| **Where the plan lives** | Inside AGY's session / artifacts | Plain `LOOP_CONFIG.md`, `todos.md`, `RUN_LOG.md`, `notes/GUIDE.md` |
+| **Can you edit the checklist by hand anytime?** | Via chat / plan comments | Literally open `todos.md` and edit any checkbox! |
 | **Custom stage rotation** | Guided by your prompt | **Guaranteed by Python** (`explore → compare → challenge → summarize`) |
 | **Multiple separate cloud VMs sharing 1 repo** | Each conversation manages its own workspace | `[~]` lock file lets separate Remote Agents share one GitHub repo |
 

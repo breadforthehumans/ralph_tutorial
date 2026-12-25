@@ -11,17 +11,20 @@
 Copy-paste this prompt into an AGY chat:
 
 ```text
-/goal Using `tutorials/04_idea_lab/sample_data.md`, generate 12 fresh promo/content ideas for Hearthstone Home Goods. Score each on (1) effort to make, (2) shopper appeal, and (3) tie-in to higher-margin items. Challenge the weakest ideas honestly, and save the top 5 with concrete next steps in `notes/04_idea_lab/GUIDE.md`.
+/goal Using `sample_data.md`, generate 12 fresh promo/content ideas for Hearthstone Home Goods. Score each on (1) effort to make, (2) shopper appeal, and (3) tie-in to higher-margin items. Challenge the weakest ideas honestly, and save the top 5 with concrete next steps in `notes/GUIDE.md`.
 ```
 
 ## Option B: Run as a 4-Stage Ralph Loop (`ralph.py`)
 
-From the root `ralph_tutorial/` folder:
+Create a **separate folder** outside `ralph_tutorial` so you never accidentally edit the template repo:
 
 ```bash
-python3 ralph.py add-project --id 04_idea_lab --name "Weekly Content & Offer Idea Lab" --description "Instead of getting 10 generic brainstorm bullets in 5 seconds, AGY generates ideas, stress-tests the" --status active
-cp tutorials/04_idea_lab/todos.md todos/04_idea_lab.md
-cp tutorials/04_idea_lab/GUIDE.md notes/04_idea_lab/GUIDE.md
+mkdir ~/04_idea_lab && cd ~/04_idea_lab
+python3 /path/to/ralph_tutorial/ralph.py init --name "Weekly Content & Offer Idea Lab" --description "Instead of getting 10 generic brainstorm bullets in 5 seconds, AGY generates ideas, stress-tests the" --standalone
+cp /path/to/ralph_tutorial/tutorials/04_idea_lab/todos.md todos.md
+cp /path/to/ralph_tutorial/tutorials/04_idea_lab/GUIDE.md notes/GUIDE.md
+cp /path/to/ralph_tutorial/tutorials/04_idea_lab/sample_data.md sample_data.md
+python3 ralph.py status
 python3 ralph.py next
 ```
 

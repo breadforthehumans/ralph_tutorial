@@ -11,17 +11,20 @@
 Copy-paste this prompt into an AGY chat:
 
 ```text
-/swarm Research the 4 prospect businesses in `tutorials/02_cold_outreach/sample_data.md` in parallel (one worker per prospect). Find one real detail worth mentioning for each, then have a verifier write 4 short, natural outreach emails (under 90 words each, no hype or buzzwords) saved in `notes/02_cold_outreach/GUIDE.md`.
+/swarm Research the 4 prospect businesses in `sample_data.md` in parallel (one worker per prospect). Find one real detail worth mentioning for each, then have a verifier write 4 short, natural outreach emails (under 90 words each, no hype or buzzwords) saved in `notes/GUIDE.md`.
 ```
 
 ## Option B: Run as a 4-Stage Ralph Loop (`ralph.py`)
 
-From the root `ralph_tutorial/` folder:
+Create a **separate folder** outside `ralph_tutorial` so you never accidentally edit the template repo:
 
 ```bash
-python3 ralph.py add-project --id 02_cold_outreach --name "Personalized Cold Outreach Kit" --description "Ditch generic 'Hope this email finds you well!' blasts. AGY researches each prospect in parallel and" --status active
-cp tutorials/02_cold_outreach/todos.md todos/02_cold_outreach.md
-cp tutorials/02_cold_outreach/GUIDE.md notes/02_cold_outreach/GUIDE.md
+mkdir ~/02_cold_outreach && cd ~/02_cold_outreach
+python3 /path/to/ralph_tutorial/ralph.py init --name "Personalized Cold Outreach Kit" --description "Ditch generic 'Hope this email finds you well!' blasts. AGY researches each prospect in parallel and" --standalone
+cp /path/to/ralph_tutorial/tutorials/02_cold_outreach/todos.md todos.md
+cp /path/to/ralph_tutorial/tutorials/02_cold_outreach/GUIDE.md notes/GUIDE.md
+cp /path/to/ralph_tutorial/tutorials/02_cold_outreach/sample_data.md sample_data.md
+python3 ralph.py status
 python3 ralph.py next
 ```
 

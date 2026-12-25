@@ -1,41 +1,41 @@
 # More Non-Programmer Project Ideas
 
-Want to test your Ralph Loop on something personal? Copy-paste any command below to add it right to your loop!
+Want to spin up a custom Ralph Loop for something personal? Make a **separate folder** and run `init --standalone`!
 
 ### 1. First Backyard Garden
 ```bash
-python3 ralph.py add-project \
-  --id backyard_garden \
+mkdir ~/backyard_garden && cd ~/backyard_garden
+python3 /path/to/ralph_tutorial/ralph.py init \
   --name "First Raised-Bed Backyard Garden" \
   --description "Easy beginner veggies for a sunny 4x8 bed on a $150 budget." \
-  --status active
+  --standalone
 ```
 
 ### 2. Comparing Used Hybrid Cars
 ```bash
-python3 ralph.py add-project \
-  --id used_hybrid_car \
+mkdir ~/used_hybrid_car && cd ~/used_hybrid_car
+python3 /path/to/ralph_tutorial/ralph.py init \
   --name "Best Used Hybrid Under $20k" \
   --description "Compare reliability, insurance, MPG, and maintenance for 2019–2023 hybrids." \
-  --status queued
+  --standalone
 ```
 
 ### 3. Planning a Family Reunion
 ```bash
-python3 ralph.py add-project \
-  --id family_reunion \
+mkdir ~/family_reunion && cd ~/family_reunion
+python3 /path/to/ralph_tutorial/ralph.py init \
   --name "Summer Family Reunion Weekend" \
   --description "Kid- and grandparent-friendly cabin rentals, meal ideas, and simple activities." \
-  --status queued
+  --standalone
 ```
 
 ### 4. Learning Guitar in 15 Minutes a Day
 ```bash
-python3 ralph.py add-project \
-  --id learn_guitar \
+mkdir ~/learn_guitar && cd ~/learn_guitar
+python3 /path/to/ralph_tutorial/ralph.py init \
   --name "15-Min/Day Beginner Guitar Plan" \
   --description "Simple 8-week practice roadmap focused on 4 easy chords and real songs." \
-  --status queued
+  --standalone
 ```
 
 ### Tip: Designing Great Tasks

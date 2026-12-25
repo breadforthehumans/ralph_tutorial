@@ -11,17 +11,20 @@
 Copy-paste this prompt into an AGY chat:
 
 ```text
-/automation every Tuesday and Thursday at 9am Pacific time, inspect `tutorials/07_followup_tracker/sample_data.md` for anyone who hasn't heard from us in 5+ days. Summarize who needs a nudge and draft a short, friendly check-in note for each (zero guilt-tripping).
+/automation every Tuesday and Thursday at 9am Pacific time, inspect `sample_data.md` for anyone who hasn't heard from us in 5+ days. Summarize who needs a nudge and draft a short, friendly check-in note for each (zero guilt-tripping).
 ```
 
 ## Option B: Run as a 4-Stage Ralph Loop (`ralph.py`)
 
-From the root `ralph_tutorial/` folder:
+Create a **separate folder** outside `ralph_tutorial` so you never accidentally edit the template repo:
 
 ```bash
-python3 ralph.py add-project --id 07_followup_tracker --name "No-Leak Sales Follow-Up Tracker" --description "Most small-business sales aren't lost to 'no' — they're lost to forgetting to follow up. AGY watches" --status active
-cp tutorials/07_followup_tracker/todos.md todos/07_followup_tracker.md
-cp tutorials/07_followup_tracker/GUIDE.md notes/07_followup_tracker/GUIDE.md
+mkdir ~/07_followup_tracker && cd ~/07_followup_tracker
+python3 /path/to/ralph_tutorial/ralph.py init --name "No-Leak Sales Follow-Up Tracker" --description "Most small-business sales aren't lost to 'no' — they're lost to forgetting to follow up. AGY watches" --standalone
+cp /path/to/ralph_tutorial/tutorials/07_followup_tracker/todos.md todos.md
+cp /path/to/ralph_tutorial/tutorials/07_followup_tracker/GUIDE.md notes/GUIDE.md
+cp /path/to/ralph_tutorial/tutorials/07_followup_tracker/sample_data.md sample_data.md
+python3 ralph.py status
 python3 ralph.py next
 ```
 
