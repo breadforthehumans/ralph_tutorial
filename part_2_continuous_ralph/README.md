@@ -23,7 +23,7 @@ Even if your friends and family **never touch Part 3**, finishing Part 2 leaves 
 
 ```mermaid
 flowchart TD
-    C["CONSTITUTION.md\n(Mission, VoI Bar, Hard Boundaries,\nReplenishment Playbook)"] --> M["continuous_ralph.py\n(Checks caps, queue & cooldowns)"]
+    C["CONSTITUTION.md\n(Mission, Usefulness Bar, Hard Boundaries,\nFresh-Ideas Playbook)"] --> M["continuous_ralph.py\n(Checks caps, queue & cooldowns)"]
     MEM["MEMORY.md\n(Known facts, Rejected, Watchlist)"] --> M
     M -->|"Queue < min_queue"| R["REPLENISH Round\nFresh Scout adds 3–5 new items\n(blocked if duplicate or on cooldown!)"]
     M -->|"Every 5 work rounds"| D["DIGEST Round\nFresh Editor distills 1 calm page\ninto DIGEST.md"]
@@ -90,7 +90,7 @@ To invent a brand-new role (e.g., *Podcast Guest Scout*, *Grant Finder*, *Home R
 1. **Mission (1 sentence):** What permanent outcome does this Role protect?
 2. **Taste & Tone:** What makes an output feel like *"yes, that's SO us"* vs. generic AI slop?
 3. **Proactive Radar:** What 3–5 signals should it check *without waiting for you to ask*?
-4. **VoI Gate (0–5):** What actually deserves to interrupt a busy human?
+4. **Usefulness Bar (0–5):** What actually deserves to interrupt a busy human?
 5. **Hard Boundaries ("Never Do"):** Sending, spending, posting, privacy, medical/legal limits.
 6. **Replenishment & Cooldowns:** Where does it look when ideas run low — and how long do dry wells rest?
 7. **Digest Format:** What fits on **one calm page** every 5 rounds?
@@ -102,7 +102,7 @@ To invent a brand-new role (e.g., *Podcast Guest Scout*, *Grant Finder*, *Home R
 | Failure Mode | Built-In Fix Here |
 | :--- | :--- |
 | Stops forever when checklist hits 0 | Automatic **`REPLENISH` (Scout) round** when `open < min_queue` |
-| Repeats the same ideas over and over | **`MEMORY.md`** + **fuzzy Jaccard dedup** (`>=70%` overlap rejected!) |
+| Repeats the same ideas over and over | **`MEMORY.md`** + **AGY reads past items** to skip repeats (even with different words or synonyms!) |
 | Wastes rounds digging dry wells | **`DEAD_END` / `NO_SIGNAL`** automatically triggers a **14-day cooldown** |
 | Drowns the human in 50 raw notes | Automatic **`DIGEST` round** every 5 work rounds → 1 calm page |
 | Burns quota overnight | Hard `deadline_at`, `max_rounds`, and **`daily_round_cap`** |
@@ -129,4 +129,4 @@ To invent a brand-new role (e.g., *Podcast Guest Scout*, *Grant Finder*, *Home R
 ## Ready for the Next Level? *(Optional Stretch: Part 3!)*
 Part 2 follows its Constitution faithfully forever — **even if the Constitution itself starts going stale** (e.g., after 10 rounds, your searches keep repeating the same websites and novelty drops to 1/5).
 
-When you're curious how an agent can **measure its own stagnation, run a Meta-Review, and safely upgrade its own `SPEC.md`**, peek at **[`../part_3_self_improving_ralph/`](../part_3_self_improving_ralph/)**!
+When you're curious how an agent can **spot when it's getting stuck or repeating itself, run a Self-Review, and safely upgrade its own `SPEC.md`**, peek at **[`../part_3_self_improving_ralph/`](../part_3_self_improving_ralph/)**!

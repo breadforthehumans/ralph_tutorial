@@ -12,14 +12,14 @@
 flowchart LR
     C["Normal AI Chat\n(Query → Response)"] --> P1["Part 1: Plan Ralph\nExecute a 100-step\nfinite plan cleanly"]
     P1 --> P2["Part 2: Continuous Ralph\nPermanent proactive ROLE\n(Constitution + Memory + Digest)"]
-    P2 --> P3["Part 3: Self-Improving Ralph\nDetect stagnation → Meta-Review\n→ Evolve Spec / Roll Back"]
+    P2 --> P3["Part 3: Self-Improving Ralph\nSpot repeating work → Self-Review\n→ Improve Plan / Undo"]
 ```
 
 | Part | Folder | What You Learn | What You Walk Away With |
 | :--- | :--- | :--- | :--- |
 | **Part 1** | [`part_1_plan_ralph/`](./part_1_plan_ralph/) | Run a **100-step finite plan** cleanly (dependencies, rolling `STATE.md`, artifact verification, `[!]` blockers, stale-lock recovery) | `plan_ralph.py` + a real **100-step business launch plan** |
-| **Part 2** ⭐ | [`part_2_continuous_ralph/`](./part_2_continuous_ralph/) | Shift from **tasks → permanent Roles** governed by a **Constitution** (auto-replenish, fuzzy dedup, cooldowns, 5 proactive lenses, 1-page `DIGEST.md`) | `continuous_ralph.py` + **3 complete Role blueprints** (*Social Media Researcher*, *Sales Lead Hunter*, *Life Manager*) |
-| **Part 3** *(Stretch)* | [`part_3_self_improving_ralph/`](./part_3_self_improving_ralph/) | Notice when a strategy gets stale (query overlap, novelty decay, zero-hit streak), run a **Meta-Review**, safely evolve `SPEC.md` behind **SHA-256 locked immutable rules**, compare epochs, and roll back regressions | `self_improving_ralph.py` + live **14-round stagnation & pivot demo** |
+| **Part 2** ⭐ | [`part_2_continuous_ralph/`](./part_2_continuous_ralph/) | Shift from **tasks → permanent Roles** governed by a **Constitution** (auto-refill, AGY duplicate checking, resting periods, 5 rotating habits, 1-page `DIGEST.md`) | `continuous_ralph.py` + **3 complete Role blueprints** (*Social Media Researcher*, *Sales Lead Hunter*, *Life Manager*) |
+| **Part 3** *(Stretch)* | [`part_3_self_improving_ralph/`](./part_3_self_improving_ralph/) | Let **AGY** spot repeated ideas (even with synonyms!), run a **Self-Review**, safely update `SPEC.md` behind **locked safety rules**, compare versions, and undo bad changes | `self_improving_ralph.py` + live **14-round synonym & self-review demo** |
 
 > **Teaching Tip:** If your group only finishes **Part 2**, they still leave with an extraordinary, reusable proactive AI teammate! Part 3 is there whenever they're ready to peek at how adaptive double-loop agents work.
 
@@ -27,11 +27,11 @@ flowchart LR
 
 ## Try the Instant No-Setup Preview (Part 3 Demo)
 
-Watch a real 14-round Sales Lead Hunter spot repeating searches in `SPEC v001`, pivot to live trigger events in `SPEC v002`, and jump from `1.44` → `4.00` novelty:
+Watch a real 14-round Sales Lead Hunter spot repeating searches in `SPEC v001`, pivot to live trigger events in `SPEC v002`, and jump from `1.44` → `4.00` usefulness:
 
 ```bash
-python3 part_3_self_improving_ralph/self_improving_ralph.py compare-epochs \
-  --dir part_3_self_improving_ralph/examples/worked_stagnation_demo
+python3 part_3_self_improving_ralph/self_improving_ralph.py compare-versions \
+  --dir part_3_self_improving_ralph/examples/worked_self_review_demo
 ```
 
 ---

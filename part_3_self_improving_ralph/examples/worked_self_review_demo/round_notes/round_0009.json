@@ -5,15 +5,15 @@
   "spec_version": 1,
   "mode": "work",
   "lens": "discover",
-  "strategy_tag": "generic_directory",
+  "approach": "directory_search",
   "topic_key": "demo_r9",
   "verdict": "DUPLICATE",
-  "novelty": 1,
+  "useful": 1,
   "hits": 0,
-  "queries": [
-    "portland dental clinics best list"
+  "searches": [
+    "top rated dental offices portland"
   ],
   "sources": [],
   "friction": "",
-  "summary": "Repeating same 6 URLs."
+  "summary": "Nothing new found."
 }

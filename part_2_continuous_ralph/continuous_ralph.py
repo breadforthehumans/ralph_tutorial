@@ -11,12 +11,12 @@ Purpose:
     To   "Run a permanent, proactive ROLE governed by a Constitution/Spec."
 
 What makes a Role continuous (instead of stopping when a list hits 0)?
-  1. CONSTITUTION.md  — Mission, taste, proactive radar, VoI bar, and Hard Boundaries.
+  1. CONSTITUTION.md  — Mission, taste, proactive radar, usefulness bar, and Hard Boundaries.
   2. Never-empty loop — When open items < `min_queue`, `next` automatically triggers
                         a `replenish` (Scout) round instead of stopping!
   3. 5 Proactive Lenses — Rotates `discover -> verify -> challenge -> synthesize -> maintain`.
-  4. Dedup & Cooldowns — Rejects near-duplicate topics (Jaccard similarity) and puts
-                         dry wells (`NO_SIGNAL` / `DEAD_END`) on cooldown so rounds aren't wasted!
+  4. AGY Duplicate Check & Cooldowns — Exact topic-key/cooldown tracking in Python, while
+                         AGY itself reads existing items & memory to catch repeats and synonyms!
   5. Living Memory & Digest — `MEMORY.md` prevents nagging/repeating; every `digest_every`
                               rounds, a `digest` round distills a calm 1-page `DIGEST.md`.
   6. Safe Energy Caps — Honors `deadline_at`, `max_rounds`, and `daily_round_cap`.
@@ -86,12 +86,6 @@ LENS_GUIDANCE = {
 PRIORITIES = ["p0", "p1", "p2"]
 VERDICTS = ["NEW", "UPDATED", "NO_SIGNAL", "DEAD_END", "DUPLICATE", "REPLENISHED", "DIGESTED"]
 
-STOPWORDS = {
-    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "in",
-    "into", "is", "it", "its", "of", "on", "or", "our", "that", "the", "their",
-    "this", "to", "vs", "with", "your",
-}
-
 ADJECTIVES = ["steady", "curious", "sharp", "calm", "bright", "kind", "clever", "nimble", "brave", "crisp"]
 NOUNS = ["scout", "owl", "otter", "badger", "finch", "lantern", "compass", "acorn", "beacon", "cedar"]
 
@@ -159,7 +153,7 @@ def _ensure_initialized(paths: dict[str, Path]) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Time, Tokens & Similarity (Deterministic Dedup / Cooldowns)
+# Time & Simple Helpers
 # ---------------------------------------------------------------------------
 
 def utc_now() -> datetime:
@@ -181,17 +175,6 @@ def parse_iso(value: str) -> datetime | None:
     except ValueError:
         return None
     return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
-
-
-def tokenize(text: str) -> set[str]:
-    words = re.findall(r"[a-z0-9]+", text.lower())
-    return {w for w in words if len(w) > 2 and w not in STOPWORDS}
-
-
-def jaccard(a: set[str], b: set[str]) -> float:
-    if not a or not b:
-        return 0.0
-    return len(a & b) / len(a | b)
 
 
 def slugify_topic(text: str) -> str:
@@ -611,6 +594,8 @@ def cmd_next(args: argparse.Namespace) -> None:
         print("\n" + "=" * 68)
         print(f"  MODE: REPLENISH (PROACTIVE SCOUT ROUND) — {agent_id}")
         print("=" * 68)
+        existing_list = "\n".join(f"  - [{i['lens']}] `{i['topic_key']}`: {i['text']}" for i in items if i["mark"] != "x") or "  (none open yet)"
+        recent_done = "\n".join(f"  - Round #{r.get('round')}: {r.get('summary')}" for r in rows[-8:]) or "  (none yet)"
         print(f"""--- COPY-PASTE PROMPT FOR FRESH SCOUT WORKER ---
 You are a fresh Proactive Scout ({agent_id}) for the Role: **{cfg.get('project_name')}**.
 
@@ -618,12 +603,18 @@ Your backlog dropped below `min_queue` ({cfg.get('min_queue')}) — instead of s
 you replenish it thoughtfully so this Role keeps delivering value continuously!
 
 READ:
-1. Full `CONSTITUTION.md` (especially Proactive Radar, VoI Gate, and Replenishment Playbook)
+1. Full `CONSTITUTION.md` (especially Proactive Radar, Usefulness Bar, and Replenishment Playbook)
 2. `MEMORY.md` (never re-propose rejected or already-answered items!)
-3. Active cooldown topics to AVOID: {cool_str}
+3. Active resting (cooldown) topics to AVOID: {cool_str}
+
+CURRENT OPEN ITEMS (use your own judgment to avoid repeats, even with different words or synonyms!):
+{existing_list}
+
+RECENT ROUNDS (skip anything already covered under a different name):
+{recent_done}
 
 YOUR TASK:
-Propose 3–5 genuinely NEW, high-Value-of-Information items across different lenses
+Propose 3–5 genuinely NEW, truly useful items across different lenses
 ({", ".join(LENSES)}). Add each using:
   python3 continuous_ralph.py add-item --lens <lens> --priority <p0|p1|p2> --topic-key <short_slug> --title "<clear proactive item>"
 
@@ -716,25 +707,20 @@ def cmd_add_item(args: argparse.Namespace) -> None:
     _ensure_initialized(paths)
 
     tkey = slugify_topic(args.topic_key or args.title)
-    new_tokens = tokenize(args.title)
 
     if not args.force:
         # 1. Active cooldown check
         cools = active_cooldowns(read_ledger(paths["ledger"]))
         if tkey in cools:
-            print(f"🛑 Skipped: topic `{tkey}` is on cooldown until {cools[tkey]}. (Pass --force to override.)")
+            print(f"🛑 Skipped: topic `{tkey}` is resting until {cools[tkey]}. (Pass --force to override.)")
             sys.exit(3)
 
-        # 2. Exact & fuzzy Jaccard dedup against open/locked items
+        # 2. Exact topic_key check (AGY itself checks meaning & synonyms during Scout rounds!)
         for existing in parse_backlog(paths["backlog"]):
             if existing["mark"] == "x":
                 continue
             if existing["topic_key"] == tkey:
                 print(f"🛑 Skipped duplicate topic_key `{tkey}` (already in BACKLOG.md).")
-                sys.exit(3)
-            sim = jaccard(new_tokens, tokenize(str(existing["text"])))
-            if sim >= 0.70:
-                print(f"🛑 Skipped near-duplicate ({sim:.0%} overlap) with: {existing['text']}")
                 sys.exit(3)
 
     line = f"- [ ] [{args.lens}] [{args.priority}] [topic:{tkey}] {args.title.strip()}\n"
@@ -930,7 +916,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_next.add_argument("--sync", action="store_true")
     _common(p_next)
 
-    p_add = sub.add_parser("add-item", help="Add a proactive item (with dedup + cooldown check).")
+    p_add = sub.add_parser("add-item", help="Add a proactive item (blocks exact duplicate keys & resting topics).")
     p_add.add_argument("--lens", default="discover", choices=LENSES)
     p_add.add_argument("--priority", default="p1", choices=PRIORITIES)
     p_add.add_argument("--topic-key")

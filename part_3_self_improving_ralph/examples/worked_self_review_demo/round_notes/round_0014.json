@@ -5,15 +5,15 @@
   "spec_version": 2,
   "mode": "work",
   "lens": "synthesize",
-  "strategy_tag": "trigger_events",
+  "approach": "real_world_news",
   "topic_key": "demo_r14",
   "verdict": "NEW",
-  "novelty": 3,
+  "useful": 3,
   "hits": 1,
-  "queries": [
-    "chamber commerce new member ribbon cutting"
+  "searches": [
+    "chamber of commerce ribbon cutting local business"
   ],
   "sources": [],
   "friction": "",
-  "summary": "Ribbon-cutting partner lead."
+  "summary": "Warm partner intro found."
 }

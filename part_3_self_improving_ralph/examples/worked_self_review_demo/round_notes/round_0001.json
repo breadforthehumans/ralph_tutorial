@@ -5,12 +5,12 @@
   "spec_version": 1,
   "mode": "work",
   "lens": "discover",
-  "strategy_tag": "generic_directory",
+  "approach": "directory_search",
   "topic_key": "demo_r1",
   "verdict": "NEW",
-  "novelty": 4,
+  "useful": 4,
   "hits": 2,
-  "queries": [
+  "searches": [
     "portland dental clinics website"
   ],
   "sources": [],

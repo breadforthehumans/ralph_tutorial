@@ -17,7 +17,7 @@ Legend: `[ ]` open · `[~]` locked · `[x]` done · `[!]` blocked (needs human)
 - [ ] [id:S010] [phase:01_discovery] [deps:S009] Write Phase 1 Discovery Memo summarizing target customer and validation plan — deliverable: `artifacts/S010.md`
 
 ## Phase 2: Offer & Subscription Design (`02_offer`)
-- [ ] [id:S011] [phase:02_offer] [deps:S010] Pick 3 core menu items for the pop-up MVP (1 signature pastry, 1 savory, 1 beverage) — deliverable: `artifacts/S011.md`
+- [ ] [id:S011] [phase:02_offer] [deps:S010] Pick 3 core menu items for the first pop-up menu (1 signature pastry, 1 savory, 1 beverage) — deliverable: `artifacts/S011.md`
 - [ ] [id:S012] [phase:02_offer] [deps:S011] Draft 2 optional seasonal rotation ideas so repeat subscribers stay excited — deliverable: `artifacts/S012.md`
 - [ ] [id:S013] [phase:02_offer] [deps:S011] Design 3 subscription tiers (Weekly Box, Bi-Weekly Box, Office Morning Pack) — deliverable: `artifacts/S013.md`
 - [ ] [id:S014] [phase:02_offer] [deps:S013] Define Founding Member perks for the first 30 subscribers (price lock, early pickup, bonus item) — deliverable: `artifacts/S014.md`
@@ -41,10 +41,10 @@ Legend: `[ ]` open · `[~]` locked · `[x]` done · `[!]` blocked (needs human)
 - [ ] [id:S030] [phase:03_compliance] [deps:S029] Compile Compliance Readiness Checklist flagging every item requiring human verification — deliverable: `artifacts/S030.md`
 
 ## Phase 4: Sourcing & Unit Economics (`04_economics`)
-- [ ] [id:S031] [phase:04_economics] [deps:S011] Break down exact bill of materials (ingredients per batch) for all 3 MVP menu items — deliverable: `artifacts/S031.md`
+- [ ] [id:S031] [phase:04_economics] [deps:S011] Break down exact bill of materials (ingredients per batch) for all 3 starter menu items — deliverable: `artifacts/S031.md`
 - [ ] [id:S032] [phase:04_economics] [deps:S031] Compare retail warehouse vs. regional distributor prices for flour, butter, sugar, and coffee beans — deliverable: `artifacts/S032.md`
 - [ ] [id:S033] [phase:04_economics] [deps:S013] Spec packaging (boxes, kraft bags, greaseproof liners, cups, lids, stickers) with unit cost ranges — deliverable: `artifacts/S033.md`
-- [ ] [id:S034] [phase:04_economics] [deps:S032,S033] Calculate per-box COGS (ingredients + packaging + 5% waste buffer) — deliverable: `artifacts/S034.md`
+- [ ] [id:S034] [phase:04_economics] [deps:S032,S033] Calculate cost per box (ingredients + packaging + 5% waste buffer) — deliverable: `artifacts/S034.md`
 - [ ] [id:S035] [phase:04_economics] [deps:S034] Estimate labor hours per 30-box weekend batch (prep, bake, pack, pickup, cleanup) — deliverable: `artifacts/S035.md`
 - [ ] [id:S036] [phase:04_economics] [deps:S034,S035] Model gross margin and net hourly pay across 3 prices ($18, $24, $30/box) — deliverable: `artifacts/S036.md`
 - [ ] [id:S037] [phase:04_economics] [deps:S036] Estimate card-processing fees, sales tax handling, and refund reserve — deliverable: `artifacts/S037.md`
@@ -113,7 +113,7 @@ Legend: `[ ]` open · `[~]` locked · `[x]` done · `[!]` blocked (needs human)
 - [ ] [id:S090] [phase:09_pilot] [deps:S089] Complete Pre-Launch Go/No-Go Review combining Compliance, Economics, Ops, and Marketing — deliverable: `artifacts/S090.md`
 
 ## Phase 10: Launch Review & Transition to Continuous Work (`10_transition`)
-- [ ] [id:S091] [phase:10_transition] [deps:S090] Build a 30-day revenue, retention, and box-count KPI scorecard — deliverable: `artifacts/S091.md`
+- [ ] [id:S091] [phase:10_transition] [deps:S090] Build a 30-day revenue, retention, and box-count numbers-to-track sheet — deliverable: `artifacts/S091.md`
 - [ ] [id:S092] [phase:10_transition] [deps:S091] Design a weekly Sunday 30-minute owner review ritual (sales, waste, feedback, inventory) — deliverable: `artifacts/S092.md`
 - [ ] [id:S093] [phase:10_transition] [deps:S091] Draft a customer win-back & subscription-save message for anyone who pauses — deliverable: `artifacts/S093.md`
 - [ ] [id:S094] [phase:10_transition] [deps:S091] Draft a review-request note sent after a subscriber's 2nd happy box — deliverable: `artifacts/S094.md`

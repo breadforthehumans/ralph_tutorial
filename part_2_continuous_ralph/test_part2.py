@@ -81,14 +81,12 @@ class TestPart2ContinuousRalph(unittest.TestCase):
         self.assertEqual(dup1.returncode, 3)
         self.assertIn("duplicate topic_key", dup1.stdout)
 
-        # Near-duplicate phrasing (>=70% Jaccard overlap) must fail
-        dup2 = self.run_cli(
-            "add-item", "--lens", "discover", "--topic-key", "other_slug",
-            "--title", "Scan new Portland bakery remodel permits from last 30 days",
-            local=True, check=False,
-        )
-        self.assertEqual(dup2.returncode, 3)
-        self.assertIn("near-duplicate", dup2.stdout)
+        # Synonym / reworded phrasing is NOT blocked by rigid word math — AGY judges meaning!
+        # Verify the Scout prompt gives AGY the existing items & recent rounds to catch synonyms itself.
+        scout = self.run_cli("next", "--force-mode", "replenish", "--agent", "scout_check", local=True)
+        self.assertIn("synonyms", scout.stdout)
+        self.assertIn("portland_bakery_permits", scout.stdout)
+        self.run_cli("unlock", local=True)
 
         # Mark an item DEAD_END -> auto-applies 14-day cooldown -> re-add blocked!
         self.run_cli("next", "--agent", "scout1", local=True)
@@ -103,7 +101,7 @@ class TestPart2ContinuousRalph(unittest.TestCase):
             "--title", "Retry dry well topic right away", local=True, check=False,
         )
         self.assertEqual(blocked.returncode, 3)
-        self.assertIn("on cooldown", blocked.stdout)
+        self.assertIn("is resting until", blocked.stdout)
 
     def test_auto_replenish_and_auto_digest_and_lens_rotation(self) -> None:
         self.init_role("social_media_researcher", min_queue="11", digest_every="2")

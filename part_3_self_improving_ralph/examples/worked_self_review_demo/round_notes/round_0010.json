@@ -1,0 +1,17 @@
+{
+  "round": 10,
+  "timestamp": "2026-12-15T10:00:00+00:00",
+  "agent": "demo_agent",
+  "spec_version": 1,
+  "mode": "self_review",
+  "lens": "synthesize",
+  "approach": "self_review",
+  "topic_key": "demo_r10",
+  "verdict": "SELF_REVIEW",
+  "useful": 4,
+  "hits": 1,
+  "searches": [],
+  "sources": [],
+  "friction": "",
+  "summary": "AGY spotted the synonym loop across Rounds 5\u20139 and pivoted to real_world_news in v002!"
+}

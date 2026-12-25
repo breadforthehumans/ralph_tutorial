@@ -5,15 +5,15 @@
   "spec_version": 2,
   "mode": "work",
   "lens": "discover",
-  "strategy_tag": "trigger_events",
+  "approach": "real_world_news",
   "topic_key": "demo_r13",
   "verdict": "NEW",
-  "novelty": 4,
+  "useful": 4,
   "hits": 1,
-  "queries": [
-    "hiring office manager dental clinic portland"
+  "searches": [
+    "hiring office manager dental portland"
   ],
   "sources": [],
   "friction": "",
-  "summary": "New expansion role posted 4d ago."
+  "summary": "Expansion role posted 4 days ago."
 }

@@ -5,13 +5,13 @@
   "spec_version": 1,
   "mode": "work",
   "lens": "discover",
-  "strategy_tag": "generic_directory",
+  "approach": "directory_search",
   "topic_key": "demo_r3",
   "verdict": "UPDATED",
-  "novelty": 2,
+  "useful": 2,
   "hits": 1,
-  "queries": [
-    "portland dental clinics directory"
+  "searches": [
+    "portland family dentistry list"
   ],
   "sources": [],
   "friction": "",

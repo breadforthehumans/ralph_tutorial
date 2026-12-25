@@ -5,15 +5,15 @@
   "spec_version": 1,
   "mode": "work",
   "lens": "discover",
-  "strategy_tag": "generic_directory",
+  "approach": "directory_search",
   "topic_key": "demo_r7",
   "verdict": "DUPLICATE",
-  "novelty": 0,
+  "useful": 0,
   "hits": 0,
-  "queries": [
-    "portland dental clinics directory list"
+  "searches": [
+    "oral care practices oregon reviews"
   ],
   "sources": [],
   "friction": "",
-  "summary": "Zero new leads."
+  "summary": "Still the same handful of clinics."
 }

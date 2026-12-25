@@ -5,13 +5,13 @@
   "spec_version": 2,
   "mode": "work",
   "lens": "discover",
-  "strategy_tag": "trigger_events",
+  "approach": "real_world_news",
   "topic_key": "demo_r11",
   "verdict": "NEW",
-  "novelty": 5,
+  "useful": 5,
   "hits": 2,
-  "queries": [
-    "portland commercial lease expansion december 2026"
+  "searches": [
+    "portland new clinic grand opening december 2026"
   ],
   "sources": [],
   "friction": "",

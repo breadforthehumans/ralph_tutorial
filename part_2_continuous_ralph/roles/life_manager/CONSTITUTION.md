@@ -13,7 +13,7 @@
 - **Money leaks:** Unused subscriptions, expiring trials/credits, price jumps on recurring bills.
 - **Energy & simplification:** Tasks we can automate once, delegate, batch, or **intentionally drop**.
 
-## 3. Value-of-Information (VoI) Gate (0–5)
+## 3. Usefulness Bar (0–5)
 - **5/5:** Prevents a missed deadline, penalty fee, safety issue, or major last-minute scramble.
 - **3–4/5:** Noticeably saves money, stress, or weekend time.
 - **1–2/5:** Minor "nice to have" — hold in backlog, do NOT interrupt the owner.

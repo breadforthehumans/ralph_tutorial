@@ -5,15 +5,15 @@
   "spec_version": 1,
   "mode": "work",
   "lens": "discover",
-  "strategy_tag": "generic_directory",
+  "approach": "directory_search",
   "topic_key": "demo_r6",
   "verdict": "NO_SIGNAL",
-  "novelty": 1,
+  "useful": 1,
   "hits": 0,
-  "queries": [
-    "portland dental clinics reviews"
+  "searches": [
+    "tooth doctors portland directory"
   ],
   "sources": [],
   "friction": "",
-  "summary": "Repeated directory listings."
+  "summary": "Different words, exact same results."
 }

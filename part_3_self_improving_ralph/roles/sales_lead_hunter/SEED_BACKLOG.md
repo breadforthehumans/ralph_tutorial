@@ -1,8 +1,8 @@
-# Adaptive Backlog: Sales Lead Hunter
+# Backlog: Sales Lead Hunter
 
-- [ ] [discover] [p0] [strategy:generic_directory] [topic:local_dental_list] Find 3 independent local dental offices needing better online booking visibility
-- [ ] [verify] [p1] [strategy:generic_directory] [topic:verify_dental_sites] Check which shortlisted clinics lack fresh review links or mobile hours
-- [ ] [challenge] [p1] [strategy:generic_directory] [topic:filter_franchises] Disqualify multi-location corporate chains with locked HQ marketing
-- [ ] [discover] [p1] [strategy:trigger_events] [topic:new_commercial_permits] Scan recent local news for business expansions or newly opened locations
-- [ ] [synthesize] [p1] [strategy:trigger_events] [topic:rank_trigger_yield] Compare lead quality from generic directories vs. live expansion triggers
-- [ ] [maintain] [p2] [strategy:review_gaps] [topic:audit_stale_leads] Prune inactive or repeated prospects from `MEMORY.md`
+- [ ] [discover] [p0] [approach:directory_search] [topic:local_dental_list] Find 3 independent local dental offices needing better online booking
+- [ ] [verify] [p1] [approach:directory_search] [topic:verify_dental_sites] Check which shortlisted clinics are missing fresh review links or mobile hours
+- [ ] [challenge] [p1] [approach:directory_search] [topic:filter_chains] Skip multi-location chains locked into corporate marketing
+- [ ] [discover] [p1] [approach:real_world_news] [topic:new_expansions] Look for recent local news about businesses expanding or opening a second spot
+- [ ] [synthesize] [p1] [approach:real_world_news] [topic:compare_sources] Compare lead quality from directories vs. real-world news
+- [ ] [maintain] [p2] [approach:customer_reviews] [topic:clean_old_leads] Tidy inactive or repeated businesses out of `MEMORY.md`

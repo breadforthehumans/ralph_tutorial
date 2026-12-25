@@ -5,15 +5,15 @@
   "spec_version": 1,
   "mode": "work",
   "lens": "discover",
-  "strategy_tag": "generic_directory",
+  "approach": "directory_search",
   "topic_key": "demo_r8",
   "verdict": "NO_SIGNAL",
-  "novelty": 0,
+  "useful": 0,
   "hits": 0,
-  "queries": [
-    "portland dental clinics website list"
+  "searches": [
+    "local smile studios near downtown"
   ],
   "sources": [],
   "friction": "",
-  "summary": "Completely exhausted."
+  "summary": "Completely dry \u2014 synonym loop!"
 }

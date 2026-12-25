@@ -24,4 +24,4 @@ Every fresh AGY worker executing a single step from `PLAN.md` follows these rule
    Do not manually edit `[~]` locks in `PLAN.md` or run `git commit` / `git push` — hand back a 1-sentence summary so `plan_ralph.py finish` records it cleanly.
 
 7. **Single-quote summaries containing `$`.**
-   Use `--summary 'Unit COGS is $4.85/box'`, never double quotes `"..."` (bash strips `$4`!).
+   Use `--summary 'Cost per box is $4.85/box'`, never double quotes `"..."` (bash strips `$4`!).

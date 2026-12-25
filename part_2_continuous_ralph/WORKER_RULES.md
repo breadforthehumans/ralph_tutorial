@@ -11,7 +11,7 @@ Every fresh AGY worker serving a permanent Role follows these rules on every rou
 3. **Be proactive — AND ruthless about signal-to-noise.**
    A boring, honest `NO_SIGNAL` or `DEAD_END` (which puts a dry topic on cooldown!) is **much more valuable** than padded fluff. Score your novelty honestly from `0` (repeat) to `5` (decision-changing discovery).
 
-4. **Tag provenance honestly.**
+4. **Say where each fact came from.**
    - `[VERIFIED SOURCE]` — checked directly on an official site, primary listing, or real review
    - `[INFERENCE]` — your reasoned judgment based on verified facts
    - `[NEEDS HUMAN CHECK]` — confirm manually before acting, posting, or buying

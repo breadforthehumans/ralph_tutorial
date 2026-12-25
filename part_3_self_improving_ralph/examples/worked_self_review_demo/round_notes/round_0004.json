@@ -5,15 +5,15 @@
   "spec_version": 1,
   "mode": "work",
   "lens": "challenge",
-  "strategy_tag": "generic_directory",
+  "approach": "directory_search",
   "topic_key": "demo_r4",
   "verdict": "DEAD_END",
-  "novelty": 1,
+  "useful": 1,
   "hits": 0,
-  "queries": [
-    "portland dental franchise check"
+  "searches": [
+    "dental chain franchise check"
   ],
   "sources": [],
   "friction": "",
-  "summary": "Mostly corporate chains."
+  "summary": "Mostly big corporate chains."
 }

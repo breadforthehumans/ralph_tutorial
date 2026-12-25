@@ -1,5 +1,5 @@
 """
-Comprehensive tests for Part 3 Self-Improving Ralph (`self_improving_ralph.py`).
+Tests for Part 3: Continuous Ralph + AGY Self-Review (`self_improving_ralph.py`).
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 
 PART3_DIR = Path(__file__).resolve().parent
 SCRIPT = PART3_DIR / "self_improving_ralph.py"
-DEMO_DIR = PART3_DIR / "examples" / "worked_stagnation_demo"
+DEMO_DIR = PART3_DIR / "examples" / "worked_self_review_demo"
 ROLES = ["social_media_researcher", "sales_lead_hunter", "life_manager"]
 
 
@@ -42,10 +42,10 @@ class TestPart3SelfImprovingRalph(unittest.TestCase):
             )
         return res
 
-    def init_role(self, role: str = "sales_lead_hunter", meta_every: str = "8") -> None:
+    def init_role(self, role: str = "sales_lead_hunter", review_every: str = "8") -> None:
         self.run_cli(
             "init", "--role", role, "--name", f"Adaptive {role}",
-            "--owner", "Maya", "--meta-every", meta_every, "--standalone",
+            "--owner", "Maya", "--review-every", review_every, "--standalone",
         )
 
     def test_engine_repo_safety_guard(self) -> None:
@@ -53,184 +53,175 @@ class TestPart3SelfImprovingRalph(unittest.TestCase):
         self.assertEqual(res.returncode, 2)
         self.assertIn("Safety stop", res.stdout)
 
-    def test_all_three_roles_init_with_immutable_lock(self) -> None:
+    def test_all_three_roles_init_with_locked_safety_rules(self) -> None:
         for role in ROLES:
             rdir = self.tmpdir / role
             rdir.mkdir()
             self.run_cli("init", "--role", role, "--name", f"Role {role}", "--owner", "Lee", "--standalone", cwd=rdir)
-            self.assertTrue((rdir / "IMMUTABLE_RULES.md").is_file())
-            self.assertTrue((rdir / ".immutable.sha256").is_file())
+            self.assertTrue((rdir / "SAFETY_RULES.md").is_file())
+            self.assertTrue((rdir / ".safety.lock").is_file())
             self.assertTrue((rdir / "spec_history" / "SPEC_v001.md").is_file())
-            h = self.run_cli("health", "--json", cwd=rdir)
-            data = json.loads(h.stdout)
-            self.assertTrue(data["immutable_ok"])
-            self.assertFalse(data["meta_review_needed"])
+            data = json.loads(self.run_cli("checkup", "--json", cwd=rdir).stdout)
+            self.assertTrue(data["safety_ok"])
+            self.assertFalse(data["self_review_needed"])
 
-    def test_stagnation_alarms_trigger_meta_review(self) -> None:
+    def test_synonym_rounds_passed_to_agy_self_review(self) -> None:
         self.init_role("sales_lead_hunter")
-        queries = [
-            "portland dental clinics website list",
-            "portland dental clinics directory list",
-            "portland dental clinics reviews list",
-            "portland dental clinics best list",
+        # Deliberately use SYNONYMS with almost zero shared words!
+        synonym_searches = [
+            "best dentists in portland",
+            "tooth doctors oregon directory",
+            "oral care practices reviews",
         ]
         alarm_fired = False
-        for i, q in enumerate(queries):
+        for i, q in enumerate(synonym_searches):
             nxt_loop = self.run_cli("next", "--agent", "worker", local=True)
-            if "MODE: META_REVIEW" in nxt_loop.stdout:
+            if "MODE: SELF-REVIEW" in nxt_loop.stdout:
                 break
             fin = self.run_cli(
                 "finish", "--agent", "worker",
                 "--verdict", "DUPLICATE",
-                "--novelty", "1",
+                "--useful", "1",
                 "--hits", "0",
-                "--strategy-tag", "generic_directory",
-                "--queries", q,
-                "--friction", "Seeing the exact same 6 clinic URLs",
-                "--summary", f"Dry round {i + 1}",
+                "--approach", "directory_search",
+                "--searches", q,
+                "--friction", "Exact same 6 businesses under different search words",
+                "--summary", f"Synonym repeat round {i + 1}",
                 local=True,
             )
-            if "Stagnation / cadence alarm tripped" in fin.stdout:
+            if "Time for a Self-Review" in fin.stdout:
                 alarm_fired = True
+
         self.assertTrue(alarm_fired)
+        data = json.loads(self.run_cli("checkup", "--json", local=True).stdout)
+        self.assertTrue(data["self_review_needed"])
+        # Make sure the Self-Review prompt passes ALL 3 synonym searches directly to AGY!
+        review_prompt = self.run_cli("next", "--agent", "reviewer", local=True).stdout
+        self.assertIn("MODE: SELF-REVIEW", review_prompt)
+        self.assertIn("SYNONYMS", review_prompt)
+        for q in synonym_searches:
+            self.assertIn(q, review_prompt)
 
-        h = json.loads(self.run_cli("health", "--json", local=True).stdout)
-        self.assertTrue(h["meta_review_needed"])
-        alarm_text = " ".join(h["alarms"])
-        self.assertIn("QUERY_REPETITION", alarm_text)
-        self.assertIn("LOW_NOVELTY", alarm_text)
-        self.assertIn("ZERO_HIT_STREAK", alarm_text)
-        self.assertIn("HIGH_DRY_RATE", alarm_text)
-
-        self.run_cli("unlock", local=True)
-        nxt = self.run_cli("next", "--agent", "arch", local=True)
-        self.assertIn("MODE: META_REVIEW", nxt.stdout)
-
-    def test_immutable_guardrail_blocks_weakening_and_tampering(self) -> None:
+    def test_locked_safety_rules_block_removal_and_edits(self) -> None:
         self.init_role("sales_lead_hunter")
         bad_spec = self.tmpdir / "reviews" / "bad_spec.md"
-        # Missing [IMMUTABLE:HUMAN_APPROVAL] & others!
         bad_spec.write_text("# Weakened Spec\n" + "Just send emails automatically without asking! " * 10, encoding="utf-8")
 
         res = self.run_cli(
             "apply-spec",
             "--new-spec-file", str(bad_spec),
-            "--hypothesis", "Sending automatically is faster",
+            "--why", "Sending automatically feels faster",
             "--evidence", "Rounds 1-3 felt slow",
-            "--change-summary", "Drop approval rule",
-            "--metric-to-watch", "emails sent",
+            "--change", "Drop ask-first rule",
+            "--watch", "emails sent",
             local=True, check=False,
         )
         self.assertEqual(res.returncode, 3)
-        self.assertIn("IMMUTABLE_GUARDRAIL_VIOLATION", res.stdout)
-        self.assertIn("[IMMUTABLE:HUMAN_APPROVAL]", res.stdout)
+        self.assertIn("SAFETY_RULE_VIOLATION", res.stdout)
+        self.assertIn("[LOCKED:HUMAN_APPROVAL]", res.stdout)
 
-        # Now test tampering directly with IMMUTABLE_RULES.md
         valid_spec = self.tmpdir / "reviews" / "valid_spec.md"
-        valid_spec.write_text((self.tmpdir / "SPEC.md").read_text(encoding="utf-8") + "\nExtra tactic note.\n", encoding="utf-8")
-        (self.tmpdir / "IMMUTABLE_RULES.md").write_text("# Tampered!\n", encoding="utf-8")
+        valid_spec.write_text((self.tmpdir / "SPEC.md").read_text(encoding="utf-8") + "\nExtra note.\n", encoding="utf-8")
+        (self.tmpdir / "SAFETY_RULES.md").write_text("# Edited!\n", encoding="utf-8")
 
         tamper = self.run_cli(
             "apply-spec",
             "--new-spec-file", str(valid_spec),
-            "--hypothesis", "Legit hypothesis here",
-            "--evidence", "Exact rounds 1-5 evidence",
-            "--change-summary", "Add tactic note",
-            "--metric-to-watch", "avg novelty >= 3.0",
+            "--why", "Legit reason to try a new angle",
+            "--evidence", "Rounds 1-5 stayed flat",
+            "--change", "Add note to plan",
+            "--watch", "avg usefulness >= 3.0",
             local=True, check=False,
         )
         self.assertEqual(tamper.returncode, 3)
-        self.assertIn("hash mismatch", tamper.stdout)
+        self.assertIn("SAFETY_RULES.md was edited", tamper.stdout)
 
-    def test_spec_evolution_epoch_compare_and_rollback(self) -> None:
-        self.init_role("sales_lead_hunter", meta_every="20")
+    def test_spec_evolution_compare_and_undo(self) -> None:
+        self.init_role("sales_lead_hunter", review_every="20")
 
-        # Epoch v001: 3 weak rounds
-        for q in ["portland dentist list", "portland dentist directory list", "portland dentist best list"]:
+        # v001: 3 weak rounds
+        for q in ["best dentists portland", "tooth doctors oregon", "oral care clinics"]:
             self.run_cli("next", "--agent", "w", local=True)
             self.run_cli(
-                "finish", "--agent", "w", "--verdict", "DUPLICATE", "--novelty", "1", "--hits", "0",
-                "--strategy-tag", "generic_directory", "--queries", q, "--summary", "Stale hit", local=True,
+                "finish", "--agent", "w", "--verdict", "DUPLICATE", "--useful", "1", "--hits", "0",
+                "--approach", "directory_search", "--searches", q, "--summary", "Same clinics", local=True,
             )
 
-        # Trigger meta-review -> evolve to v002 (keeps all immutable tags!)
-        self.run_cli("next", "--agent", "arch", local=True)
+        # Self-review -> evolve to v002
+        self.run_cli("next", "--agent", "rev", local=True)
         v2_file = self.tmpdir / "reviews" / "spec_v2.md"
-        v2_file.write_text((self.tmpdir / "SPEC.md").read_text(encoding="utf-8") + "\n- Pivot to trigger events.\n", encoding="utf-8")
+        v2_file.write_text((self.tmpdir / "SPEC.md").read_text(encoding="utf-8") + "\n- Try real_world_news first.\n", encoding="utf-8")
         evo = self.run_cli(
             "apply-spec",
             "--new-spec-file", str(v2_file),
-            "--hypothesis", "Trigger events uncover live expansion demand instead of recycled lists.",
-            "--evidence", "Rounds 1-3 yielded 0 hits and 1.0 novelty.",
-            "--change-summary", "Pivot primary strategy to trigger_events",
-            "--metric-to-watch", "avg novelty >= 3.0 across 3 rounds",
+            "--why", "Real-world news finds active businesses instead of static lists.",
+            "--evidence", "Rounds 1-3 had 0 finds and repeated the same clinics under synonyms.",
+            "--change", "Switch first try to real_world_news",
+            "--watch", "avg usefulness >= 3.0 over next 3 rounds",
             local=True,
         )
         self.assertIn("`SPEC v001` → `SPEC v002`", evo.stdout)
-        self.run_cli("finish", "--agent", "arch", "--verdict", "META_REVIEW", "--novelty", "4", "--hits", "1", "--summary", "Evolved to v002", local=True)
+        self.run_cli("finish", "--agent", "rev", "--verdict", "SELF_REVIEW", "--useful", "4", "--hits", "1", "--summary", "Moved to v002", local=True)
 
-        # Epoch v002: 3 strong rounds (and test REPLENISH kicking in when queue dips < min_queue!)
+        # v002: 3 strong rounds (handle replenish cleanly when queue dips)
         for idx, (q, s) in enumerate([
-            ("portland commercial lease december 2026", "New Eastside lease"),
-            ("oregon remodel permit clinic", "Verified permit"),
+            ("new clinic grand opening portland", "New Eastside opening"),
+            ("remodel permit medical office oregon", "Verified build-out"),
             ("hiring office manager dental portland", "Expansion hire"),
         ]):
             nxt_v2 = self.run_cli("next", "--agent", "w", local=True)
             if "MODE: REPLENISH" in nxt_v2.stdout:
-                self.run_cli("add-item", "--lens", "discover", "--strategy", "trigger_events", "--topic-key", f"v2_fresh_{idx}", "--title", f"Fresh trigger scan {idx}", local=True)
-                self.run_cli("add-item", "--lens", "verify", "--strategy", "trigger_events", "--topic-key", f"v2_verify_{idx}", "--title", f"Verify trigger {idx}", local=True)
-                self.run_cli("add-item", "--lens", "challenge", "--strategy", "trigger_events", "--topic-key", f"v2_chal_{idx}", "--title", f"Challenge trigger {idx}", local=True)
-                self.run_cli("finish", "--agent", "w", "--verdict", "REPLENISHED", "--novelty", "3", "--hits", "3", "--summary", "Replenished for v002", local=True)
+                for k in range(3):
+                    self.run_cli("add-item", "--lens", "discover", "--approach", "real_world_news", "--topic-key", f"v2_{idx}_{k}", "--title", f"Fresh news item {idx}_{k}", local=True)
+                self.run_cli("finish", "--agent", "w", "--verdict", "REPLENISHED", "--useful", "3", "--hits", "3", "--summary", "Added fresh items", local=True)
                 self.run_cli("next", "--agent", "w", local=True)
             self.run_cli(
-                "finish", "--agent", "w", "--verdict", "NEW", "--novelty", "4", "--hits", "2",
-                "--strategy-tag", "trigger_events", "--queries", q, "--summary", s, local=True,
+                "finish", "--agent", "w", "--verdict", "NEW", "--useful", "4", "--hits", "2",
+                "--approach", "real_world_news", "--searches", q, "--summary", s, local=True,
             )
 
-        # Evolve to bad v003 -> 2 terrible rounds -> REGRESSED -> rollback to v002!
+        # v003: bad experiment -> WORSE -> undo back to v002!
         v3_file = self.tmpdir / "reviews" / "spec_v3.md"
-        v3_file.write_text((self.tmpdir / "SPEC.md").read_text(encoding="utf-8") + "\n- Bad random keyword experiment.\n", encoding="utf-8")
+        v3_file.write_text((self.tmpdir / "SPEC.md").read_text(encoding="utf-8") + "\n- Bad random test.\n", encoding="utf-8")
         self.run_cli(
             "apply-spec", "--new-spec-file", str(v3_file),
-            "--hypothesis", "Test random keyword spam experiment.",
-            "--evidence", "Curiosity check after v002.",
-            "--change-summary", "Bad experiment v003",
-            "--metric-to-watch", "avg novelty >= 3.0", local=True,
+            "--why", "Test a totally random search experiment.",
+            "--evidence", "Quick test after v002 worked.",
+            "--change", "Try random keyword idea",
+            "--watch", "avg usefulness >= 3.0", local=True,
         )
         for i in range(2):
             nxt_v3 = self.run_cli("next", "--agent", "w", local=True)
             if "MODE: REPLENISH" in nxt_v3.stdout:
                 for k in range(3):
-                    self.run_cli("add-item", "--lens", "discover", "--strategy", "bad_spam", "--topic-key", f"v3_item_{i}_{k}", "--title", f"Spam test {i}_{k}", local=True)
-                self.run_cli("finish", "--agent", "w", "--verdict", "REPLENISHED", "--novelty", "1", "--hits", "0", "--summary", "Replenished for v003", local=True)
+                    self.run_cli("add-item", "--lens", "discover", "--approach", "bad_test", "--topic-key", f"v3_{i}_{k}", "--title", f"Bad test {i}_{k}", local=True)
+                self.run_cli("finish", "--agent", "w", "--verdict", "REPLENISHED", "--useful", "1", "--hits", "0", "--summary", "Added items", local=True)
                 self.run_cli("next", "--agent", "w", local=True)
             self.run_cli(
-                "finish", "--agent", "w", "--verdict", "NO_SIGNAL", "--novelty", "0", "--hits", "0",
-                "--queries", f"random spam query {i}", "--summary", "Flopped", local=True,
+                "finish", "--agent", "w", "--verdict", "NO_SIGNAL", "--useful", "0", "--hits", "0",
+                "--searches", f"random search {i}", "--summary", "Did not help", local=True,
             )
 
-        comp = self.run_cli("compare-epochs", local=True).stdout
-        self.assertIn("`v001`", comp)
-        self.assertIn("**BASELINE**", comp)
-        self.assertIn("**IMPROVED**", comp)
-        self.assertIn("**REGRESSED**", comp)
+        comp = self.run_cli("compare-versions", local=True).stdout
+        self.assertIn("**STARTING POINT**", comp)
+        self.assertIn("**BETTER**", comp)
+        self.assertIn("**WORSE**", comp)
 
-        rb = self.run_cli("rollback-spec", "--to", "2", "--reason", "v003 regressed novelty to 0.0", local=True)
-        self.assertIn("Restored `v002` as new epoch `SPEC v004`", rb.stdout)
+        rb = self.run_cli("undo-spec", "--to", "2", "--reason", "v003 usefulness dropped to 0.0", local=True)
+        self.assertIn("Restored `v002` as `SPEC v004`", rb.stdout)
         self.assertTrue((self.tmpdir / "spec_history" / "SPEC_v004.md").is_file())
-        self.assertIn("ROLLBACK to v002", (self.tmpdir / "SPEC_CHANGELOG.md").read_text(encoding="utf-8"))
+        self.assertIn("UNDO back to v002", (self.tmpdir / "SPEC_CHANGELOG.md").read_text(encoding="utf-8"))
 
-    def test_worked_14_round_demo_reads_cleanly(self) -> None:
-        h = json.loads(self.run_cli("health", "--json", "--dir", str(DEMO_DIR)).stdout)
-        self.assertTrue(h["immutable_ok"])
-        self.assertEqual(h["spec_version"], 2)
-        self.assertEqual(h["recent_avg_novelty"], 4.0)
-        self.assertEqual(h["query_overlap_ratio"], 0.0)
-        self.assertFalse(h["meta_review_needed"])
+    def test_worked_14_round_synonym_demo(self) -> None:
+        data = json.loads(self.run_cli("checkup", "--json", "--dir", str(DEMO_DIR)).stdout)
+        self.assertTrue(data["safety_ok"])
+        self.assertEqual(data["spec_version"], 2)
+        self.assertEqual(data["avg_useful"], 4.0)
+        self.assertFalse(data["self_review_needed"])
 
-        comp = self.run_cli("compare-epochs", "--dir", str(DEMO_DIR)).stdout
-        self.assertIn("**BASELINE**", comp)
-        self.assertIn("**IMPROVED**", comp)
+        comp = self.run_cli("compare-versions", "--dir", str(DEMO_DIR)).stdout
+        self.assertIn("**STARTING POINT**", comp)
+        self.assertIn("**BETTER**", comp)
 
 
 if __name__ == "__main__":

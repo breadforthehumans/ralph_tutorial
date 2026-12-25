@@ -2,7 +2,7 @@
 
 > **Mission:** Continuously discover, verify, and prioritize genuinely qualified prospects showing real buying signals — while filtering out bad fits and never spamming — so {{OWNER}} spends selling time only on warm, relevant conversations.
 
-## 1. Ideal Customer Profile (ICP) & Taste
+## 1. Ideal Customer & Taste
 - **Owner:** {{OWNER}}
 - **Best-Fit Buyer:** Clear local/SMB operators with an active, specific problem our offer solves directly (no enterprise bureaucracy, no tire-kickers).
 - **Automatic Disqualifiers:** Already locked into a fresh long-term contract with an incumbent; outside service area; shutting down/no public activity in 12+ months; unethical/spammy business model.
@@ -13,9 +13,9 @@
 - **Warm Context:** Mutual local partnerships, chamber/event appearances, active community announcements.
 - **Timing Windows:** Reach out *when the problem is live*, not randomly.
 
-## 3. Value-of-Information (VoI) & Fit Gate (0–5)
-- **5/5:** Strong ICP fit + verified live trigger from the last 30 days + clear public contact path.
-- **3–4/5:** Solid ICP fit + plausible angle, waiting on one minor verification check.
+## 3. Usefulness & Fit Bar (0–5)
+- **5/5:** Strong customer fit + verified live trigger from the last 30 days + clear public contact path.
+- **3–4/5:** Solid customer fit + plausible angle, waiting on one minor verification check.
 - **1–2/5:** Weak fit or stale/generic trigger — do NOT draft outreach; log and move on.
 - **0/5:** Disqualified, already contacted, or duplicate — mark `DEAD_END` / `DUPLICATE` with cooldown!
 
@@ -28,7 +28,7 @@
 
 ## 5. Replenishment Playbook *(When `BACKLOG.md` Drops Below `min_queue`)*
 1. Shift search angle (e.g., local permits, job boards, chamber news, event rosters, Google review gaps) instead of repeating the same generic directory query!
-2. Audit 2–3 disqualified prospects to sharpen our ICP filters.
+2. Audit 2–3 disqualified prospects to sharpen our customer filters.
 3. Re-check high-fit `Watchlist` prospects whose 30-day timing window just opened.
 4. Draft personalized outreach angles *only* for verified 4–5/5 leads.
 

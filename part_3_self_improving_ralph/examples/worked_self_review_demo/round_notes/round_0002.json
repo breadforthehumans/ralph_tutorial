@@ -5,12 +5,12 @@
   "spec_version": 1,
   "mode": "work",
   "lens": "verify",
-  "strategy_tag": "generic_directory",
+  "approach": "directory_search",
   "topic_key": "demo_r2",
   "verdict": "NEW",
-  "novelty": 3,
+  "useful": 3,
   "hits": 1,
-  "queries": [
+  "searches": [
     "oakridge dental hours reviews"
   ],
   "sources": [],

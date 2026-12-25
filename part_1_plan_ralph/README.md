@@ -26,7 +26,7 @@ flowchart LR
 
 1. **Fresh brain every single step:** Step #93 gets the exact same focus and quality as Step #1 because the worker starts clean instead of drowning in 92 old messages.
 2. **Rolling handoff (`STATE.md`):** Instead of reading 92 past files, each fresh worker reads a compact 5-line summary of what just happened **plus** only the specific prerequisite files (`deps:S040,S042`) its step needs.
-3. **Real dependency gating:** Step `S034` (COGS math) won't unlock until `S032` (ingredient prices) and `S033` (packaging specs) are actually `[x]` done!
+3. **Real dependency gating:** Step `S034` (cost per box math) won't unlock until `S032` (ingredient prices) and `S033` (packaging specs) are actually `[x]` done!
 4. **Honest blockers (`[!]`):** If a step needs a human phone call, login, or real quote, the agent marks it `[!]` blocked instead of hallucinating an answer — and you run `plan_ralph.py retry --step S022` once you unblock it.
 5. **Verified deliverables (`--verify-artifact`):** `finish` refuses to check a box unless `artifacts/SXXX.md` actually exists on disk and has real content.
 6. **Stale-lock recovery:** If a remote VM crashes mid-step, locks older than 45 minutes auto-release cleanly.

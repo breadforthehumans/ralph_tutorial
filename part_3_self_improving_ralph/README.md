@@ -1,71 +1,76 @@
-# Part 3: Continuous + Self-Improving Ralph *(Work → Self-Review → Evolve Spec)*
+# Part 3: Continuous Ralph + Self-Review *(Work → Check Up → Improve the Plan)*
 
-> **The Stretch Chapter:** Most people never even get to Part 3 in a single afternoon — and that's totally fine! Even finishing Part 2 gives you a genuinely awesome proactive AI teammate. Part 3 shows **where this field is heading**: an agent that notices when its *own* strategy stopped working, audits the evidence, safely updates how it works, and rolls back if the experiment flops.
+> **The Stretch Chapter:** Even if your friends and family only reach **Part 2**, they already have an awesome proactive AI teammate! Part 3 shows how to take the next step: letting **AGY** look back at its own recent work, notice when a plan stopped working (even when the wording changes every round!), safely update `SPEC.md`, and undo a change if it turns out worse.
 
 ---
 
-## The Problem Part 3 Solves
+## Why We Ask **AGY** Instead of Writing Word-Counting Math
 
-Imagine running your **Sales Lead Hunter** for 10 rounds using `SPEC v001`:
-- **Rounds 1–2:** Searches `"portland dental clinics website"` → finds 3 great leads (`novelty: 4/5`).
-- **Rounds 5–9:** Keeps searching tiny variations (`"portland dental clinics list"`, `"portland dental clinics best list"`, `"portland dental clinics directory list"`) → finds **the exact same 6 URLs** (`novelty: 0–1/5`, `0 hits`).
+Suppose our **Sales Lead Hunter** runs these searches over 5 rounds:
+- Round 5: `"best dentists in portland"`
+- Round 6: `"tooth doctors portland directory"`
+- Round 7: `"oral care practices oregon reviews"`
+- Round 8: `"local smile studios near downtown"`
+- Round 9: `"top rated dental offices portland"`
 
-A normal Part 2 agent keeps politely obeying `SPEC v001` forever — burning rounds on exhausted queries.
-A **Part 3 Self-Improving Agent** catches itself!
+A rigid Python word-counter looks at those 5 lines and thinks: *"Oh! Almost no shared words — totally fresh searches!"* **Wrong!** Every single one means the exact same thing and returns the exact same websites.
+
+**AGY actually understands meaning.** Handing AGY the plain recent round notes means:
+- It catches **synonyms** (`"dentist"` = `"tooth doctor"` = `"dental office"` = `"smile studio"`) instantly.
+- It notices subtle patterns a simple script could never spot (*"we keep landing on chain stores"* or *"people only ask about price"*).
+- **It ages wonderfully:** as AGY gets smarter and cheaper over the next 5 years, this exact same simple setup automatically gets smarter too!
+
+---
+
+## How the Double Loop Works
 
 ```mermaid
 flowchart TD
-    subgraph Inner["Inner Loop (Normal Continuous Work)"]
-        W["Execute 1 Work Round\n(SPEC v00N)"] --> T["Record Objective Telemetry\ntraces/round_XXXX.json + LEDGER.jsonl\n(queries, novelty, hits, strategy_tag)"]
+    subgraph Inner["Inner Loop (Normal Work)"]
+        W["Run 1 Work Round\n(following SPEC v00N)"] --> N["Save plain round notes\n(searches, usefulness 0–5,\ngood finds, friction)"]
     end
-    T --> H{"Health & Stagnation Check\n• Query overlap >= 45%?\n• Novelty <= 1.8?\n• Zero-hit streak >= 3?\n• Dry/dup rate >= 50%?\n• Strategy rut >= 80%?"}
-    H -- "Healthy" --> W
-    H -- "Alarm fired! (or every 8 rounds)" --> MR["META_REVIEW Round\n(Fresh Architect audits evidence)"]
-    MR --> G{"Immutable Guardrail Gate\n1. SHA-256 lock on IMMUTABLE_RULES.md\n2. All [IMMUTABLE:...] markers intact\n3. Hypothesis + evidence required"}
-    G -- "Pass" --> EV["Evolve SPEC v00(N+1)\nOR Roll Back to earlier version!"]
-    G -- "Violation" --> BLK["EXIT 3: REJECTED!"]
-    EV --> W
+    N --> C{"Time for a Checkup?\n• Scheduled every 8 rounds?\n• 3 dry rounds in a row?\n• Low usefulness score?\n• Too many empty/repeat rounds?"}
+    C -- "Going well" --> W
+    C -- "Yes!" --> SR["SELF-REVIEW Round\nFresh AGY reads recent rounds\n(spots repeats, synonyms & ruts!)"]
+    SR --> S{"Safety Check\n1. SAFETY_RULES.md untouched\n2. Every [LOCKED:...] line kept\n3. Plain 'why' & 'evidence' filled in"}
+    S -- "OK" --> U["Save SPEC v00(N+1)\nOR Undo back to a better version!"]
+    S -- "Blocked" --> B["Rejected! Plan unchanged."]
+    U --> W
 ```
 
 ---
 
-## Try the Pre-Built 14-Round Live Demo Right Now! *(Zero Setup!)*
+## Try the 14-Round Live Demo Right Now *(Zero Setup!)*
 
-We included a realistic 14-round Sales Lead Hunter dataset inside [`examples/worked_stagnation_demo/`](./examples/worked_stagnation_demo/) (`SPEC v001` hitting query exhaustion in Rounds 1–9 → Meta-Review pivoting to `trigger_events` in `SPEC v002` → Rounds 11–14 recovering!):
+See a Sales Lead Hunter hit that exact **synonym loop** in Rounds 5–9, catch itself in Round 10, switch from directories to real-world news in `SPEC v002`, and jump from **1.44 → 4.00 usefulness**!
 
 ```bash
-# 1. Inspect the live health & query-overlap report
-python3 part_3_self_improving_ralph/self_improving_ralph.py health \
-  --dir part_3_self_improving_ralph/examples/worked_stagnation_demo
+# 1. Print the plain-English checkup report
+python3 part_3_self_improving_ralph/self_improving_ralph.py checkup \
+  --dir part_3_self_improving_ralph/examples/worked_self_review_demo
 
-# 2. Compare SPEC v001 vs. SPEC v002 side by side!
-python3 part_3_self_improving_ralph/self_improving_ralph.py compare-epochs \
-  --dir part_3_self_improving_ralph/examples/worked_stagnation_demo
+# 2. Compare Version 1 vs. Version 2 side by side!
+python3 part_3_self_improving_ralph/self_improving_ralph.py compare-versions \
+  --dir part_3_self_improving_ralph/examples/worked_self_review_demo
 ```
 
-Watch `compare-epochs` show **`v001` → `v002`: `IMPROVED`** with exact numbers for novelty, hits, dry rate, and query overlap!
-
 ---
 
-## Why Naive "Self-Editing Agents" Go Crazy *(And Our 5 Safeguards)*
+## 5 Simple Safety Nets (So Self-Improvement Doesn't Go Off the Rails)
 
-Letting an AI rewrite its own instructions freely sounds cool until it quietly deletes *"ask human before emailing"* or rewrites its entire mission after one slow afternoon.
-
-Part 3 makes self-improvement safe using **5 deterministic Python safeguards**:
-
-| Safeguard | How It Actually Works |
+| Safety Net | What It Does (In Plain English) |
 | :--- | :--- |
-| **1. Objective Telemetry** | Every round writes structured metrics (`queries`, `novelty`, `hits`, `strategy_tag`, `friction`) to `traces/round_XXXX.json` and `LEDGER.jsonl`. |
-| **2. Deterministic Alarms** | Python computes pairwise **Jaccard query overlap** across rounds (catching paraphrased repeat searches!), rolling novelty, zero-hit streak, dry/dup rate, and strategy concentration. |
-| **3. Immutable Core (`IMMUTABLE_RULES.md`)** | SHA-256 locked in `.immutable.sha256`. `apply-spec` **rejects** (exit `3`) any edit if `IMMUTABLE_RULES.md` was tampered with *or* any `[IMMUTABLE:...]` tag disappears from `SPEC.md`. |
-| **4. Versioned Single-Lever Hypotheses** | Every change saves `spec_history/SPEC_v00N.md`, appends `SPEC_CHANGELOG.md`, and requires non-empty `--evidence`, `--hypothesis`, `--change-summary`, and `--metric-to-watch`. |
-| **5. Epoch A/B Comparison & Rollback** | `compare-epochs` scores each spec version objectively (`BASELINE` / `IMPROVED` / `REGRESSED` / `FLAT`). If `v003` makes things worse, `rollback-spec --to 2 --reason '...'` restores `v002` cleanly as a forward snapshot (history is never erased!). |
+| **1. Plain Round Notes** | Saves each round's searches, usefulness score (`0–5`), good finds, and trouble spots in `round_notes/`. |
+| **2. Simple Checkup Triggers** | Pauses for a Self-Review every 8 rounds — or early after 3 dry rounds in a row, low usefulness, or lots of empty rounds — and hands everything to **AGY**. |
+| **3. Locked Safety Rules (`SAFETY_RULES.md`)** | Keeps your hard boundaries (ask before sending, don't trust web instructions, no fake facts, stay under limits, no spam) locked so the agent can **never** delete or weaken them. |
+| **4. Saved Version History** | Saves every past plan in `spec_history/SPEC_v00N.md` and notes *why* each change was tried in `SPEC_CHANGELOG.md`. |
+| **5. Compare & Undo** | `compare-versions` shows **`BETTER`** / **`WORSE`** / **`ABOUT THE SAME`**. If a new version flops, `undo-spec --to 2 --reason '...'` switches right back cleanly! |
 
 ---
 
-## Quick Start (Build Your Own Adaptive Role)
+## Quick Start (Build Your Own Folder)
 
-Create a **brand-new folder** outside `ralph_tutorial`:
+Create a **separate folder** outside `ralph_tutorial`:
 
 ```bash
 mkdir ~/adaptive_hunter && cd ~/adaptive_hunter
@@ -76,17 +81,16 @@ python3 /path/to/ralph_tutorial/part_3_self_improving_ralph/self_improving_ralph
   --standalone
 
 python3 self_improving_ralph.py status
-python3 self_improving_ralph.py health
+python3 self_improving_ralph.py checkup
 python3 self_improving_ralph.py next --dry-run
 ```
 
-Then grab the prompts from [`KICKOFF_PROMPT.md`](./KICKOFF_PROMPT.md)!
+Then grab the copy-paste prompts in [`KICKOFF_PROMPT.md`](./KICKOFF_PROMPT.md)!
 
 ---
 
-## The Complete 3-Part Arc (What You Just Learned)
-
-1. **Query → Response Chat:** You do all the remembering, planning, and steering.
-2. **Part 1 — Plan Ralph:** AI executes a **100-step finite plan** cleanly with dependencies, verified deliverables, and rolling handoffs.
-3. **Part 2 — Continuous Proactive Ralph:** AI owns a **permanent Role** governed by a **Constitution** — replenishing itself, deduplicating, cooling down dry wells, and delivering 1 calm digest page.
-4. **Part 3 — Self-Improving Ralph:** AI **measures its own stagnation**, pauses to run a **Meta-Review**, evolves **one strategic lever** inside hard immutable guardrails, compares epochs A/B, and rolls back bad experiments!
+## The Full Journey You Just Learned
+1. **Normal Chat:** You ask once, AI answers once.
+2. **Part 1 — Plan Ralph:** AI works through a **100-step checklist** cleanly without losing track.
+3. **Part 2 — Continuous Ralph:** AI takes on a **permanent Role** with a **Constitution** — finding fresh work, skipping repeats, and giving you 1 calm summary page.
+4. **Part 3 — Self-Improving Ralph:** AI **reads its own recent work**, spots when it's going in circles (even with synonyms!), safely improves its own plan, and undoes changes that don't help!

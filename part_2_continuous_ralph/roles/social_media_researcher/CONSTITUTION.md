@@ -15,7 +15,7 @@
 - Competitor/peer posts that flopped despite high effort (so we skip wasted bets)
 - Saturation fatigue: topics our audience is already sick of seeing
 
-## 3. Value-of-Information (VoI) Bar *(Score 0–5 Honestly)*
+## 3. Usefulness Bar *(Score 0–5 Honestly)*
 - **5/5:** Real, repeatable audience pain or format shift backed by >=3 primary examples — changes next week's post calendar.
 - **3–4/5:** Solid nuance, timely hook idea, or debunked myth worth saving to `MEMORY.md`.
 - **1–2/5:** Mildly interesting or already obvious — log briefly and move on.
