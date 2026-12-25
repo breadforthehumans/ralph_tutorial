@@ -79,6 +79,7 @@ Ready to actually run a loop with an **AGY remote agent**?
 
 | File / Folder | What It Is (In Plain English) |
 | :--- | :--- |
+| [`intro_to_agy/`](./intro_to_agy/) | **Zero-code guide:** how to do everything using only built-in AGY tools (`/grill-me`, `/plan`, `/goal`, `/swarm`, `/teamwork`, `/schedule`, `/automation`, `/learn`) |
 | [`TUTORIAL.md`](./TUTORIAL.md) | Step-by-step lesson for friends & family (no coding experience needed!) |
 | [`KICKOFF_PROMPT.md`](./KICKOFF_PROMPT.md) | Ready-to-copy prompts for running 1 round or a continuous AGY remote loop |
 | [`AGENT_RULES.md`](./AGENT_RULES.md) | Short 1-page rulebook that keeps your AI workers honest and tidy |
