@@ -1,0 +1,34 @@
+# Tutorial: Comment & DM Reply Manager
+
+- **Best for:** Social media managers, shops, creators, service businesses
+- **Best built-in AGY tool:** `/plan + /learn`
+- **The "Aha!" moment:** Quickly turn a wall of mixed comments (fans, sales questions, complaints, spam) into calm, on-brand draft replies — and spot warm leads hiding in plain sight.
+
+---
+
+## Option A: Run With Built-In AGY Tools (Zero Code)
+
+Copy-paste this prompt into an AGY chat:
+
+```text
+/plan Review the comments in `tutorials/06_comment_manager/sample_data.md`. Sort them into (1) Happy/Engagement, (2) Sales Question, (3) Complaint/Support, and (4) Ignore/Spam. Draft short, warm replies for groups 1–3, flag any sensitive issue for me to handle personally, and save the sheet to `notes/06_comment_manager/GUIDE.md`.
+```
+
+## Option B: Run as a 4-Stage Ralph Loop (`ralph.py`)
+
+From the root `ralph_tutorial/` folder:
+
+```bash
+python3 ralph.py add-project --id 06_comment_manager --name "Comment & DM Reply Manager" --description "Quickly turn a wall of mixed comments (fans, sales questions, complaints, spam) into calm, on-brand " --status active
+cp tutorials/06_comment_manager/todos.md todos/06_comment_manager.md
+cp tutorials/06_comment_manager/GUIDE.md notes/06_comment_manager/GUIDE.md
+python3 ralph.py next
+```
+
+## Files in This Pack
+- [`sample_data.md`](./sample_data.md) — Fictional small-business input data
+- [`todos.md`](./todos.md) — 4 tailored tasks (`explore` → `compare` → `challenge` → `summarize`)
+- [`GUIDE.md`](./GUIDE.md) — Starter living guide
+
+## Safety / Human-in-the-Loop Guardrail
+Always have a human verify allergen/safety claims, refund promises, and replies to public complaints.
