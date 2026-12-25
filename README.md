@@ -1,94 +1,66 @@
 # Welcome to the Ralph Loop Starter Kit!
 
-> **The Big Idea:** Instead of chatting back-and-forth with an AI one question at a time, a **Ralph Loop** lets an AI work **continuously in the background** — tackling one small task at a time, saving everything into simple documents you can read, and checking its own work along the way.
+> **The Big Idea:** Instead of chatting back-and-forth with an AI one question at a time, a **Ralph Loop** lets **core AGY** work continuously in the background — tackling one small task at a time, saving everything into simple Markdown files you can read, and checking its own work along the way.
 
-Everything lives in plain **Markdown** *(simple text files that look like normal documents — no databases or tricky setup)*.
+**No custom AI framework here!** All real AI work (thinking, web search, editing files, spawning fresh workers, cloud VMs) is powered by **built-in AGY**. [`ralph.py`](./ralph.py) is just a tiny checklist & timer helper that flips `[ ] → [~] → [x]`, tracks the clock, and prints the prompt for AGY to run.
 
 ---
 
-## Normal AI Chat vs. a Ralph Loop
+## One Folder = One Project (Never Touch `ralph_tutorial`!)
 
-If you ask a regular chatbot: *"Spend a few hours really planning my trip to Japan,"* it won't actually work for hours. It gives you one quick summary in 20 seconds and stops.
+Keep this `ralph_tutorial` repo clean as a **read-only toolkit**. Every time you dream up a new project, make a **separate folder** (and optionally its own GitHub repo):
 
-A **Ralph Loop** flips the workflow:
+```bash
+# 1. Create your own separate project folder
+mkdir social_media_manager && cd social_media_manager
 
-```mermaid
-flowchart LR
-    subgraph Chat["Normal AI Chat (Query → Response)"]
-        direction LR
-        U1["You ask a big question"] --> A1["AI rushes one answer & stops"]
-    end
+# 2. Initialize it (adds ralph.py + AGENT_RULES.md — zero link back to ralph_tutorial!)
+python3 /path/to/ralph_tutorial/ralph.py init \
+  --name "Social Media Manager" \
+  --description "Plan, draft, and polish weekly social media posts." \
+  --standalone
 
-    subgraph Ralph["Ralph Loop (Continuous Async Work)"]
-        direction LR
-        M["Manager (ralph.py)\nWatches clock & picks 1 task"] --> W["Fresh AI Worker\nSolves ONLY that 1 task"]
-        W --> N["Saves notes &\nadds 1–2 follow-up tasks"]
-        N --> M
-    end
+# 3. Check status & preview the first task (safe — changes nothing!)
+python3 ralph.py status
+python3 ralph.py next --dry-run
 ```
 
-### Why this is a game-changer
-- **Fresh brain every round:** Each worker starts clean on **one** tiny task, so it never gets confused or lazy.
-- **Keeps going without you:** Run it on an **AGY remote agent** while you make dinner, sleep, or go to work.
-- **You stay in charge:** Open any `.md` file to read progress, cross out bad ideas, or add new questions anytime.
+Inside your new project folder, you only ever see **4 simple items**:
+```text
+social_media_manager/
+├── LOOP_CONFIG.md   # project name, goal, clock, max rounds, next_stage
+├── todos.md         # 1 flat checklist ([ ] waiting, [~] locked, [x] done)
+├── RUN_LOG.md       # diary of completed rounds
+└── notes/
+    └── GUIDE.md     # living summary the loop builds
+```
+
+> **Safety guardrail:** If you (or an agent) accidentally run `init`, `next`, or `finish --commit` directly inside `ralph_tutorial`, `ralph.py` stops loudly so nobody accidentally pushes personal project notes back to this repo.
 
 ---
 
-## How the Two Loops Fit Together
+## The 4-Step Inner Loop
 
-### 1. The Outer Loop *(Keeps Going & Picks Projects)*
-- Checks the clock and round limit in [`LOOP_CONFIG.md`](./LOOP_CONFIG.md).
-- Rotates fairly across your `active` projects in [`PROJECTS.md`](./PROJECTS.md).
-- When all `active` projects finish their checklists, it automatically promotes the next `queued` project (like `learn_sourdough`)!
-
-### 2. The Inner Loop *(4 Simple Thinking Steps)*
 Every project cycles through 4 friendly lenses over and over, getting sharper on every pass:
 
 ```mermaid
 flowchart LR
     E["1. Explore\nGather real facts"] --> C["2. Compare\nTables, costs & trade-offs"]
     C --> CH["3. Challenge\nSpot blind spots & risks"]
-    CH --> S["4. Summarize\nUpdate GUIDE.md"]
+    CH --> S["4. Summarize\nUpdate notes/GUIDE.md"]
     S --> E
 ```
 
 ---
 
-## Quick Start (Try It in 2 Minutes)
-
-Open a terminal inside this folder and run:
-
-```bash
-# 1. See your dashboard (clock, projects, tasks)
-python3 ralph.py status
-
-# 2. Preview what task the loop would pick next (safe — changes nothing!)
-python3 ralph.py next --dry-run
-
-# 3. Run the built-in test suite to verify everything works
-python3 -m unittest discover -p "test_*.py" -v
-```
-
-Ready to actually run a loop with an **AGY remote agent**?
-1. Read [`TUTORIAL.md`](./TUTORIAL.md) — a friendly, step-by-step walkthrough written for non-programmers.
-2. Copy-paste [`KICKOFF_PROMPT.md`](./KICKOFF_PROMPT.md) into an AGY remote agent!
-
----
-
-## What's Inside This Folder
+## What's Inside This Toolkit Repo
 
 | File / Folder | What It Is (In Plain English) |
 | :--- | :--- |
-| [`intro_to_agy/`](./intro_to_agy/) | **Zero-code guide:** how to do everything using only built-in AGY tools (`/grill-me`, `/plan`, `/goal`, `/swarm`, `/teamwork`, `/schedule`, `/automation`, `/learn`) |
-| [`tutorials/`](./tutorials/) | **10 hands-on small business & sales tutorial packs** (morning briefing, cold outreach, inbound triage, idea lab, social posts, comments, follow-ups, competitors, proposals, reviews) with sample data and ready-to-run checklists |
-| [`TUTORIAL.md`](./TUTORIAL.md) | Step-by-step lesson for friends & family (no coding experience needed!) |
-| [`KICKOFF_PROMPT.md`](./KICKOFF_PROMPT.md) | Ready-to-copy prompts for running 1 round or a continuous AGY remote loop |
-| [`AGENT_RULES.md`](./AGENT_RULES.md) | Short 1-page rulebook that keeps your AI workers honest and tidy |
-| [`ralph.py`](./ralph.py) | The tiny **Manager** script (pure Python, zero installs needed) |
-| [`LOOP_CONFIG.md`](./LOOP_CONFIG.md) | Your clock, deadline, and max number of rounds |
-| [`PROJECTS.md`](./PROJECTS.md) | List of your `active` and `queued` projects |
-| [`RUN_LOG.md`](./RUN_LOG.md) | Automatic diary of every completed round |
-| [`todos/`](./todos/) | Plain-English task checklists (`[ ]` waiting, `[~]` locked, `[x]` done) |
-| [`notes/`](./notes/) | Where the AI writes all its research, tables, and living `GUIDE.md` |
-| [`examples/MORE_IDEAS.md`](./examples/MORE_IDEAS.md) | Fun non-programming project ideas you can spin up in 10 seconds |
-| [`test_ralph.py`](./test_ralph.py) | Automated tests that prove the loop works end-to-end |
+| [`intro_to_agy/`](./intro_to_agy/) | **Zero-code guide:** do everything with **only** built-in AGY tools (`/grill-me`, `/plan`, `/goal`, `/swarm`, `/teamwork`, `/schedule`, `/automation`, `/learn`) |
+| [`tutorials/`](./tutorials/) | **10 hands-on small-business & sales tutorial packs** (with sample data, checklists, and complete `example_output.md` files) |
+| [`TUTORIAL.md`](./TUTORIAL.md) | Step-by-step walkthrough for friends & family (no coding experience needed!) |
+| [`KICKOFF_PROMPT.md`](./KICKOFF_PROMPT.md) | Ready-to-copy prompts for launching 1 round or a continuous loop in an AGY Remote Agent |
+| [`AGENT_RULES.md`](./AGENT_RULES.md) | Short 1-page rulebook that keeps your fresh workers honest and tidy |
+| [`ralph.py`](./ralph.py) | Tiny one-project-per-folder checklist & timer helper (pure Python, zero installs) |
+| [`test_ralph.py`](./test_ralph.py) & [`test_tutorials.py`](./test_tutorials.py) | Automated tests verifying `ralph.py` and all 10 tutorial packs |
