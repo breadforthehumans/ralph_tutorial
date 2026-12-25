@@ -5,6 +5,7 @@ Every tutorial below is a **complete, ready-to-run starter pack** with:
 - **`sample_data.md`** — Realistic fictional small-business data so you can try it immediately without pasting private customer info
 - **`todos.md`** — 4 tailored tasks (`explore` → `compare` → `challenge` → `summarize`) ready for [`ralph.py`](../ralph.py)
 - **`GUIDE.md`** — Starter living guide that fills up as your loop runs
+- **`example_output.md`** — Complete, real worked example output so you can see what 'great' looks like
 
 | # | Tutorial Pack | Business Focus | Best Built-In AGY Tool |
 | :--- | :--- | :--- | :--- |

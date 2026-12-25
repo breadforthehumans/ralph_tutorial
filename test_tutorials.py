@@ -45,11 +45,34 @@ class TestAllTenTutorials(unittest.TestCase):
         for tid in EXPECTED_TUTORIALS:
             pdir = TUTORIALS_DIR / tid
             self.assertTrue(pdir.is_dir(), f"Missing directory: {pdir}")
-            for fname in ("README.md", "sample_data.md", "todos.md", "GUIDE.md"):
+            for fname in ("README.md", "sample_data.md", "todos.md", "GUIDE.md", "example_output.md"):
                 fpath = pdir / fname
                 self.assertTrue(fpath.is_file(), f"Missing {fname} in {tid}")
                 content = fpath.read_text(encoding="utf-8").strip()
                 self.assertGreater(len(content), 80, f"{fpath} looks too short")
+
+            out = (pdir / "example_output.md").read_text(encoding="utf-8")
+            self.assertGreater(len(out), 500, f"{tid}/example_output.md is too brief")
+            for placeholder in ("*(Filled in", "TODO", "TBD"):
+                self.assertNotIn(placeholder, out, f"Placeholder `{placeholder}` left in {tid}/example_output.md")
+
+    def test_example_outputs_ground_real_sample_facts(self) -> None:
+        required_facts = {
+            "01_morning_briefing": ["Riverside Dental", "$640", "$28", "$31"],
+            "02_cold_outreach": ["Oakridge Bike Shop", "Harbor View Dental", "Sunny Side Preschool", "Pinecone Coffee Roasters"],
+            "03_inbound_triage": ["Elena R.", "Derek T.", "Priya S.", "Marco D.", "$89"],
+            "04_idea_lab": ["$42", "$54", "$38", "$24"],
+            "05_social_media_engine": ["2016", "CR-V", "$240", "$1,000"],
+            "06_comment_manager": ["@trent_builds", "@david_h", "@m_alvarez", "@jenna_k"],
+            "07_followup_tracker": ["Karen P.", "$4,800", "Oakridge Inn", "$1,950", "$7,200"],
+            "08_competitor_snapshot": ["Happy Paws", "Bark & Bubble", "QuickClip", "Pawsitive Mobile"],
+            "09_proposal_builder": ["Valley Physical Therapy", "$2,500", "$4,000", "4 weeks"],
+            "10_review_winback": ["Sam", "Lina", "Chris", "Hannah", "Ben W.", "Tessa R."],
+        }
+        for tid, facts in required_facts.items():
+            out = (TUTORIALS_DIR / tid / "example_output.md").read_text(encoding="utf-8")
+            for fact in facts:
+                self.assertIn(fact, out, f"Missing grounded fact `{fact}` in {tid}/example_output.md")
 
     def test_each_tutorial_runs_full_4_stage_loop(self) -> None:
         for tid in EXPECTED_TUTORIALS:

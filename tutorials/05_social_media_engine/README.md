@@ -29,6 +29,7 @@ python3 ralph.py next
 - [`sample_data.md`](./sample_data.md) — Fictional small-business input data
 - [`todos.md`](./todos.md) — 4 tailored tasks (`explore` → `compare` → `challenge` → `summarize`)
 - [`GUIDE.md`](./GUIDE.md) — Starter living guide
+- [`example_output.md`](./example_output.md) — Complete worked example output
 
 ## Safety / Human-in-the-Loop Guardrail
 Confirm customer permission (and hide plates/names) before sharing real customer stories or photos.
