@@ -21,6 +21,7 @@ flowchart LR
 | [`part_2_continuous_ralph/`](./part_2_continuous_ralph/) ⭐ | **Part 2:** Shift from **tasks → permanent Roles** (*Social Media Researcher*, *Sales Lead Hunter*, *Life Manager*) with a Constitution, auto-refill, resting periods, and 1-page `DIGEST.md`. |
 | [`part_3_self_improving_ralph/`](./part_3_self_improving_ralph/) | **Part 3 *(Stretch)*:** Let **AGY** spot repeated ideas (even with synonyms!), run a **Self-Review**, safely update `SPEC.md` behind locked safety rules, compare versions, and undo bad changes. |
 | [`intro_to_agy/`](./intro_to_agy/) | **Zero-code guide:** Do everything using **only** built-in AGY `/` commands. |
+| [`ideas/`](./ideas/) | **Not sure what to work on?** 10 bite-sized starter idea cards you can share with friends & family! |
 | [`tutorials/`](./tutorials/) | **10 small-business & sales tutorial packs** (sample data, checklists, real `solutions/SOLUTION.md`, plus the tiny `starter_kit/` warm-up helper). |
 | [`test_run/`](./test_run/) | **Live pre-run outputs** from all 7 loops + [`REVIEW_REPORT.md`](./test_run/REVIEW_REPORT.md) (great backup showcase for class!). |
 | [`CLASS_GUIDE.md`](./CLASS_GUIDE.md) | **60-minute teaching run-of-show** with pacing, live demo commands, and troubleshooting tips. |
