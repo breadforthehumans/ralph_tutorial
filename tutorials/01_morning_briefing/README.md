@@ -23,7 +23,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/01_morning_briefing && cd ~/01_morning_briefing
-python3 /path/to/ralph_tutorial/ralph.py init --name "Small Business Morning Briefing" --description "Instead of opening 6 tabs every morning, AGY reads your notes and open tasks and hands you a calm 1-" --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "Small Business Morning Briefing" --description "Instead of opening 6 tabs every morning, AGY reads your notes and open tasks and hands you a calm 1-" --standalone
 cp /path/to/ralph_tutorial/tutorials/01_morning_briefing/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/01_morning_briefing/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/01_morning_briefing/sample_data.md sample_data.md

@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ENGINE_SCRIPT = ROOT / "ralph.py"
-TUTORIALS_DIR = ROOT / "tutorials"
+TUTORIALS_DIR = ROOT.parent
 
 EXPECTED_TUTORIALS = [
     "01_morning_briefing",

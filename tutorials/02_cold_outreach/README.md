@@ -20,7 +20,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/02_cold_outreach && cd ~/02_cold_outreach
-python3 /path/to/ralph_tutorial/ralph.py init --name "Personalized Cold Outreach Kit" --description "Ditch generic 'Hope this email finds you well!' blasts. AGY researches each prospect in parallel and" --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "Personalized Cold Outreach Kit" --description "Ditch generic 'Hope this email finds you well!' blasts. AGY researches each prospect in parallel and" --standalone
 cp /path/to/ralph_tutorial/tutorials/02_cold_outreach/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/02_cold_outreach/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/02_cold_outreach/sample_data.md sample_data.md

@@ -29,7 +29,7 @@ Replace `<id>` with any folder name above (e.g., `01_morning_briefing`):
 mkdir ~/<id> && cd ~/<id>
 
 # 2. Initialize standalone (copies ralph.py + AGENT_RULES.md; zero link back!)
-python3 /path/to/ralph_tutorial/ralph.py init --name "<Title>" --description "<Goal>" --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "<Title>" --description "<Goal>" --standalone
 
 # 3. Copy the tutorial's tasks, starter guide, and sample data
 cp /path/to/ralph_tutorial/tutorials/<id>/todos.md todos.md

@@ -20,7 +20,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/06_comment_manager && cd ~/06_comment_manager
-python3 /path/to/ralph_tutorial/ralph.py init --name "Comment & DM Reply Manager" --description "Quickly turn a wall of mixed comments (fans, sales questions, complaints, spam) into calm, on-brand " --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "Comment & DM Reply Manager" --description "Quickly turn a wall of mixed comments (fans, sales questions, complaints, spam) into calm, on-brand " --standalone
 cp /path/to/ralph_tutorial/tutorials/06_comment_manager/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/06_comment_manager/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/06_comment_manager/sample_data.md sample_data.md

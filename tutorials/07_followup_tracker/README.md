@@ -20,7 +20,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/07_followup_tracker && cd ~/07_followup_tracker
-python3 /path/to/ralph_tutorial/ralph.py init --name "No-Leak Sales Follow-Up Tracker" --description "Most small-business sales aren't lost to 'no' — they're lost to forgetting to follow up. AGY watches" --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "No-Leak Sales Follow-Up Tracker" --description "Most small-business sales aren't lost to 'no' — they're lost to forgetting to follow up. AGY watches" --standalone
 cp /path/to/ralph_tutorial/tutorials/07_followup_tracker/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/07_followup_tracker/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/07_followup_tracker/sample_data.md sample_data.md

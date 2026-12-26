@@ -20,7 +20,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/10_review_winback && cd ~/10_review_winback
-python3 /path/to/ralph_tutorial/ralph.py init --name "Customer Review Responses & Win-Back Notes" --description "Genuine review replies build trust fast — and gentle check-ins to past happy customers quietly bring" --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "Customer Review Responses & Win-Back Notes" --description "Genuine review replies build trust fast — and gentle check-ins to past happy customers quietly bring" --standalone
 cp /path/to/ralph_tutorial/tutorials/10_review_winback/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/10_review_winback/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/10_review_winback/sample_data.md sample_data.md

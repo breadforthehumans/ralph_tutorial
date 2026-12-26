@@ -20,7 +20,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/03_inbound_triage && cd ~/03_inbound_triage
-python3 /path/to/ralph_tutorial/ralph.py init --name "Inbound Lead Triage & Draft Replies" --description "Turn a messy pile of incoming messages into a neat sorted list (Hot Lead / Needs Info / Routine FAQ " --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "Inbound Lead Triage & Draft Replies" --description "Turn a messy pile of incoming messages into a neat sorted list (Hot Lead / Needs Info / Routine FAQ " --standalone
 cp /path/to/ralph_tutorial/tutorials/03_inbound_triage/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/03_inbound_triage/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/03_inbound_triage/sample_data.md sample_data.md

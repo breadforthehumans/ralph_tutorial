@@ -20,7 +20,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/04_idea_lab && cd ~/04_idea_lab
-python3 /path/to/ralph_tutorial/ralph.py init --name "Weekly Content & Offer Idea Lab" --description "Instead of getting 10 generic brainstorm bullets in 5 seconds, AGY generates ideas, stress-tests the" --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "Weekly Content & Offer Idea Lab" --description "Instead of getting 10 generic brainstorm bullets in 5 seconds, AGY generates ideas, stress-tests the" --standalone
 cp /path/to/ralph_tutorial/tutorials/04_idea_lab/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/04_idea_lab/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/04_idea_lab/sample_data.md sample_data.md

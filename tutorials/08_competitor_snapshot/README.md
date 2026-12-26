@@ -20,7 +20,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/08_competitor_snapshot && cd ~/08_competitor_snapshot
-python3 /path/to/ralph_tutorial/ralph.py init --name "Local Competitor & Offer Snapshot" --description "Instead of spending a Sunday afternoon clicking through 5 competitor sites, run a parallel `/swarm` " --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "Local Competitor & Offer Snapshot" --description "Instead of spending a Sunday afternoon clicking through 5 competitor sites, run a parallel `/swarm` " --standalone
 cp /path/to/ralph_tutorial/tutorials/08_competitor_snapshot/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/08_competitor_snapshot/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/08_competitor_snapshot/sample_data.md sample_data.md

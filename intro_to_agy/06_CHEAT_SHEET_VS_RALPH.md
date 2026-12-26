@@ -40,6 +40,6 @@ When friends & family want to tackle a big personal project using **100% built-i
 ---
 
 ## When to Graduate to Custom Ralph Loops
-Build a custom loop like [`../ralph.py`](../ralph.py) (or your own version of `nectar/research_loop`) when you want **strict repeatable stages**, **human-editable Markdown queues committed to Git**, **hard dollar/time/round caps**, or **multiple independent remote VMs coordinating on one shared backlog**.
+Build a custom loop like [`../tutorials/starter_kit/ralph.py`](../tutorials/starter_kit/ralph.py) (or your own version of `nectar/research_loop`) when you want **strict repeatable stages**, **human-editable Markdown queues committed to Git**, **hard dollar/time/round caps**, or **multiple independent remote VMs coordinating on one shared backlog**.
 
 Everything else? **AGY already has you covered right out of the box!**

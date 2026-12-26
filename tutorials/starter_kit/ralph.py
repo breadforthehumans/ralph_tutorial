@@ -88,6 +88,8 @@ def _is_engine_repo(workdir: Path) -> bool:
     """Return True if workdir looks like the shared `ralph_tutorial` repo itself."""
     if (workdir / "tutorials").is_dir() and (workdir / "intro_to_agy").is_dir():
         return True
+    if workdir.name == "starter_kit" and (workdir / "test_tutorials.py").is_file():
+        return True
     res = subprocess.run(
         ["git", "remote", "get-url", "origin"],
         cwd=workdir,

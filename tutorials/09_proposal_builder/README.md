@@ -20,7 +20,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/09_proposal_builder && cd ~/09_proposal_builder
-python3 /path/to/ralph_tutorial/ralph.py init --name "Instant Quote, Proposal & FAQ Builder" --description "Turn messy discovery-call notes into a clear, jargon-free proposal outline with package options, sco" --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "Instant Quote, Proposal & FAQ Builder" --description "Turn messy discovery-call notes into a clear, jargon-free proposal outline with package options, sco" --standalone
 cp /path/to/ralph_tutorial/tutorials/09_proposal_builder/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/09_proposal_builder/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/09_proposal_builder/sample_data.md sample_data.md

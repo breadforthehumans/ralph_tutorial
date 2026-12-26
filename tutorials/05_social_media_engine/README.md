@@ -20,7 +20,7 @@ Create a **separate folder** outside `ralph_tutorial` so you never accidentally 
 
 ```bash
 mkdir ~/05_social_media_engine && cd ~/05_social_media_engine
-python3 /path/to/ralph_tutorial/ralph.py init --name "One Story -> One Week of Social Posts" --description "Drop in one rough customer win or behind-the-scenes story — get a full week of natural, platform-mat" --standalone
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "One Story -> One Week of Social Posts" --description "Drop in one rough customer win or behind-the-scenes story — get a full week of natural, platform-mat" --standalone
 cp /path/to/ralph_tutorial/tutorials/05_social_media_engine/todos.md todos.md
 cp /path/to/ralph_tutorial/tutorials/05_social_media_engine/GUIDE.md notes/GUIDE.md
 cp /path/to/ralph_tutorial/tutorials/05_social_media_engine/sample_data.md sample_data.md
