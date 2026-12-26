@@ -37,15 +37,15 @@ class TestAllTenTutorials(unittest.TestCase):
         for tid in EXPECTED_TUTORIALS:
             pdir = TUTORIALS_DIR / tid
             self.assertTrue(pdir.is_dir(), f"Missing directory: {pdir}")
-            for fname in ("README.md", "sample_data.md", "todos.md", "GUIDE.md", "example_output.md"):
+            for fname in ("README.md", "sample_data.md", "todos.md", "GUIDE.md", "solutions/SOLUTION.md"):
                 fpath = pdir / fname
                 self.assertTrue(fpath.is_file(), f"Missing {fname} in {tid}")
                 self.assertGreater(len(fpath.read_text(encoding="utf-8").strip()), 80, f"{fpath} too short")
 
-            out = (pdir / "example_output.md").read_text(encoding="utf-8")
-            self.assertGreater(len(out), 500, f"{tid}/example_output.md is too brief")
+            out = (pdir / "solutions/SOLUTION.md").read_text(encoding="utf-8")
+            self.assertGreater(len(out), 500, f"{tid}/solutions/SOLUTION.md is too brief")
             for placeholder in ("*(Filled in", "TODO", "TBD"):
-                self.assertNotIn(placeholder, out, f"Placeholder `{placeholder}` in {tid}/example_output.md")
+                self.assertNotIn(placeholder, out, f"Placeholder `{placeholder}` in {tid}/solutions/SOLUTION.md")
 
     def test_example_outputs_ground_real_sample_facts(self) -> None:
         required_facts = {
@@ -61,9 +61,9 @@ class TestAllTenTutorials(unittest.TestCase):
             "10_review_winback": ["Sam", "Lina", "Chris", "Hannah", "Ben W.", "Tessa R."],
         }
         for tid, facts in required_facts.items():
-            out = (TUTORIALS_DIR / tid / "example_output.md").read_text(encoding="utf-8")
+            out = (TUTORIALS_DIR / tid / "solutions/SOLUTION.md").read_text(encoding="utf-8")
             for fact in facts:
-                self.assertIn(fact, out, f"Missing grounded fact `{fact}` in {tid}/example_output.md")
+                self.assertIn(fact, out, f"Missing grounded fact `{fact}` in {tid}/solutions/SOLUTION.md")
 
     def test_each_tutorial_runs_standalone_4_stage_loop(self) -> None:
         for tid in EXPECTED_TUTORIALS:

@@ -5,7 +5,7 @@ Every tutorial below is a **complete, ready-to-run starter pack** with:
 - **`sample_data.md`** — Realistic fictional small-business data so you can try it immediately
 - **`todos.md`** — 4 tailored tasks (`explore` → `compare` → `challenge` → `summarize`)
 - **`GUIDE.md`** — Starter living guide that fills up as your loop runs
-- **`example_output.md`** — Complete, real worked example output so you can see what "great" looks like
+- **`solutions/SOLUTION.md`** — Complete, real worked solution so you can compare your result
 
 | # | Tutorial Pack | Business Focus | Best Built-In AGY Tool |
 | :--- | :--- | :--- | :--- |

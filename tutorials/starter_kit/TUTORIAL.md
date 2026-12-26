@@ -41,7 +41,7 @@ Create a brand-new folder **outside** `ralph_tutorial`:
 mkdir ~/my_first_loop && cd ~/my_first_loop
 
 # Initialize a standalone folder (copies ralph.py + AGENT_RULES.md; zero link back!)
-python3 /path/to/ralph_tutorial/ralph.py init \
+python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init \
   --name "Plan a Relaxed 7-Day Trip to Japan" \
   --description "First-timer itinerary focusing on Tokyo and Kyoto." \
   --standalone

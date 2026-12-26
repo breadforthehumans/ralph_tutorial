@@ -16,7 +16,7 @@ One folder = one project:
 
 Quick start (from inside your OWN project folder, never inside ralph_tutorial):
   mkdir my_project && cd my_project
-  python3 /path/to/ralph_tutorial/ralph.py init --name "My Project" --description "Goal" --standalone
+  python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name "My Project" --description "Goal" --standalone
   python3 ralph.py status
   python3 ralph.py next --dry-run
 """
@@ -111,7 +111,7 @@ def guard_against_engine_dir(workdir: Path, allow_engine_dir: bool) -> None:
             "   To avoid accidentally modifying or pushing personal project notes here,\n"
             "   create a separate folder for your project first:\n\n"
             "     mkdir ~/my_project && cd ~/my_project\n"
-            "     python3 /path/to/ralph_tutorial/ralph.py init --name \"My Project\" --description \"My goal\" --standalone\n\n"
+            "     python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name \"My Project\" --description \"My goal\" --standalone\n\n"
             "   (Pass --allow-engine-dir only if you really meant to run inside ralph_tutorial.)"
         )
         sys.exit(2)
@@ -324,7 +324,7 @@ def _ensure_initialized(paths: dict[str, Path]) -> None:
     if not paths["config"].exists() or not paths["todos"].exists():
         print(
             "❌ This folder hasn't been initialized yet.\n"
-            "   Run: python3 /path/to/ralph_tutorial/ralph.py init --name \"My Project\" --description \"My goal\" --standalone"
+            "   Run: python3 /path/to/ralph_tutorial/tutorials/starter_kit/ralph.py init --name \"My Project\" --description \"My goal\" --standalone"
         )
         sys.exit(1)
 

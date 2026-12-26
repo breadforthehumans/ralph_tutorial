@@ -35,7 +35,7 @@ python3 ralph.py next
 - [`sample_data.md`](./sample_data.md) — Fictional small-business input data
 - [`todos.md`](./todos.md) — 4 tailored tasks (`explore` → `compare` → `challenge` → `summarize`)
 - [`GUIDE.md`](./GUIDE.md) — Starter living guide
-- [`example_output.md`](./example_output.md) — Complete worked example output
+- [`solutions/SOLUTION.md`](./solutions/SOLUTION.md) — Complete real-world worked solution
 
 ## Safety / Human-in-the-Loop Guardrail
 Double-check real calendar dates, prices, and customer names before sending any morning-briefing follow-up emails.

@@ -101,6 +101,7 @@ python3 plan_ralph.py status
 - [`KICKOFF_PROMPT.md`](./KICKOFF_PROMPT.md) — 1-step, 5-step batch, 100-step autonomous, and pure AGY prompts
 - [`templates/100_step_small_business_launch.md`](./templates/100_step_small_business_launch.md) — Complete 100-step plan across 10 realistic phases
 - [`templates/plan_to_role_reflection.md`](./templates/plan_to_role_reflection.md) — Bridge worksheet leading into Part 2
+- [`solutions/`](./solutions/) — Real worked outputs (`S001`–`S006` for Salt Lake City coffee club)
 - [`test_part1.py`](./test_part1.py) — Automated tests (including running all 100 steps end-to-end!)
 
 ---

@@ -1,0 +1,32 @@
+# ICP Disqualifier Audit — Challenge (Round 3)
+
+- **Topic / Question:** Play devil's advocate and try to disqualify each shortlisted lead (scope, budget fit, trigger freshness, already well-served, GBP compliance risk).
+- **Verdict:** UPDATED
+- **Novelty Score (0–5):** 4 — Sharpened all 4 leads with concrete disqualifier tests: caught **Up Up Books'** late-2025 prior closure (budget caution), confirmed **La Casa de Mamá PDX**'s new "living room" pickup model (Sept 5 lease, same bldg as Kalesa Coffee — GBP compliance framing needed!), flagged **Arium Botanicals'** ~150K social following & unconfirmed Pearl opening date, and **moved Obon Shokudo down to Watchlist** (943 reviews + restaurant out-of-scope + March 2027 move).
+- **Decision Impact:** **Do NOT pitch Obon Shokudo right now** (keep on Watchlist until Feb 2027, ask Maya if restaurants are in-scope). Stage zero-pressure outreach drafts ONLY for **Up Up Books** *(lead with free heads-up on inverted hours!)*, **La Casa de Mamá PDX** *(honest pickup/grab-and-go GBP setup)*, and **Arium Botanicals** *(only after checking Pearl District opening status live)*.
+
+## Devil's Advocate Scorecard
+
+| Lead | Scope ("Shops & Clinics") | Budget Fit ($350 flat) | Trigger Freshness | Already Well-Served? | Risk / Disqualifier Verdict | Final Fit |
+|---|---|---|---|---|---|---|
+| **La Casa de Mamá PDX** | Borderline (order-based bakery / food maker — confirm w/ Maya) | **Strong** — just signed 1st lease Sept 5, 2026; flat $350 beats agency retainer | **Active** (WW/Bridgetown Bites Dec 17, 2026; new "living room" space) | **No** — 44 reviews, **no Google hours listed**, pickup-only confusion risk | **GBP Compliance Watch:** Do NOT list as walk-in cafe if primarily pre-order pickup; configure pickup/grab-and-go + Page St gate directions honestly. | **4.5/5 (Keep — #1 or #2)** |
+| **Up Up Books** | **Strong** (independent retail bookstore) | **Caution** — shuttered prior Stark St shop at end of 2025; now in shared PALS bldg (`$350` matters!) | **Mixed** — reopened Sept 12, 2026 (>60d), re-featured WW Dec 24 + Jan 2027 events | **No** — only 3 reviews, **inverted hours** shown across 3 Google `place_infos` results, Stark St still on PDX Monthly/Atly | **Keep, softest pitch:** Offer the inverted-hours catch free first; zero pressure on `$350` tune-up + directory cleanup. Confirm *Gutman* vs *Guttman* & live Maps pin! | **4/5 (Keep — #1 urgent bug)** |
+| **Arium Botanicals** | **Strong** (independent plant shop + commercial install) | **Strong** — expanding to 2nd storefront while 4 PDX plant shops closed | **Unconfirmed live** — press said Dec 2026, official site still omits `1131 NW Everett St` | **Partly** — 4.8/5 (294 reviews) & ~150K social followers; may handle digital well | **Hold before drafting "Congrats on opening!":** Verify live if Pearl District opened or slipped into 2027; angle should focus on **2nd GBP pin + plant install category**. | **3.5/5 (Keep — check opening date)** |
+| **Obon Shokudo** | **Weak** (full-service restaurant, outside "shops & clinics") | **Strong** (established, applying for full liquor license, 45+8 seats) | **Future** — relocating to `2348 SE Ankeny St`, hoping to reopen **March 2027** | **Yes today** — 4.7/5, **943 Google reviews**, OregonLive winner, Wikipedia | **DEFER / SOFT DISQUALIFY FOR DEC:** Out of stated "shops & clinics" niche + already strong GBP + mid-buildout. Re-check Feb 2027 only if Maya approves restaurants. | **2/5 today (Watchlist)** |
+| **Plot Twist Bakery & Cafe** | Borderline (cafe/bakery) | Unclear (pre-revenue buildout) | Future (Spring 2027) | N/A | **Too early** — stay on Watchlist until `2027-02-15`. | **Watchlist** |
+
+## Evidence Highlights
+- **La Casa de Mamá PDX** `[VERIFIED SOURCE]` ([Bridgetown Bites Dec 17, 2026](https://bridgetownbites.com/2026/12/17/la-casa-de-mama-has-a-new-location-in-north-portland-oregon/), [Hoodline Nov 17, 2026](https://hoodline.com/2026/11/la-casa-de-mama-prepares-first-storefront-in-portland-s-eliot/)): Signed lease Sept 5, 2026 after 5+ years in pop-ups/shared kitchens; Miriam Carrera runs it with family (including daughter Alexa). Found the space via **Kalesa Coffee** (`722 N Page St`, same building, 4.9/5 w/ 185 reviews) — **future referral partner lead!** Calls the front room their "living room" for pickup + displayed grab-and-go, *not* a conventional cafe.
+- **Up Up Books** `[VERIFIED SOURCE]` ([WW Sep 8, 2026](https://www.wweek.com/arts/books/2026/09/08/up-up-books-teaming-up-with-buckman-journal-in-new-location/), [Travel Portland Mar 30, 2026](https://www.travelportland.com/attractions/portland-bookstores/)): Prior store shuttered late 2025; reopened inside PALS building on Sept 12, 2026. All 3 Google `place_infos` snippets returned in Round 2–3 searches (`wweek`, `luxesource`, `newpages`) showed `Mon–Wed 12–6 PM, Thu–Sun Closed` vs. official site `Thu–Sun 12–6 PM`!
+- **Arium Botanicals** `[VERIFIED SOURCE]` (`shop-sabi.com` Nov 2, 2026; `poweredbytofu.com` place status): 4 local plant shops (`Gurton's`, `Birds & Bees`, `Local Branch`, `Livingscape`) show permanently closed — making Arium's 2nd location expansion notable proof of demand and budget, *even though* `1131 NW Everett St` isn't yet confirmed live on `ariumbotanicals.com`.
+- **Obon Shokudo** `[VERIFIED SOURCE]` ([Whatnow Portland](https://whatnow.com/portland/restaurants/)): Exact destination confirmed as **`2348 SE Ankeny St.`** (former Slide Inn; Kizza Me listening bar next door), full liquor license application listing daily 11:30 AM–9 PM, 45 indoor + 8 outdoor seats.
+
+## Owner Decisions Needed From Maya
+1. **Scope check:** Are independent **bakeries & cafes** (like La Casa de Mamá PDX) and **restaurants** (like Obon Shokudo) inside your target niche, or strictly retail shops & health clinics?
+2. **Pre-outreach checks (`[NEEDS HUMAN CHECK]`):** Verify live Google Maps hours for **Up Up Books**, confirm Michelle **Gutman** vs. *Guttman* spelling, and check whether **Arium Botanicals** Pearl District opened yet.
+
+## Queries Used
+1. `"Arium Botanicals" "1131 NW Everett" OR "Pearl District" open OR delayed OR agency OR marketing 2026`
+2. `"Up Up Books" "shuttered" OR "closed" OR "reopened" OR "marketing" OR "SEO" Portland 2026`
+3. `"Obon Shokudo" "moving" OR "closing" OR "reopen" March 2027 "SE Ankeny" address`
+4. `"La Casa de Mama" OR "La Casa de Mamá" Portland reviews OR closing OR storefront "2240" 2026`

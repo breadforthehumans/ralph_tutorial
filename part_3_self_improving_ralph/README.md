@@ -94,3 +94,6 @@ Then grab the copy-paste prompts in [`KICKOFF_PROMPT.md`](./KICKOFF_PROMPT.md)!
 2. **Part 1 — Plan Ralph:** AI works through a **100-step checklist** cleanly without losing track.
 3. **Part 2 — Continuous Ralph:** AI takes on a **permanent Role** with a **Constitution** — finding fresh work, skipping repeats, and giving you 1 calm summary page.
 4. **Part 3 — Self-Improving Ralph:** AI **reads its own recent work**, spots when it's going in circles (even with synonyms!), safely improves its own plan, and undoes changes that don't help!
+
+## Worked Real-World Solutions
+See [`solutions/`](./solutions/) for complete 6-round adaptive runs (`SPEC_CHANGELOG.md`, `reviews/`, `spec_history/`, and `findings/`) for all 3 Roles!

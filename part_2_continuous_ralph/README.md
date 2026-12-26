@@ -130,3 +130,6 @@ To invent a brand-new role (e.g., *Podcast Guest Scout*, *Grant Finder*, *Home R
 Part 2 follows its Constitution faithfully forever — **even if the Constitution itself starts going stale** (e.g., after 10 rounds, your searches keep repeating the same websites and novelty drops to 1/5).
 
 When you're curious how an agent can **spot when it's getting stuck or repeating itself, run a Self-Review, and safely upgrade its own `SPEC.md`**, peek at **[`../part_3_self_improving_ralph/`](../part_3_self_improving_ralph/)**!
+
+## Worked Real-World Solutions
+See [`solutions/`](./solutions/) for complete 5-round outputs (`DIGEST.md`, `MEMORY.md`, `RUN_LOG.md`, and `findings/`) for all 3 Roles!
