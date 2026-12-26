@@ -163,6 +163,18 @@ class TestPart2ContinuousRalph(unittest.TestCase):
         fin = self.run_cli("finish", "--agent", "g", "--verdict", "NEW", "--novelty", "4", "--hits", "1", "--summary", "Saved $95 renewal", "--commit", local=True)
         self.assertIn("Committed locally", fin.stdout)
 
+    def test_verdict_validation_digest_headings_and_close_item(self) -> None:
+        self.init_role("life_manager", min_queue="50")
+        self.assertIn("Top 3 Calm Actions This Week", (self.tmpdir / "DIGEST.md").read_text(encoding="utf-8"))
+        self.run_cli("next", "--agent", "sc", local=True)
+        bad = self.run_cli("finish", "--verdict", "NEW", "--summary", "Wrong verdict", local=True, check=False)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("use `--verdict REPLENISHED`", bad.stdout)
+        self.run_cli("unlock", local=True)
+
+        cl = self.run_cli("close-item", "--topic-key", "next_60_days_deadlines", "--reason", "No longer needed", local=True)
+        self.assertIn("Closed `next_60_days_deadlines`", cl.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

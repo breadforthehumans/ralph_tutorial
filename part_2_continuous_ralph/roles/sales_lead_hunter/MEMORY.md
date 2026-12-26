@@ -14,3 +14,6 @@
 ## Owner Preferences
 - Keep outreach under 90 words, zero pressure, one specific real detail only.
 - Human ALWAYS approves before anything is sent.
+
+## Do Not Contact / Opt-Outs
+- *(Any business that asked not to be contacted goes here permanently — NEVER pitch again!)*

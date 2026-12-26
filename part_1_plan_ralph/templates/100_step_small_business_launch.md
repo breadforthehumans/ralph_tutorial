@@ -17,7 +17,7 @@ Legend: `[ ]` open · `[~]` locked · `[x]` done · `[!]` blocked (needs human)
 - [ ] [id:S010] [phase:01_discovery] [deps:S009] Write Phase 1 Discovery Memo summarizing target customer and validation plan — deliverable: `artifacts/S010.md`
 
 ## Phase 2: Offer & Subscription Design (`02_offer`)
-- [ ] [id:S011] [phase:02_offer] [deps:S010] Pick 3 core menu items for the first pop-up menu (1 signature pastry, 1 savory, 1 beverage) — deliverable: `artifacts/S011.md`
+- [ ] [id:S011] [phase:02_offer] [deps:S010] Pick 3 core menu items for the first pop-up menu (1 signature pastry, 1 savory, 1 beverage — note whether coffee is ready-to-drink vs. beans/concentrate for Phase 3 health rules) — deliverable: `artifacts/S011.md`
 - [ ] [id:S012] [phase:02_offer] [deps:S011] Draft 2 optional seasonal rotation ideas so repeat subscribers stay excited — deliverable: `artifacts/S012.md`
 - [ ] [id:S013] [phase:02_offer] [deps:S011] Design 3 subscription tiers (Weekly Box, Bi-Weekly Box, Office Morning Pack) — deliverable: `artifacts/S013.md`
 - [ ] [id:S014] [phase:02_offer] [deps:S013] Define Founding Member perks for the first 30 subscribers (price lock, early pickup, bonus item) — deliverable: `artifacts/S014.md`

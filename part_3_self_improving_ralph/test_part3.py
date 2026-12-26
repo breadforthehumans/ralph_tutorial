@@ -223,6 +223,29 @@ class TestPart3SelfImprovingRalph(unittest.TestCase):
         self.assertIn("**STARTING POINT**", comp)
         self.assertIn("**BETTER**", comp)
 
+    def test_stale_lock_close_item_and_household_basics(self) -> None:
+        from datetime import datetime, timedelta, timezone
+
+        self.init_role("life_manager")
+        self.assertIn("Household Basics", (self.tmpdir / "MEMORY.md").read_text(encoding="utf-8"))
+
+        # Inject a 2-hour-old stale lock into BACKLOG.md and confirm next auto-releases it
+        old_ts = (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat(timespec="seconds")
+        bp = self.tmpdir / "BACKLOG.md"
+        bp.write_text(
+            bp.read_text(encoding="utf-8").replace(
+                "- [ ] [discover]", f"- [~] [agent:crashed_bot@{old_ts}] [discover]", 1
+            ),
+            encoding="utf-8",
+        )
+        nxt = self.run_cli("next", "--agent", "rescuer", local=True)
+        self.assertIn("Auto-released stale lock", nxt.stdout)
+        self.assertIn("Verdicts: NEW=fresh find", nxt.stdout)
+        self.run_cli("unlock", local=True)
+
+        cl = self.run_cli("close-item", "--topic-key", "upcoming_60d_dates", "--reason", "Done externally", local=True)
+        self.assertIn("Closed `upcoming_60d_dates`", cl.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

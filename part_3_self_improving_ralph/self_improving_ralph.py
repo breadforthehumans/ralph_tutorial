@@ -194,7 +194,7 @@ def write_config(path: Path, cfg: dict[str, str]) -> None:
         "next_lens", "started_at", "deadline_at", "duration_hours",
         "total_rounds", "max_rounds", "daily_round_cap", "min_queue",
         "review_every", "checkup_window", "useful_floor",
-        "dry_streak_limit", "dry_rate_limit", "default_cooldown_days",
+        "dry_streak_limit", "dry_rate_limit", "default_cooldown_days", "stale_lock_minutes",
     ]
     lines = ["# Part 3 Self-Improving Ralph — Settings", ""]
     for k in ordered:
@@ -237,7 +237,7 @@ def parse_backlog(path: Path) -> list[dict[str, object]]:
         mark = m.group("mark").lower()
         body = m.group("body").strip()
         tags = TAG_RE.findall(body)
-        lens, priority, topic_key, approach, agent = LENSES[0], "p1", "", "default", ""
+        lens, priority, topic_key, approach, agent, locked_at = LENSES[0], "p1", "", "default", "", ""
         for t in tags:
             tl = t.lower()
             if tl in LENSES:
@@ -249,7 +249,11 @@ def parse_backlog(path: Path) -> list[dict[str, object]]:
             elif tl.startswith("approach:"):
                 approach = t.split(":", 1)[1].strip()
             elif tl.startswith("agent:"):
-                agent = t.split(":", 1)[1].split("@", 1)[0].strip()
+                raw_a = t.split(":", 1)[1].strip()
+                if "@" in raw_a:
+                    agent, locked_at = raw_a.split("@", 1)
+                else:
+                    agent = raw_a
         clean = re.sub(r"\s+", " ", TAG_RE.sub("", body)).strip()
         items.append({
             "line_index": idx,
@@ -259,6 +263,7 @@ def parse_backlog(path: Path) -> list[dict[str, object]]:
             "topic_key": topic_key or slugify(clean),
             "approach": approach,
             "agent": agent,
+            "locked_at": locked_at,
             "text": clean,
         })
     return items
@@ -276,6 +281,15 @@ def _update_item_line(path: Path, line_index: int, new_mark: str, add_agent: str
         body = f"[agent:{add_agent}@{format_iso(utc_now())}] {body}"
     lines[line_index] = f"- [{new_mark}] {body}"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def _lock_is_stale(locked_at: str, stale_minutes: float) -> bool:
+    if not locked_at:
+        return False
+    dt = parse_iso(locked_at)
+    if not dt:
+        return False
+    return (utc_now() - dt).total_seconds() >= stale_minutes * 60.0
 
 
 def verify_safety_rules(paths: dict[str, Path], candidate_spec_text: str | None = None) -> list[str]:
@@ -476,8 +490,19 @@ def cmd_init(args: argparse.Namespace) -> None:
     )
 
     shutil.copy2(role_dir / "SEED_BACKLOG.md", paths["backlog"])
+    extra_mem = ""
+    if args.role == "life_manager":
+        extra_mem = (
+            "\n## Household Basics (Optional — Fill In for Specific Advice; No Passwords/SSNs!)\n"
+            "- School district / calendar type: *(e.g. public district or charter)*\n"
+            "- Neighborhood / city vs. HOA trash: *(e.g. city pickup)*\n"
+            "- Phone OS: *(iPhone or Android)*\n"
+            "- Key renewal months: *(e.g. car tags in Feb, property tax in Mar)*\n"
+        )
+    elif args.role == "sales_lead_hunter":
+        extra_mem = "\n## Do Not Contact / Opt-Outs\n- *(Log anyone who opted out permanently here.)*\n"
     paths["memory"].write_text(
-        f"# Memory: {args.name.strip()}\n\n## Confirmed Facts\n\n## Rejected / Dead Ends\n\n## Watchlist\n\n## Owner Preferences\n",
+        f"# Memory: {args.name.strip()}\n\n## Confirmed Facts\n\n## Rejected / Dead Ends\n\n## Watchlist\n\n## Owner Preferences\n" + extra_mem,
         encoding="utf-8",
     )
     paths["digest"].write_text(f"# Summary Page: {args.name.strip()}\n\n*(Updated over time.)*\n", encoding="utf-8")
@@ -511,6 +536,7 @@ def cmd_init(args: argparse.Namespace) -> None:
         "dry_streak_limit": "3",
         "dry_rate_limit": "0.50",
         "default_cooldown_days": "14",
+        "stale_lock_minutes": "45",
     })
 
     if args.standalone:
@@ -634,16 +660,26 @@ def cmd_next(args: argparse.Namespace) -> None:
         print(f"STOP: Time limit reached ({cfg['deadline_at']}).")
         return
 
+    stale_min = float(cfg.get("stale_lock_minutes", "45") or "45")
     if paths["active_mode"].exists():
         am = json.loads(paths["active_mode"].read_text(encoding="utf-8"))
-        print(f"⚠️  A `{am.get('mode')}` round is already open. Finish it or run `unlock`.")
-        return
+        if _lock_is_stale(str(am.get("started_at", "")), stale_min) and not args.dry_run:
+            paths["active_mode"].unlink()
+            print(f"♻️  Auto-released stale `{am.get('mode')}` lock (older than {stale_min:g} min).")
+        else:
+            print(f"⚠️  A `{am.get('mode')}` round is already open. Finish it or run `unlock`.")
+            return
 
     items = parse_backlog(paths["backlog"])
     locked = [i for i in items if i["mark"] == "~"]
     if locked:
-        print(f"⚠️  Item already locked: {locked[0]['text']}")
-        return
+        if _lock_is_stale(str(locked[0]["locked_at"]), stale_min) and not args.dry_run:
+            _update_item_line(paths["backlog"], int(locked[0]["line_index"]), " ", clear_agent=True)
+            print(f"♻️  Auto-released stale lock on `{locked[0]['topic_key']}` (older than {stale_min:g} min).")
+            items = parse_backlog(paths["backlog"])
+        else:
+            print(f"⚠️  Item already locked: {locked[0]['text']}")
+            return
 
     checkup = compute_checkup(cfg, rows)
     open_items = [i for i in items if i["mark"] == " "]
@@ -737,6 +773,7 @@ Save a short memo to `reviews/review_v{ver:03d}_{total_r + 1}.md`, then run:
     print(f"Task: {item['text']}")
     print(f"Read `SPEC.md`, `SAFETY_RULES.md`, and `MEMORY.md`.")
     print(f"Save notes to `findings/{item['topic_key']}_{item['lens']}.md`, add durable facts to `MEMORY.md`, and refresh `DIGEST.md` when a big takeaway lands.")
+    print("Verdicts: NEW=fresh find · UPDATED=improved info · NO_SIGNAL=nothing new · DEAD_END=skip/bad fit · DUPLICATE=repeat")
     print(f"When done, run (--hits = count of good finds; --friction is optional):\n  python3 self_improving_ralph.py finish --agent {agent_id} --verdict <NEW|UPDATED|NO_SIGNAL|DEAD_END|DUPLICATE> --useful <0-5> --hits <good_finds> --approach {item['approach']} --searches 'q1;q2' --sources 'url1;url2' --friction '<any trouble>' --summary '1-line summary'{extra_flag}")
 
 
@@ -762,6 +799,12 @@ def cmd_finish(args: argparse.Namespace) -> None:
             approach = mode
         if not args.agent and am.get("agent"):
             agent_id = str(am["agent"])
+        if mode == "self_review" and args.verdict != "SELF_REVIEW":
+            print(f"❌ Verdict `{args.verdict}` is not valid for a self_review round (use `--verdict SELF_REVIEW`).")
+            sys.exit(1)
+        if mode == "replenish" and args.verdict != "REPLENISHED":
+            print(f"❌ Verdict `{args.verdict}` is not valid for a replenish round (use `--verdict REPLENISHED`).")
+            sys.exit(1)
         paths["active_mode"].unlink()
     else:
         locked = [i for i in parse_backlog(paths["backlog"]) if i["mark"] == "~"]
@@ -945,6 +988,20 @@ def cmd_add_item(args: argparse.Namespace) -> None:
     print(f"➕ Added [{args.lens}/{args.approach}] `{tkey}`: {args.title.strip()}")
 
 
+def cmd_close_item(args: argparse.Namespace) -> None:
+    workdir = get_workdir(args.dir)
+    guard_against_engine_dir(workdir, args.allow_engine_dir)
+    paths = _paths(workdir)
+    _ensure_initialized(paths)
+    tkey = slugify(args.topic_key)
+    for item in parse_backlog(paths["backlog"]):
+        if item["topic_key"] == tkey and item["mark"] in (" ", "~"):
+            _update_item_line(paths["backlog"], int(item["line_index"]), "x", clear_agent=True)
+            print(f"🧹 Closed `{tkey}`: {(args.reason or 'Retired during maintenance.').strip()}")
+            return
+    print(f"ℹ️  No open/locked item found matching `{tkey}`.")
+
+
 def cmd_unlock(args: argparse.Namespace) -> None:
     workdir = get_workdir(args.dir)
     guard_against_engine_dir(workdir, args.allow_engine_dir)
@@ -1029,6 +1086,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_add.add_argument("--force", action="store_true")
     _common(p_add)
 
+    p_cl = sub.add_parser("close-item", help="Close/retire a stale open item cleanly.")
+    p_cl.add_argument("--topic-key", required=True)
+    p_cl.add_argument("--reason", default="Retired during maintenance.")
+    _common(p_cl)
+
     _common(sub.add_parser("unlock", help="Clear stuck lock."))
     return parser
 
@@ -1046,6 +1108,7 @@ def main() -> None:
         "apply-spec": cmd_apply_spec,
         "undo-spec": cmd_undo_spec,
         "add-item": cmd_add_item,
+        "close-item": cmd_close_item,
         "unlock": cmd_unlock,
     }[args.command](args)
 

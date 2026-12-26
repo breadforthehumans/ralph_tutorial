@@ -30,3 +30,5 @@ Every fresh AGY worker serving a permanent Role follows these rules on every rou
 - `cooldown` / resting = skip this topic for 14 days so rounds aren't wasted
 - `min_queue` = minimum open items before a fresh Scout round runs
 - `[~]` = currently in progress (locked)
+- `hits` = count of genuinely useful finds from this round
+- Verdicts: `NEW` (fresh find) · `UPDATED` (improved existing info) · `NO_SIGNAL` (nothing useful found) · `DEAD_END` (bad fit / skip) · `DUPLICATE` (already covered)

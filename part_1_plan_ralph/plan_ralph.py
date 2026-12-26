@@ -824,6 +824,9 @@ def cmd_finish(args: argparse.Namespace) -> None:
                 "   Write the real deliverable first (or pass --status blocked --summary 'reason')."
             )
             sys.exit(1)
+        art_text = art_path.read_text(encoding="utf-8", errors="ignore")
+        if "Bottom Line:" not in art_text:
+            print(f"ℹ️  Tip: `{artifact}` is missing the short `- **Bottom Line:**` summary line at the top.")
 
     if args.status == "done":
         _update_step_line(paths["plan"], int(step["line_index"]), "x", clear_agent=True, clear_blocked=True)
