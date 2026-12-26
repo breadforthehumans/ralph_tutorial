@@ -1,0 +1,58 @@
+# Critic Review — Step 1: Chichén Itzá (Round 1)
+
+- **Target post:** `/home/antigravity/mexico_vacation_places_pt2/step-1-chichen-itza.md`
+- **Review round:** `1`
+- **Review date:** `2026-12-26`
+- **Overall score:** `7.5 / 10`
+- **Verdict:** `REVISE`
+- **Novelty / value score:** `4 / 5`
+- **Scorecard tally:** `1 FAIL` · `9 WATCH` · `9 PASS` · `1 N/A` (20 / 20 audited)
+
+---
+
+## Executive Summary
+
+This is a **strong, refreshingly non-generic** travel post. Leading with El Castillo's Bragg-diffraction quetzal chirp (citing Declercq et al. on PubMed), pairing it with the Great Ball Court whispering gallery and El Caracol, flagging the Yucatán vs. Quintana Roo time-zone shift, and surfacing the 2026 closing-hour discrepancy put it well ahead of average AI/SEO travel blogs.
+
+It does **not** earn a `SHIP` yet because of one clear anti-pattern failure (**no publication or last-verified date**), a **leaked internal `Developer Feedback (Mini Note)` section** inside the reader-facing draft, **missing practical logistics & hidden costs** (public transit/ADO buses, camera/video fees, highway tolls, Cenote Yokdzonot entry price, Pisté lunch prices), and **missing on-the-ground downsides** (aggressive souvenir-vendor gauntlets inside the ruins, unofficial parking/guide touts, cenote sunscreen/life-jacket rules, and accessibility).
+
+---
+
+## Full 20 Bad Travel Blog Anti-Patterns Scorecard
+
+| # | Anti-Pattern | Rating | Evidence (exact quotes & line numbers) | Suggested Fix |
+|---|---|---|---|---|
+| 1 | **1,500-word backstory before the actual answer** | `PASS` | Opens straight into `## Quick Vibe Card` (L11–15) with vibe, best for, dish, and photo time before any narrative. | Keep as is. |
+| 2 | **Ad and pop-up warfare** | `N/A` | Plain Markdown file — no ads, pop-ups, banners, or auto-play media. *(Note: a few linked third-party tour blogs in `## Sources`, L82–84, may serve standard web ads.)* | Keep clean. |
+| 3 | **Calling famous tourist traps "hidden gems"** | `PASS` | Never labels Chichén Itzá a hidden gem. Frames it accurately: `"Everyone knows Chichén Itzá's headline photo"` (L21), and contrasts packed Ik Kil with community-run Yokdzonot (L30, L57). | Keep as is. |
+| 4 | **Misleading budget claims** | `WATCH` | Lists the base ticket breakdown cleanly (`"105 MXN (INAH federal fee) + 592 MXN (Yucatán state/CULTUR fee). Parking is 124 MXN"`, L53), **but omits** Cenote Yokdzonot's entrance fee / zip-line cost (L45 gives zero price), Pisté lunch price range (`"local-value plates"`, L47), highway toll costs (*cuota*) from Cancún/Playa, optional certified-guide rates, and whether video/camera/GoPro fees apply. | Add a quick `Estimated Day Cost` mini-table covering INAH + CULTUR + parking/bus + toll + camera/video fee note + Yokdzonot entry + Pisté meal estimate in MXN. |
+| 5 | **Heavily edited, misleading photos** | `WATCH` | The main Wikimedia Commons embed (L6–7) is a real, unedited-looking photograph properly credited as non-AI. **However:** (a) L66 links to `"El Castillo without crowds"` on Unsplash without warning readers that post-10 AM crowds look nothing like it; (b) L65 links a photo of **Cenote Ik Kil** even though the post explicitly advises skipping Ik Kil for **Cenote Yokdzonot** — leaving Yokdzonot without a photo link. | Swap or supplement the Ik Kil link with a real photo of **Cenote Yokdzonot** (if publicly licensed) and add a brief caption note that crowd-free shots require arriving at 8:00 AM opening. |
+| 6 | **Endless vanity shots** | `PASS` | Zero selfies or influencer lifestyle shots; only landmark/architecture photography (L6, L61–67). | Keep as is. |
+| 7 | **Toxic positivity** | `PASS` | Calls out crowds (`"big Cancún/Playa del Carmen coach buses roll in around 10:00–11:00 AM"`, L15), `"scorching midday sun"` (L56), `"Card machines can be slow or glitchy"` (L53), `"pricey tourist buffets"` (L47), and the `"No Climbing Allowed"` rule (L54). | Keep this candid tone and expand it slightly in #19. |
+| 8 | **Outdated information** | `WATCH` | Positively flags the 2026 closing-hour conflict (`"4:00 PM closing (3:00 PM last entry) while others list 5:00 PM closing (4:00 PM last entry)"`, L55). **Gaps:** L53 says `"2026 Ticket Reality"` with no month/verification date, L75 cites a 2004/2005 PubMed study (fine for physics, timeless), and there is no mention of whether **Tren Maya** or **Chichén Viejo (Initial Series)** affects 2026 access/routing. | Stamp the verification month/year on prices and hours, and briefly note current 2026 transit/zone-access updates (e.g., Tren Maya station or Chichén Viejo status if open). |
+| 9 | **Hiding the publication date** | `FAIL` | **Zero publish date or `Last verified` date** appears anywhere in the post header or footer (L1–92). The only year cues are `"2026 Ticket Reality"` (L53) and `"2026 travel sources"` inside an internal dev note (L89). Readers cannot tell if the MXN/USD estimate or closing hours were checked last week or eleven months ago. | Add a visible metadata line right under the title, e.g.: `**Published:** 2026-12-26 · **Prices & hours last verified:** December 2026`. |
+| 10 | **Affiliate link spam** | `PASS` | Zero affiliate links, referral codes, Viator/GetYourGuide widgets, or Amazon gear links anywhere in L1–92. | Keep clean. |
+| 11 | **Zero practical logistics** | `WATCH` | Covers time zone (`"Yucatán runs one hour behind Quintana Roo"`, L37), cash/peso rule (L53), parking fee (L53), and Yokdzonot hours/distance (L45). **Missing:** how to arrive **without a car** (ADO bus origins/frequency, *colectivos* from Valladolid/Pisté), ticket-booth flow (one booth vs. separate INAH & CULTUR lines), drone/tripod/GoPro/camera rules, restrooms/water/shade locations, and Yokdzonot shower/locker rules. | Add a compact `Getting There & Entry Flow` bullet list (car vs. ADO/*colectivo*, ticket-window reality, camera/drone rules, water/restrooms). |
+| 12 | **Writing about places they never visited** | `WATCH` | Well-researched, yet clearly desk-synthesized rather than first-hand reporting. Tells: `"travelers frequently mention Restaurante Las Mestizas, though always check day-of hours"` (L47), `"Official/recent guides both list..."` (L55), `"if you spot a cart making marquesitas, grab one!"` (L47). **Worst leak:** `## Developer Feedback (Mini Note)` (L88–91) referencing `google_search` and `CONSTITUTION.md` sits directly inside the reader-facing blog post. | (1) Remove/move `## Developer Feedback (Mini Note)` out of the published post. (2) Add a short transparent note (e.g., `"Desk-researched & fact-checked guide"`) so you aren't pretending to have personally stood there, while keeping the sharp sourced details. |
+| 13 | **"Traveler, not a tourist" elitism** | `WATCH` | Mildly dismissive framing toward mainstream/bus travelers: `"Skip the Brochure Pose"` (L4), `"history lovers who hate elbow-to-elbow crowds"` (L13), `"skip the packed tour-bus stop at Ik Kil"` (L30), `"Skip the pricey tourist buffets"` (L47). | Keep the smart crowd-dodging advice, but soften the phrasing slightly so day-trippers on organized tours don't feel shamed. |
+| 14 | **Clickbait headlines with obvious payoffs** | `PASS` | `"Meet Chichén Itzá, the Maya World's Wildest Acoustic Instrument"` (L4) delivers a genuinely non-obvious, physics-backed payoff: Bragg diffraction off `"~26 cm-deep risers on a ~45° incline"` creating `"~1,300 Hz down to ~800 Hz"` echoes over `"~105 milliseconds"` (L23). | Keep as is. |
+| 15 | **Generic, copy-paste descriptions** | `WATCH` | Most prose is impressively concrete (exact dimensions, dishes, frequencies). A few mild travel-brochure clichés slip through: `"Jaw-dropping"` (L12), `"cool, golden morning air"` (L37), `"gorgeous open-air cenote with deep blue water"` (L45). | Replace those 3 phrases with concrete sensory facts (e.g., steep limestone walls, shade canopy, water depth/temperature). |
+| 16 | **Unrealistic itineraries** | `WATCH` | (a) `07:45 AM — Line up` (L36) works from Pisté/Valladolid, but gives no heads-up that leaving from Mérida (~1.5–2 hrs) or Cancún/Playa (~2.5–3 hrs) requires a pre-dawn departure. (b) L42 runs until `10:45 AM` at El Caracol / Sacred Cenote, then L44 says `11:00 AM — Escape the midday heat & head 20 minutes to Cenote Yokdzonot` — leaving only **15 minutes** to walk back to the exit, reach your car/taxi, and absorb its own `"20–30 min drive"` (L45). (c) L46 jumps to `01:30 PM` lunch back in Pisté without noting the ~20 km return backtrack if headed west, or that Yokdzonot already has an on-site restaurant (L45). | Add realistic buffer times (10:30 AM wrap-up -> 11:00 AM departure -> 11:30 AM swim), specify where to sleep the night before (Valladolid/Pisté), and clarify return-drive routing. |
+| 17 | **SEO keyword stuffing** | `PASS` | Natural phrasing throughout; `"Chichén Itzá"` appears where genuinely needed, zero awkward keyword strings. | Keep as is. |
+| 18 | **Bloated packing lists** | `PASS` | Zero packing-list fluff or gadget listicles. | Keep as is. |
+| 19 | **Ignoring real-world downsides** | `WATCH` | Good start on heat, buses, and card glitches, **but misses several notorious Chichén Itzá friction points:** the **aggressive souvenir-vendor gauntlets** along internal stone paths (jaguar whistles, constant haggling), **unofficial parking/guide touts** on the Pisté approach road, **sunscreen/shower rules & mandatory life jackets** at cenotes, **humidity/mosquitoes/low shade** on the central lawn, and **accessibility** (uneven limestone grounds, steep wooden/stone steps down into cenotes). | Add a concise `Heads-Up / Real-World Friction` bullet cluster inside `## Insider Tips`. |
+| 20 | **Romanticizing poverty** | `PASS` | Credits the Yokdzonot women's cooperative factually and respectfully (`"run by a local community cooperative founded by Yokdzonot women in 2005"`, L30, L45) without `"charming simple life"` tropes. | Keep as is. |
+
+---
+
+## Top 3 Strengths
+1. **Unbeatable hook backed by real science (L23, L75):** Explaining the quetzal echo with exact acoustic metrics (`~1,300 Hz` → `~800 Hz`, `~26 cm` risers, `~45°` incline, `~105 ms`, Bragg diffraction) and citing Declercq et al. on PubMed makes this genuinely memorable.
+2. **Real 2026 fee & discrepancy honesty (L53, L55):** Splitting out INAH (`105 MXN`) + CULTUR (`592 MXN`) + parking (`124 MXN`), warning about cash/pesos and the Yucatán/Quintana Roo time-zone shift (L37), and refusing to guess between 4:00 PM and 5:00 PM closing times are genuinely helpful.
+3. **Zero classic blog bloat:** No 1,500-word memoir, no affiliate spam, no packing-list padding, no SEO stuffing, and real regional dishes (`cochinita pibil`, `poc chuc`, `panuchos`, `sopa de lima`, `marquesitas`).
+
+## Priority Fixes Before `SHIP`
+1. **Fix #9 (`FAIL`) — Add publish & last-verified date** at the top of the post (and mention the month/year of the 2026 ticket/hours check).
+2. **Fix #12 (`WATCH`) — Strip `## Developer Feedback (Mini Note)` (L88–91)** out of the reader-facing blog post and move internal notes to a separate log/PR note.
+3. **Fix #11 & #4 (`WATCH`) — Add missing logistics & costs:** public transit (ADO/*colectivos*), camera/video/drone permit rules, highway tolls, Cenote Yokdzonot entry price, and Pisté meal price range.
+4. **Fix #19 (`WATCH`) — Add real-world friction points:** souvenir-vendor gauntlets inside the ruins, approach-road touts, cenote sunscreen/shower rules, humidity/shade, and step/terrain accessibility.
+5. **Fix #16 & #5 (`WATCH`) — Tighten the itinerary math** (fix the 15-min exit + 20–30 min drive gap between L42 and L44–45; add sleep-location/commute note) and **add/credit a real Cenote Yokdzonot photo** instead of only linking Ik Kil (L65).

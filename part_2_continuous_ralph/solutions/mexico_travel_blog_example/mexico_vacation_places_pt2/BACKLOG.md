@@ -1,0 +1,104 @@
+# Mexico Travel Blog Ralph (Part 2) — 100-Location Master Backlog
+
+*Source: `https://en.wikipedia.org/wiki/Tourism_in_Mexico` (deduplicated against Part 1's 10 locations).*
+
+- [x] [discover] [p0] [topic:chichen-itza] Step 1: Chichén Itzá, Yucatán
+- [x] [verify] [p0] [topic:uxmal] Step 2: Uxmal (Ruta Puuc), Yucatán
+- [x] [challenge] [p0] [topic:merida] Step 3: Mérida ("The White City"), Yucatán
+- [x] [synthesize] [p0] [topic:campeche] Step 4: San Francisco de Campeche, Campeche
+- [x] [maintain] [p0] [topic:mayapan] Step 5: Mayapán, Yucatán
+- [x] [discover] [p1] [topic:edzna] Step 6: Edzná, Campeche
+- [x] [verify] [p1] [topic:calakmul] Step 7: Calakmul Biosphere & Ruins, Campeche
+- [x] [challenge] [p1] [topic:sian-kaan] Step 8: Sian Ka'an Biosphere Reserve, Quintana Roo
+- [x] [synthesize] [p1] [topic:ria-lagartos] Step 9: Ría Lagartos Biosphere Reserve, Yucatán
+- [x] [maintain] [p1] [topic:progreso] Step 10: Progreso, Yucatán
+- [x] [discover] [p1] [topic:tulum] Step 11: Tulum, Quintana Roo
+- [x] [verify] [p1] [topic:coba] Step 12: Cobá, Quintana Roo
+- [x] [challenge] [p1] [topic:cancun] Step 13: Cancún & Hotel Zone, Quintana Roo
+- [x] [synthesize] [p1] [topic:isla-mujeres] Step 14: Isla Mujeres, Quintana Roo
+- [x] [maintain] [p1] [topic:isla-holbox] Step 15: Isla Holbox, Quintana Roo
+- [x] [discover] [p1] [topic:playa-del-carmen] Step 16: Playa del Carmen, Quintana Roo
+- [ ] [verify] [p1] [topic:cozumel] Step 17: Cozumel, Quintana Roo
+- [ ] [challenge] [p1] [topic:xcaret] Step 18: Xcaret Park (Polé), Quintana Roo
+- [ ] [synthesize] [p1] [topic:xel-ha] Step 19: Xel-Há Park & Inlet, Quintana Roo
+- [ ] [maintain] [p1] [topic:dzibanche] Step 20: Dzibanché, Quintana Roo
+- [ ] [discover] [p1] [topic:kohunlich] Step 21: Kohunlich, Quintana Roo
+- [ ] [verify] [p1] [topic:chacchoben] Step 22: Chacchobén, Quintana Roo
+- [ ] [challenge] [p1] [topic:palenque] Step 23: Palenque, Chiapas
+- [ ] [synthesize] [p1] [topic:bonampak] Step 24: Bonampak, Chiapas
+- [ ] [maintain] [p1] [topic:yaxchilan] Step 25: Yaxchilán, Chiapas
+- [ ] [discover] [p1] [topic:tonina] Step 26: Toniná, Chiapas
+- [ ] [verify] [p1] [topic:san-cristobal-de-las-casas] Step 27: San Cristóbal de las Casas, Chiapas
+- [ ] [challenge] [p1] [topic:la-venta] Step 28: Parque-Museo La Venta (Villahermosa), Tabasco
+- [ ] [synthesize] [p1] [topic:comalcalco] Step 29: Comalcalco, Tabasco
+- [ ] [maintain] [p1] [topic:tonala-puerto-arista] Step 30: Tonalá & Puerto Arista, Chiapas
+- [ ] [discover] [p1] [topic:veracruz-city] Step 31: Veracruz City & San Juan de Ulúa, Veracruz
+- [ ] [verify] [p1] [topic:el-tajin] Step 32: El Tajín, Veracruz
+- [ ] [challenge] [p1] [topic:papantla] Step 33: Papantla, Veracruz
+- [ ] [synthesize] [p1] [topic:zempoala] Step 34: Zempoala, Veracruz
+- [ ] [maintain] [p1] [topic:tres-zapotes] Step 35: Tres Zapotes, Veracruz
+- [ ] [discover] [p1] [topic:xalapa] Step 36: Xalapa, Veracruz
+- [ ] [verify] [p1] [topic:tlacotalpan] Step 37: Tlacotalpan, Veracruz
+- [ ] [challenge] [p1] [topic:cascada-de-texolo] Step 38: Cascada de Texolo, Veracruz
+- [ ] [synthesize] [p1] [topic:cantona] Step 39: Cantona, Puebla
+- [ ] [maintain] [p1] [topic:teotihuacan] Step 40: Teotihuacán, State of Mexico
+- [ ] [discover] [p1] [topic:cholula] Step 41: Cholula (Great Pyramid), Puebla
+- [ ] [verify] [p1] [topic:cacaxtla] Step 42: Cacaxtla, Tlaxcala
+- [ ] [challenge] [p1] [topic:puebla-city] Step 43: Puebla City, Puebla
+- [ ] [synthesize] [p1] [topic:san-pablito] Step 44: San Pablito (Amate Paper), Puebla
+- [ ] [maintain] [p1] [topic:tula] Step 45: Tula, Hidalgo
+- [ ] [discover] [p1] [topic:real-del-monte] Step 46: Real del Monte, Hidalgo
+- [ ] [verify] [p1] [topic:malinalco] Step 47: Malinalco, State of Mexico
+- [ ] [challenge] [p1] [topic:bioparque-estrella] Step 48: Bioparque Estrella, State of Mexico
+- [ ] [synthesize] [p1] [topic:temoaya] Step 49: Temoaya, State of Mexico
+- [ ] [maintain] [p1] [topic:tenancingo] Step 50: Tenancingo, State of Mexico
+- [ ] [discover] [p1] [topic:toluca] Step 51: Toluca, State of Mexico
+- [ ] [verify] [p1] [topic:chalcatzingo] Step 52: Chalcatzingo, Morelos
+- [ ] [challenge] [p1] [topic:iztaccihuatl] Step 53: Iztaccíhuatl Volcano, State of Mexico & Puebla
+- [ ] [synthesize] [p1] [topic:monarch-butterfly-reserve] Step 54: El Rosario Monarch Butterfly Reserve, Michoacán
+- [ ] [maintain] [p1] [topic:santa-maria-atzompa] Step 55: Santa María Atzompa, Oaxaca
+- [ ] [discover] [p1] [topic:san-bartolo-coyotepec] Step 56: San Bartolo Coyotepec, Oaxaca
+- [ ] [verify] [p1] [topic:ocotlan-de-morelos] Step 57: Ocotlán de Morelos, Oaxaca
+- [ ] [challenge] [p1] [topic:san-martin-tilcajete] Step 58: San Martín Tilcajete, Oaxaca
+- [ ] [synthesize] [p1] [topic:teotitlan-del-valle] Step 59: Teotitlán del Valle, Oaxaca
+- [ ] [maintain] [p1] [topic:yagul] Step 60: Yagul Archaeological Site, Oaxaca
+- [ ] [discover] [p1] [topic:huatulco] Step 61: Santa María Huatulco, Oaxaca
+- [ ] [verify] [p1] [topic:puerto-escondido] Step 62: Puerto Escondido, Oaxaca
+- [ ] [challenge] [p1] [topic:mazunte] Step 63: Mazunte, Oaxaca
+- [ ] [synthesize] [p1] [topic:zipolite] Step 64: Zipolite, Oaxaca
+- [ ] [maintain] [p1] [topic:morelia] Step 65: Morelia, Michoacán
+- [ ] [discover] [p1] [topic:patzcuaro] Step 66: Pátzcuaro, Michoacán
+- [ ] [verify] [p1] [topic:tzintzuntzan] Step 67: Tzintzuntzan, Michoacán
+- [ ] [challenge] [p1] [topic:santa-clara-del-cobre] Step 68: Santa Clara del Cobre, Michoacán
+- [ ] [synthesize] [p1] [topic:tlalpujahua] Step 69: Tlalpujahua, Michoacán
+- [ ] [maintain] [p1] [topic:guanajuato-city] Step 70: Guanajuato City, Guanajuato
+- [ ] [discover] [p1] [topic:san-miguel-de-allende] Step 71: San Miguel de Allende, Guanajuato
+- [ ] [verify] [p1] [topic:dolores-hidalgo] Step 72: Dolores Hidalgo, Guanajuato
+- [ ] [challenge] [p1] [topic:leon] Step 73: León, Guanajuato
+- [ ] [synthesize] [p1] [topic:queretaro] Step 74: Querétaro City, Querétaro
+- [ ] [maintain] [p1] [topic:san-luis-potosi] Step 75: San Luis Potosí City, San Luis Potosí
+- [ ] [discover] [p1] [topic:real-de-catorce] Step 76: Real de Catorce, San Luis Potosí
+- [ ] [verify] [p1] [topic:aguascalientes] Step 77: Aguascalientes, Aguascalientes
+- [ ] [challenge] [p1] [topic:zacatecas-city] Step 78: Zacatecas City, Zacatecas
+- [ ] [synthesize] [p1] [topic:la-quemada] Step 79: La Quemada (Chicomostoc), Zacatecas
+- [ ] [maintain] [p1] [topic:guadalajara] Step 80: Guadalajara, Jalisco
+- [ ] [discover] [p1] [topic:tequila] Step 81: Tequila, Jalisco
+- [ ] [verify] [p1] [topic:tlaquepaque] Step 82: Tlaquepaque, Jalisco
+- [ ] [challenge] [p1] [topic:tonala-jalisco] Step 83: Tonalá, Jalisco
+- [ ] [synthesize] [p1] [topic:lake-chapala] Step 84: Lake Chapala, Jalisco
+- [ ] [maintain] [p1] [topic:puerto-vallarta] Step 85: Puerto Vallarta, Jalisco
+- [ ] [discover] [p1] [topic:san-sebastian-del-oeste] Step 86: San Sebastián del Oeste, Jalisco
+- [ ] [verify] [p1] [topic:manzanillo] Step 87: Manzanillo, Colima
+- [ ] [challenge] [p1] [topic:acapulco] Step 88: Acapulco, Guerrero
+- [ ] [synthesize] [p1] [topic:taxco] Step 89: Taxco, Guerrero
+- [ ] [maintain] [p1] [topic:ixtapa-zihuatanejo] Step 90: Ixtapa & Zihuatanejo, Guerrero
+- [ ] [discover] [p1] [topic:mazatlan] Step 91: Mazatlán, Sinaloa
+- [ ] [verify] [p1] [topic:monterrey] Step 92: Monterrey, Nuevo León
+- [ ] [challenge] [p1] [topic:saltillo] Step 93: Saltillo, Coahuila
+- [ ] [synthesize] [p1] [topic:el-cielo-biosphere] Step 94: El Cielo Biosphere Reserve, Tamaulipas
+- [ ] [maintain] [p1] [topic:durango-city] Step 95: Durango City, Durango
+- [ ] [discover] [p1] [topic:sierra-de-organos] Step 96: Parque Nacional Sierra de Órganos, Zacatecas
+- [ ] [verify] [p1] [topic:barranca-del-cobre] Step 97: Copper Canyon (Barranca del Cobre), Chihuahua
+- [ ] [challenge] [p1] [topic:paquime] Step 98: Paquimé (Casas Grandes), Chihuahua
+- [ ] [synthesize] [p1] [topic:cabo-san-lucas] Step 99: Cabo San Lucas, Baja California Sur
+- [ ] [maintain] [p1] [topic:loreto] Step 100: Loreto, Baja California Sur

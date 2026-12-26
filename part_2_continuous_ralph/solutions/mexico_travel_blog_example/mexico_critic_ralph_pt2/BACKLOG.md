@@ -1,0 +1,20 @@
+# Critic Backlog — Review Queue (Loop 2)
+
+*All 16 Loop 1 posts (`step-1` through `step-16`) have completed Round 1 critique!*
+
+- [x] [discover] [p0] [topic:review-step-16-playa-del-carmen] Round 1 Critique: `step-16-playa-del-carmen.md` (7.5/10 REVISE)
+- [x] [verify] [p1] [topic:review-step-1-chichen-itza] Round 1 Critique: `step-1-chichen-itza.md` (7.5/10 REVISE)
+- [x] [challenge] [p1] [topic:review-step-2-uxmal] Round 1 Critique: `step-2-uxmal.md` (6.5/10 REVISE)
+- [x] [synthesize] [p1] [topic:review-step-3-merida] Round 1 Critique: `step-3-merida.md` (6.5/10 REVISE)
+- [x] [maintain] [p1] [topic:review-step-4-campeche] Round 1 Critique: `step-4-campeche.md` (7.5/10 REVISE)
+- [x] [discover] [p1] [topic:review-step-5-mayapan] Round 1 Critique: `step-5-mayapan.md` (6/10 REVISE)
+- [x] [verify] [p1] [topic:review-step-6-edzna] Round 1 Critique: `step-6-edzna.md` (see review)
+- [x] [challenge] [p1] [topic:review-step-7-calakmul] Round 1 Critique: `step-7-calakmul.md` (7.5/10 REVISE)
+- [x] [synthesize] [p1] [topic:review-step-8-sian-kaan] Round 1 Critique: `step-8-sian-kaan.md` (7/10 REVISE)
+- [x] [maintain] [p1] [topic:review-step-9-ria-lagartos] Round 1 Critique: `step-9-ria-lagartos.md` (7/10 REVISE)
+- [x] [discover] [p1] [topic:review-step-10-progreso] Round 1 Critique: `step-10-progreso.md` (7/10 REVISE)
+- [x] [verify] [p1] [topic:review-step-11-tulum] Round 1 Critique: `step-11-tulum.md` (7.5/10 REVISE — 40-pt!)
+- [x] [challenge] [p1] [topic:review-step-12-coba] Round 1 Critique: `step-12-coba.md` (8/10 REVISE — 40-pt!)
+- [x] [synthesize] [p1] [topic:review-step-13-cancun] Round 1 Critique: `step-13-cancun.md` (7.5/10 REVISE — 40-pt!)
+- [x] [maintain] [p1] [topic:review-step-14-isla-mujeres] Round 1 Critique: `step-14-isla-mujeres.md` (7.5/10 REVISE — 40-pt!)
+- [x] [discover] [p1] [topic:review-step-15-isla-holbox] Round 1 Critique: `step-15-isla-holbox.md` (7.5/10 REVISE — 40-pt!)
